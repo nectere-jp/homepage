@@ -90,7 +90,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
         <>
           通塾型の塾は<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
           Nobilvaは<wbr />月18,000円〜で、<wbr />
-          日割り計画・<wbr />週1面談・<wbr />毎日の<wbr />進捗確認が<wbr />すべて<wbr />含まれています。
+          日割り計画と<wbr />週1面談が<wbr />含まれ、<wbr />ベーシックプランでは<wbr />毎日の<wbr />進捗確認も<wbr />付きます。
         </>
       ),
       chart: true,
