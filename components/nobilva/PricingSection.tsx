@@ -466,7 +466,7 @@ function RefundGuaranteeBanner() {
             全額返金
           </p>
           <p className="font-sans font-normal text-xs md:text-sm text-white/95 leading-relaxed mt-5 md:mt-6">
-            「思っていたのと違った」「うちの子には合わなかった」——そんなときは、理由を問わずご入会時にお支払いいただいた月額料金を全額返金します。まずは安心してお試しください。
+            「思っていたのと違った」「うちの子には合わなかった」——そんなときは、理由を問わず、お支払いいただいたプランの月額料金を返金します（入会金・システム管理費などは対象外です）。まずは安心してお試しください。
           </p>
         </div>
 
