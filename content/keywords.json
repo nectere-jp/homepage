@@ -2159,6 +2159,37 @@
       ],
       "hubArticleSlug": "baseball-career-path-hub",
       "targetReader": "student"
+    },
+    "kw_mx4ahlt8_xe9dnroi": {
+      "id": "kw_mx4ahlt8_xe9dnroi",
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "articleStatus": "draft",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "relatedTags": [
+        "高校生"
+      ],
+      "assignedArticles": [
+        "koukou-bukatsu-benkyou-ryoritsu"
+      ],
+      "priority": 5,
+      "status": "active",
+      "createdAt": "2026-12-01T06:00:00.000Z",
+      "updatedAt": "2026-12-01T06:00:00.000Z",
+      "variants": [
+        {
+          "keyword": "高校生 部活 勉強 両立",
+          "estimatedPv": 0,
+          "currentRank": null,
+          "rankHistory": [],
+          "cvr": null,
+          "expectedRank": null
+        }
+      ],
+      "hubArticleSlug": "baseball-study-balance-hub",
+      "targetReader": "student"
     }
   },
   "usageTracking": {
