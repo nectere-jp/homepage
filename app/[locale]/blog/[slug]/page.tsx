@@ -361,7 +361,7 @@ export default async function BlogPostPage(props: {
                   skipHtml={true}
                   remarkPlugins={[remarkGfm, remarkCtaPlugin]}
                   rehypePlugins={[
-                    // `:::cta-line` のない Nobilva 記事（お知らせを除く）に、LINE・フォームのカードを自動で入れる
+                    // Nobilva 記事（お知らせを除く）の冒頭（2 つ目の h2 の直前）に、LINE のコンパクト型カードを自動で入れる
                     [
                       rehypeAutoLineCtaPlugin,
                       {
@@ -372,7 +372,7 @@ export default async function BlogPostPage(props: {
                         lineGift: post.lineGift,
                       },
                     ],
-                    rehypeCtaPlugin,
+                    [rehypeCtaPlugin, { slug, targetReader: post.targetReader }],
                     rehypeReferencesPlugin,
                     rehypeHighlight,
                   ]}
@@ -459,6 +459,7 @@ export default async function BlogPostPage(props: {
                       // data-track-cta も落ちて表示・クリックが計測されない
                       if (
                         className?.includes('cta-block-button') ||
+                        className?.includes('cta-line-button') ||
                         className?.includes('cta-line-qr') ||
                         className?.includes('cta-kindle-link')
                       ) {

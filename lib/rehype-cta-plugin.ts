@@ -4,6 +4,11 @@ import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
 import { NOBILVA_CONTACT_FORM_PATH } from './constants';
 
+/** 特典カードの小見出し（何がもらえるかを先に言う） */
+const LINE_GIFT_BADGE = 'LINEで無料で受け取れます';
+/** LINE ボタンの下の注記。LINE 登録が面談の申込みと読まれないように */
+const LINE_GIFT_NOTE = 'LINE登録だけで受け取れます。面談の申込みは要りません。いつでもブロックできます。';
+
 const SOFT_BREAK_PLACEHOLDER = '\u2016'; // ‖ (U+2016 DOUBLE VERTICAL LINE)
 const ZERO_WIDTH_SPACE = '\u200B';
 
@@ -42,10 +47,19 @@ function buildButtonLabel(text: string): Element['children'] {
   ];
 }
 
+export interface CtaPluginOptions {
+  /** 記事のスラッグ。質問フォームへのリンクに `?from=<スラッグ>` を付ける */
+  slug?: string;
+  /** frontmatter の targetReader。student の記事は記事末の面談カードに一言足す */
+  targetReader?: string;
+}
+
 /**
  * Rehype plugin to enhance CTA blocks with proper HTML structure
  */
-export const rehypeCtaPlugin: Plugin<[], Root> = () => {
+export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
+  const articleSlug = options?.slug || '';
+  const isStudentArticle = options?.targetReader === 'student';
   return (tree) => {
     visit(tree, 'element', (node: Element) => {
       // Look for our CTA block divs
@@ -114,7 +128,8 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
 
         // LINE CTA: gift 指定時は特典カード型（表紙サムネ + 3項目箇条書き + ボタン + PC QR）、
         // それ以外は簡素型＝特典なし型（タイトル + 説明 + ボタン + PC QR）。
-        // どちらの型も、LINE ボタンの隣に「フォームで相談する」を並べる
+        // どちらの型も、LINE ボタンの隣に「フォームで質問する」を並べる。
+        // 冒頭のコンパクト型（cta-block-line-compact）は表紙・特典名・ボタンだけ
         if (isLine && node.properties) {
           const lineUrl = link !== '#' ? link : 'https://lin.ee/XXwhO3b';
           const isSimple = variant === 'simple' || !gift;
@@ -166,6 +181,10 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
           const formTrack = /line$/i.test(trackCta)
             ? trackCta.replace(/line$/i, 'form')
             : `${trackCta}-form`;
+          // どの記事から開いたかを質問フォームに渡す（フォームが送信内容の「送信元」に書く）
+          const formHref = articleSlug
+            ? `${NOBILVA_CONTACT_FORM_PATH}?from=${encodeURIComponent(articleSlug)}`
+            : NOBILVA_CONTACT_FORM_PATH;
           const formIcon = {
             type: 'element' as const,
             tagName: 'svg',
@@ -208,14 +227,14 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
             tagName: 'a',
             properties: {
               className: ['cta-block-button', 'cta-line-button', 'cta-line-form'],
-              href: NOBILVA_CONTACT_FORM_PATH,
+              href: formHref,
               'data-track-cta': formTrack,
               style:
                 'display:inline-flex;align-items:center;gap:8px;background:#f6ce4a;color:#1a1a1a;' +
                 'font-weight:900;padding:14px 22px;border-radius:999px;text-decoration:none;' +
                 'font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.12);',
             },
-            children: [formIcon, { type: 'text' as const, value: 'フォームで相談する' }],
+            children: [formIcon, { type: 'text' as const, value: 'フォームで質問する' }],
           };
 
           // LINE ボタン + PC では横に QR + フォームのボタン。特典カード型と特典なし型（簡素型）で同じ形を使う
@@ -273,6 +292,95 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
 
           (node.properties as Record<string, unknown>).style =
             'background-color:#06C755;position:relative;overflow:hidden;border-radius:0;';
+
+          // -- コンパクト型（冒頭に自動で入れるカード）: 表紙サムネ + 特典名 + ボタン 1 つ --
+          // 本文を読んでいる途中に出るので、スマホで高さ 140px 以内に収める。
+          // 箇条書き・QR・フォームのボタンは入れない。並べ方は globals.css の .cta-line-compact-*
+          if (node.properties.className.includes('cta-block-line-compact')) {
+            const compactGift = isSimple ? null : getLineGift(giftKey);
+            // 大きいカード用のインラインの余白・文字の大きさは外し、globals.css で小さくする
+            const { style: _bigButtonStyle, ...compactButtonProps } = lineButton.properties;
+            const compactButton = {
+              ...lineButton,
+              properties: {
+                ...compactButtonProps,
+                className: ['cta-line-button', 'cta-line-compact-button'],
+              },
+            };
+            node.children = [
+              gradientOverlay,
+              {
+                type: 'element' as const,
+                tagName: 'div',
+                properties: { className: ['cta-line-compact-inner'] },
+                children: [
+                  {
+                    type: 'element' as const,
+                    tagName: 'div',
+                    properties: { className: ['cta-line-compact-main'] },
+                    children: [
+                      ...(compactGift ? [{
+                        type: 'element' as const,
+                        tagName: 'img',
+                        properties: {
+                          className: ['cta-line-compact-thumb'],
+                          src: compactGift.cover,
+                          alt: compactGift.coverAlt,
+                          width: '64',
+                          height: '36',
+                          loading: 'lazy',
+                        },
+                        children: [],
+                      }] : []),
+                      {
+                        type: 'element' as const,
+                        tagName: 'div',
+                        properties: { className: ['cta-line-compact-text'] },
+                        children: compactGift
+                          ? [
+                              {
+                                type: 'element' as const,
+                                tagName: 'p',
+                                properties: { className: ['cta-line-compact-badge'] },
+                                children: [{ type: 'text' as const, value: LINE_GIFT_BADGE }],
+                              },
+                              {
+                                type: 'element' as const,
+                                tagName: 'p',
+                                properties: { className: ['cta-line-compact-name'] },
+                                children: [{ type: 'text' as const, value: applySoftBreaks(gift).replace(/×/g, '\u2060×\u2060') }],
+                              },
+                            ]
+                          : [
+                              {
+                                type: 'element' as const,
+                                tagName: 'p',
+                                properties: { className: ['cta-line-compact-name'] },
+                                children: [{ type: 'text' as const, value: applySoftBreaks(title) }],
+                              },
+                            ],
+                      },
+                    ] as Element[],
+                  },
+                  {
+                    type: 'element' as const,
+                    tagName: 'div',
+                    properties: { className: ['cta-line-compact-action'] },
+                    children: [
+                      compactButton,
+                      ...(compactGift ? [{
+                        type: 'element' as const,
+                        tagName: 'p',
+                        properties: { className: ['cta-line-note', 'cta-line-compact-note'] },
+                        children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                      }] : []),
+                    ] as Element[],
+                  },
+                ] as Element[],
+              },
+            ] as Element[];
+            return;
+          }
 
           // -- 簡素型＝特典なし型（gift なし or variant=simple）: title + description + 白ボタン + PC QR --
           // 野球以外の競技の記事（targetSport: sports）の LINE の告知はこの型で書く
@@ -367,7 +475,7 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
                           'border-radius:999px;color:#fff;font-size:11px;font-weight:800;' +
                           'letter-spacing:0.06em;margin-bottom:4px;',
                       },
-                      children: [{ type: 'text' as const, value: 'LINEで両立のヒント＋無料プレゼント' }],
+                      children: [{ type: 'text' as const, value: LINE_GIFT_BADGE }],
                     },
                     // ラベル
                     {
@@ -449,6 +557,12 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
                 },
                 // ボタン + PC では横に QR
                 lineFoot,
+                {
+                  type: 'element' as const,
+                  tagName: 'p',
+                  properties: { className: ['cta-line-note'] },
+                  children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                },
               ] as Element[],
             },
           ] as Element[];
@@ -632,6 +746,13 @@ export const rehypeCtaPlugin: Plugin<[], Root> = () => {
                     tagName: 'p',
                     properties: { className: ['cta-block-description'] },
                     children: [{ type: 'text', value: applySoftBreaks(description) }],
+                  } : null,
+                  // 生徒向けの記事（targetReader: student）だけ、面談に本人だけでも出られることを添える
+                  isNobilva && isStudentArticle ? {
+                    type: 'element',
+                    tagName: 'p',
+                    properties: { className: ['cta-block-student-note'] },
+                    children: [{ type: 'text', value: '面談には本人だけでも、‖おうちの人と一緒でも‖参加できます。'.split('‖').join(ZERO_WIDTH_SPACE) }],
                   } : null,
                   {
                     type: 'element',

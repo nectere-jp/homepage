@@ -581,7 +581,8 @@
       grid-template-columns: 42% 1fr;
       grid-template-areas:
         "left right"
-        "foot foot";
+        "foot foot"
+        "note note";
       column-gap: 28px;
       row-gap: 2px;
       align-items: stretch;
@@ -627,6 +628,135 @@
       justify-content: center;
       margin-top: 0 !important;
     }
+  }
+
+  /* LINE ボタンの下の注記（LINE 登録だけで受け取れる・面談の申込みは要らない） */
+  .cta-block-line .cta-line-note {
+    margin: 12px 0 0 !important;
+    color: #fff !important;
+    font-size: 11.5px;
+    line-height: 1.6;
+    opacity: 0.92;
+    text-align: center;
+  }
+  @media (min-width: 768px) {
+    .cta-line-inner-gift > .cta-line-note {
+      grid-area: note;
+    }
+  }
+
+  /* 冒頭のコンパクト型 LINE カード（lib/rehype-auto-line-cta-plugin.ts が入れる）。
+     表紙・特典名・ボタンだけ。スマホは「表紙＋特典名」の下にボタンが回る 2 段で、高さ 140px 以内 */
+  .cta-block.cta-block-line-compact {
+    margin: 1.75rem 0 !important;
+  }
+  .cta-line-compact-inner {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 9px 12px;
+  }
+  .cta-line-compact-main {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    min-width: 0;
+  }
+  .prose .cta-line-compact-thumb,
+  .cta-line-compact-thumb {
+    flex: none;
+    width: 64px;
+    height: auto;
+    margin: 0 !important;
+    border: 2px solid #fff;
+    background: #f6ce4a;
+  }
+  .cta-line-compact-text {
+    min-width: 0;
+    text-align: left;
+  }
+  .prose .cta-line-compact-text p,
+  .cta-line-compact-text p {
+    margin: 0 !important;
+    color: #fff !important;
+  }
+  .cta-line-compact-badge {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.4;
+    opacity: 0.95;
+  }
+  .cta-line-compact-name {
+    font-size: 15px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .cta-line-compact-action {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .prose .cta-block-line a.cta-line-compact-button,
+  .cta-block-line .cta-line-compact-button {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.3;
+    text-decoration: none;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+  }
+  .cta-line-compact-button svg {
+    width: 18px;
+    height: 18px;
+  }
+  .prose .cta-block-line .cta-line-compact-note,
+  .cta-block-line .cta-line-compact-note {
+    margin: 0 !important;
+    font-size: 10.5px;
+    line-height: 1.45;
+    text-align: left;
+  }
+  @media (min-width: 768px) {
+    .cta-line-compact-inner {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 14px 20px;
+    }
+    .cta-line-compact-action {
+      flex: none;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      max-width: 250px;
+    }
+    .prose .cta-block-line .cta-line-compact-note,
+    .cta-block-line .cta-line-compact-note {
+      text-align: center;
+    }
+    .cta-line-compact-name {
+      font-size: 16px;
+    }
+  }
+
+  /* 生徒向けの記事の記事末の面談カードに添える一言 */
+  .prose .cta-block-nobilva .cta-block-student-note,
+  .cta-block-nobilva .cta-block-student-note {
+    margin: 0 !important;
+    color: #fff;
+    font-size: 14px;
+    font-weight: 700;
+    line-height: 1.6;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
   }
 
   /* 「参考にした資料」の節: 畳んで本文の最後（記事末の CTA の下）に置く（lib/rehype-references-plugin.ts）。
