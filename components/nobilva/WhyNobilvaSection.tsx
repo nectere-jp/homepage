@@ -39,7 +39,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
         </>
       ),
       image: "/images/nobilva/why/01-planning.png",
-      link: { label: "無料でシミュレーションしてみる", href: diagnosisHref },
+      link: { label: "無料の学習面談で相談する", href: diagnosisHref },
     },
     {
       title: (

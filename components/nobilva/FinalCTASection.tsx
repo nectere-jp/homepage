@@ -8,6 +8,8 @@ interface FinalCTASectionProps {
   hideLine?: boolean;
   monitorTeamBadge?: boolean;
   hideMonthlyLimit?: boolean;
+  /** フォームを文字リンクにする（サービスページだけ） */
+  formAsTextLink?: boolean;
 }
 
 export function FinalCTASection({
@@ -17,6 +19,7 @@ export function FinalCTASection({
   hideLine,
   monitorTeamBadge,
   hideMonthlyLimit,
+  formAsTextLink,
 }: FinalCTASectionProps = {}) {
   return (
     <Section>
@@ -28,6 +31,7 @@ export function FinalCTASection({
         hideLine={hideLine}
         monitorTeamBadge={monitorTeamBadge}
         hideMonthlyLimit={hideMonthlyLimit}
+        formAsTextLink={formAsTextLink}
       />
     </Section>
   );
