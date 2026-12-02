@@ -303,7 +303,7 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
       no: "①",
       title: "週1オンライン面談",
       titleSuffix: "で日割り学習計画",
-      badge: "練習や試合のスケジュールに合わせて\n作成します！",
+      badge: "予定にあわせ一週間の\n日割りの計画を作成します",
       body:
         "専属メンターが練習・試合スケジュールと得意不得意、学校の進度を踏まえて、1週間分の日割り学習計画を作成します。",
       imageSrc: "/images/nobilva/app-plan.png",
@@ -315,7 +315,7 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
       no: "②",
       title: "毎日のチャット",
       titleSuffix: "で細やかな進捗確認",
-      badge: "習慣づくりを徹底的にサポート！",
+      badge: "その日の分が終わったら報告。\nメンターが毎日返信します",
       body:
         "毎日ひとことチャットで報告。メンターが24時間以内に返信し、必要に応じて翌日の計画を微調整します。",
       imageSrc: "/images/nobilva/app-chat.png",
