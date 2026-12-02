@@ -27,7 +27,7 @@ export function HeroCopy({ variant }: { variant: Variant }) {
   return (
     <div className="font-black text-gray-900 tracking-tight">
       <p className="text-base md:text-2xl lg:text-3xl xl:text-4xl leading-none">{c.kicker}</p>
-      <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
+      <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
         <span className="inline-block bg-white text-nobilva-accent px-2 md:px-3 pt-0.5 pb-1.5 md:pt-1 md:pb-2.5 mr-1">
           {c.sport}
         </span>
@@ -37,7 +37,7 @@ export function HeroCopy({ variant }: { variant: Variant }) {
         </span>
         の両立を
       </p>
-      <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">サポートします</p>
+      <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">サポートします</p>
       <p className="mt-5 md:mt-7 text-xs md:text-sm font-bold text-gray-800">
         <span className="inline-block bg-white/80 px-3 py-1.5">{c.note}</span>
       </p>

@@ -169,6 +169,14 @@ export function PlanCard({
             <span className="text-lg md:text-xl font-bold text-nobilva-accent">円</span>
             <span className="text-xs md:text-sm font-normal text-gray-500">（税抜）</span>
           </div>
+          {originalPrice > discountedPrice && (
+            <p className="text-xs md:text-sm font-bold text-gray-700 mt-2">
+              チームのご紹介で毎月ずっと
+              <span className="text-nobilva-accent">
+                {(originalPrice - discountedPrice).toLocaleString()}円OFF
+              </span>
+            </p>
+          )}
         </div>
       ) : (
         <div className="mb-6 md:mb-8">
@@ -249,7 +257,7 @@ export function OptionSessionCard() {
       </div>
 
       <p className="text-xs md:text-sm leading-relaxed text-left text-gray-600">
-        学習計画に合わせて、解説が必要な単元を1対1で教えます。テスト前だけの単発でも、毎週の継続（月4コマが目安）でもお申し込みいただけます。生徒に合わせて作った問題も使います。
+        お子さまのつまずきポイントを丁寧に分析し、教科ごとの取り組み方、大事な視点が身につくわかりやすい授業を行います。テスト前だけの単発でも、毎週の継続（月4コマが目安）でもお申し込みいただけます。
       </p>
     </div>
   );
