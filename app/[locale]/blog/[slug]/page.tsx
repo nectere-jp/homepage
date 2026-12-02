@@ -17,6 +17,7 @@ import { TableOfContents } from "@/components/blog/TableOfContents";
 import { Heading } from "@/components/blog/Heading";
 import { AuthorSocialLinks } from "@/components/blog/AuthorSocialLinks";
 import { ArticleStickyCta } from "@/components/nobilva/ArticleStickyCta";
+import { CtaVariantMarker } from "@/components/nobilva/CtaVariantMarker";
 import { getArticleStickyContents } from "@/lib/sticky-cta-content";
 import { BASE_URL } from "@/lib/seo";
 import {
@@ -720,6 +721,7 @@ export default async function BlogPostPage(props: {
       {stickyContents && (
         <ArticleStickyCta line={stickyContents.line} consult={stickyContents.consult} />
       )}
+      {isNobilva && <CtaVariantMarker />}
     </main>
   );
 }

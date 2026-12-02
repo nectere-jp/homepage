@@ -803,6 +803,18 @@
     }
   }
 
+  /* LINE カードの見出しの比較（lib/cta-experiments.ts の line-heading）。
+     A と B の文面を両方 HTML に入れ、<html data-cta-line-heading> で片方だけを見せる（属性がないときは A） */
+  [data-ab-key="line-heading"][data-ab-variant="B"] {
+    display: none;
+  }
+  html[data-cta-line-heading="B"] [data-ab-key="line-heading"][data-ab-variant="A"] {
+    display: none;
+  }
+  html[data-cta-line-heading="B"] [data-ab-key="line-heading"][data-ab-variant="B"] {
+    display: inline;
+  }
+
   /* 生徒向けの記事の記事末の面談カードに添える一言 */
   .prose .cta-block-nobilva .cta-block-student-note,
   .cta-block-nobilva .cta-block-student-note {

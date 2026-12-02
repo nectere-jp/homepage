@@ -47,6 +47,28 @@ function buildButtonLabel(text: string): Element['children'] {
   ];
 }
 
+/**
+ * LINE カードの見出しの比較（lib/cta-experiments.ts の line-heading）用に、A と B の文面を両方 HTML に入れる。
+ * どちらを見せるかは <html data-cta-line-heading="A|B"> と globals.css で決める（記事は静的に作られるため）。
+ * 見せていないほうは aria-hidden（components/nobilva/CtaVariantMarker.tsx がパターンに合わせて付け直す）
+ */
+function abSpans(a: string, b: string): Element['children'] {
+  return [
+    {
+      type: 'element',
+      tagName: 'span',
+      properties: { 'data-ab-key': 'line-heading', 'data-ab-variant': 'A' },
+      children: [{ type: 'text', value: a }],
+    },
+    {
+      type: 'element',
+      tagName: 'span',
+      properties: { 'data-ab-key': 'line-heading', 'data-ab-variant': 'B', 'aria-hidden': 'true' },
+      children: [{ type: 'text', value: b }],
+    },
+  ];
+}
+
 export interface CtaPluginOptions {
   /** 記事のスラッグ。質問フォームへのリンクに `?from=<スラッグ>` を付ける */
   slug?: string;
@@ -166,6 +188,8 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
               target: '_blank',
               rel: 'noopener noreferrer',
               'data-track-cta': trackCta,
+              // 特典カードの LINE ボタンは見出しの比較（line-heading）の対象
+              ...(!isSimple ? { 'data-ab-button': 'line-heading' } : {}),
               style:
                 'display:inline-flex;align-items:center;gap:8px;background:#fff;color:#06C755;' +
                 'font-weight:900;padding:14px 22px;border-radius:999px;text-decoration:none;' +
@@ -230,6 +254,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                   target: '_blank',
                   rel: 'noopener noreferrer',
                   'data-track-cta': `${trackCta}-qr`,
+                  ...(!isSimple ? { 'data-ab-button': 'line-heading' } : {}),
                   className: ['cta-line-qr'],
                   style: 'flex-shrink:0;text-align:center;text-decoration:none;display:none;',
                 },
@@ -279,6 +304,8 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
               properties: {
                 ...compactButtonProps,
                 className: ['cta-line-button', 'cta-line-compact-button'],
+                // 特典カードのボタンは見出しの比較の対象（data-cta-variant は CtaVariantMarker が付ける）
+                ...(compactGift ? { 'data-ab-button': 'line-heading' } : {}),
               },
             };
             node.children = [
@@ -316,13 +343,16 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                                 type: 'element' as const,
                                 tagName: 'p',
                                 properties: { className: ['cta-line-compact-badge'] },
-                                children: [{ type: 'text' as const, value: LINE_GIFT_BADGE }],
+                                children: abSpans(LINE_GIFT_BADGE, compactGift.headingB.badge),
                               },
                               {
                                 type: 'element' as const,
                                 tagName: 'p',
                                 properties: { className: ['cta-line-compact-name'] },
-                                children: [{ type: 'text' as const, value: applySoftBreaks(gift).replace(/×/g, '\u2060×\u2060') }],
+                                children: abSpans(
+                                  applySoftBreaks(gift).replace(/×/g, '\u2060×\u2060'),
+                                  applySoftBreaks(compactGift.headingB.heading),
+                                ),
                               },
                             ]
                           : [
@@ -449,7 +479,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                           'border-radius:999px;color:#fff;font-size:11px;font-weight:800;' +
                           'letter-spacing:0.06em;margin-bottom:4px;',
                       },
-                      children: [{ type: 'text' as const, value: LINE_GIFT_BADGE }],
+                      children: abSpans(LINE_GIFT_BADGE, giftDef.headingB.badge),
                     },
                     // ラベル
                     {
@@ -481,7 +511,10 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                           '-webkit-text-stroke:0.6px #fff;text-shadow:0 1px 0 rgba(0,0,0,0.08);',
                       },
                       // keep-all でも「×」の前後は改行可能になるため、WORD JOINER で「野球×高校受験」の途中改行を防ぐ
-                      children: [{ type: 'text' as const, value: applySoftBreaks(gift).replace(/×/g, '\u2060×\u2060') }],
+                      children: abSpans(
+                        applySoftBreaks(gift).replace(/×/g, '\u2060×\u2060'),
+                        applySoftBreaks(giftDef.headingB.heading),
+                      ),
                     },
                     // サブコピー (任意)
                     ...(title ? [{

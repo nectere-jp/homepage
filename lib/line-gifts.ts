@@ -22,6 +22,11 @@ export interface LineGift {
   keyword?: string;
   /** 計測 ID の末尾 */
   trackSuffix: string;
+  /**
+   * LINE カードの見出しの比較（lib/cta-experiments.ts の line-heading）の B（悩み型）の文面。
+   * A は小見出し「LINEで無料で受け取れます」+ 見出しに特典名
+   */
+  headingB: { badge: string; heading: string };
 }
 
 export const LINE_GIFTS = {
@@ -37,6 +42,10 @@ export const LINE_GIFTS = {
       '学年別スケジュールと‖すきま時間の使い方',
     ],
     trackSuffix: '',
+    headingB: {
+      badge: '高校受験の基本のき（無料の冊子）',
+      heading: '推薦か一般入試か‖決める前に‖入試のしくみを‖1冊で',
+    },
   },
   'test-plan': {
     name: 'テスト前の‖計画シート‖（2週間分・‖記入例つき）',
@@ -51,6 +60,10 @@ export const LINE_GIFTS = {
     ],
     keyword: '計画シート',
     trackSuffix: '_testplan',
+    headingB: {
+      badge: 'テスト前の計画シート（無料）',
+      heading: '練習のある日に‖合わせて‖テスト前2週間の‖予定を立てる',
+    },
   },
 } satisfies Record<string, LineGift>;
 

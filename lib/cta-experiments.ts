@@ -96,3 +96,18 @@ export function getCtaSchedule(exp: CtaExperiment): { week: number; from: number
     variant: (i % 2 === 0 ? 'A' : 'B') as CtaVariant,
   }));
 }
+
+/** 比較の期間中ならそのパターン、期間外なら null（ボタンの data-cta-variant は期間中だけ付ける） */
+export function getActiveCtaVariant(key: CtaExperimentKey, at: number = Date.now()): CtaVariant | null {
+  return getCtaVariantInPeriod(getCtaExperiment(key), at);
+}
+
+/**
+ * <head> で最初に動かすスクリプト。ページを開いた時点の日付から各項目のパターンを決め、
+ * <html data-cta-<項目>="A|B"> を付ける（CSS で片方の文面だけを見せるので、B の週でも A がちらつかない）。
+ * 期間中は data-cta-<項目>-active="1" も付ける
+ */
+export function ctaExperimentBootScript(): string {
+  const items = CTA_EXPERIMENTS.map((e) => ({ k: e.key, s: jstMidnight(e.start), w: e.weeks, a: e.after }));
+  return `(function(){try{var E=${JSON.stringify(items)},n=Date.now(),W=${WEEK_MS},d=document.documentElement;E.forEach(function(e){var i=Math.floor((n-e.s)/W),v=i<0?'A':i>=e.w?e.a:(i%2?'B':'A');d.setAttribute('data-cta-'+e.k,v);if(i>=0&&i<e.w)d.setAttribute('data-cta-'+e.k+'-active','1');});}catch(_){}})();`;
+}
