@@ -7,7 +7,7 @@ const O = ({ children }: { children: ReactNode }) => (
 
 const concerns: ReactNode[] = [
   <><O>練習で疲れて</O><br />家で勉強できない...</>,
-  <><O>野球は本気で</O><br />続けさせてあげたい...</>,
+  <><O>部活は本気で</O><br />続けさせてあげたい...</>,
   <>自分で計画を立てても<br /><O>続かない</O>...</>,
   <><O>内申点</O>が<br />思うように上がらない...</>,
   <>推薦も一般も<br /><O>選択肢を残したい</O>...</>,
@@ -75,7 +75,7 @@ export function ConcernsSection({ heading }: ConcernsSectionProps = {}) {
           <div className="relative aspect-[3/4] mt-6 -mb-12 mx-auto w-2/3 max-w-[220px]">
             <Image
               src="/images/nobilva/onayami.png"
-              alt="野球と勉強の両立に悩む親子"
+              alt="部活と勉強の両立に悩む親子"
               fill
               className="object-contain"
             />
@@ -103,7 +103,7 @@ export function ConcernsSection({ heading }: ConcernsSectionProps = {}) {
               <div className="relative aspect-[3/4] -my-16 lg:-my-24">
                 <Image
                   src="/images/nobilva/onayami.png"
-                  alt="野球と勉強の両立に悩む親子"
+                  alt="部活と勉強の両立に悩む親子"
                   fill
                   className="object-contain"
                 />

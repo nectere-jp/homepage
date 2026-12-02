@@ -2,7 +2,7 @@ import Image from "next/image";
 
 export function EmpathySection() {
   const paths = [
-    { label: "野球推薦", image: "/images/nobilva/career-sports.png" },
+    { label: "スポーツ推薦", image: "/images/nobilva/career-sports.png" },
     { label: "推薦入試", image: "/images/nobilva/career-designated.png" },
     { label: "一般入試", image: "/images/nobilva/career-exam.png" },
   ];
@@ -73,7 +73,7 @@ export function EmpathySection() {
               を目指します
             </p>
             <p className="text-sm md:text-base text-gray-700 leading-relaxed mt-4 md:mt-5 break-keep">
-              5教科<wbr />オール3は、<wbr />野球推薦、<wbr />推薦入試、<wbr />一般入試など、<wbr />
+              5教科<wbr />オール3は、<wbr />スポーツ推薦、<wbr />推薦入試、<wbr />一般入試など、<wbr />
               どんな進路でも<wbr />必要になる<wbr />最低限の<wbr />成績です。
             </p>
             <p className="text-xs md:text-sm text-gray-500 mt-2 md:mt-3">

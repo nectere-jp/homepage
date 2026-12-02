@@ -26,7 +26,7 @@ export function SolutionIntroSection() {
               やってみませんか？
             </h2>
             <p className="text-lg md:text-xl lg:text-2xl font-bold text-gray-900 leading-relaxed">
-              野球と勉強の両立を
+              部活と勉強の両立を
               <br />
               全力でサポートします！
             </p>
