@@ -3,6 +3,7 @@
 import Link from "next/link";
 import type { PageCtaStats } from "@/lib/analytics/cta-stats";
 import { CtaStatsTable } from "./CtaStatsTable";
+import { CtaExperimentsSection } from "./CtaExperimentsSection";
 import { getPageLabel } from "./utils";
 
 interface CtaTabProps {
@@ -13,7 +14,9 @@ interface CtaTabProps {
 
 export const CtaTab = ({ pages, since }: CtaTabProps) => (
   <div className="space-y-8">
-    <div className="text-sm leading-relaxed text-[#666666] space-y-1">
+    <CtaExperimentsSection />
+
+    <div className="text-sm leading-relaxed text-[#666666] space-y-1 border-t border-[#E0E0E0] pt-6">
       <p>
         CTA が画面に半分以上入ると「見た」と数えます。数はすべてセッション数で、{since}{" "}
         以降のぶんです。
