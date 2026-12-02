@@ -65,6 +65,8 @@ export function CTABanner({
 
   return (
     <div
+      // 画面に固定する CTA（StickyCta）は、このバナーが画面に入っている間は隠れる
+      data-sticky-hide=""
       className={`grid grid-cols-1 ${hideLine ? "" : "md:grid-cols-[1fr_auto]"} gap-4 md:gap-6 ${className}`}
     >
       {/* 左: 無料学習面談 */}

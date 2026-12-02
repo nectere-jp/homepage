@@ -10,6 +10,7 @@ import { HeroSection } from "@/components/nobilva/HeroSection";
 import { CTABanner } from "@/components/nobilva/CTABanner";
 import { EmpathySection } from "@/components/nobilva/EmpathySection";
 import { FixedDiagnosisCTA } from "@/components/nobilva/FixedDiagnosisCTA";
+import { StickyCta } from "@/components/nobilva/StickyCta";
 import { SolutionIntroSection } from "@/components/nobilva/SolutionIntroSection";
 import { WhyNobilvaSection } from "@/components/nobilva/WhyNobilvaSection";
 import { getAlternatesLanguages, getCanonicalUrl } from "@/lib/seo";
@@ -166,12 +167,23 @@ export default async function NobilvaPage(props: {
       </div>
 
       {/* CTA バナー（Hero直下） */}
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
+      <div id="nobilva-hero-cta" className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
         <CTABanner trackId="hero-banner" />
       </div>
 
       {/* 固定CTA（デスクトップ右下） */}
       <FixedDiagnosisCTA />
+
+      {/* 固定CTA（スマホ画面下の帯）。ヒーロー直下の CTA の組が画面の上に抜けてから出す。PC は上の FixedDiagnosisCTA */}
+      <StickyCta
+        mobileOnly
+        kind="consult"
+        text="無料の学習面談（30分・オンライン）"
+        buttonLabel="予約する"
+        href="/ja/services/nobilva/diagnosis"
+        trackCta="lp_sticky_consult"
+        triggerSelector="#nobilva-hero-cta"
+      />
 
       {/* 2. オール3死守 */}
       <div data-track-section="empathy">
