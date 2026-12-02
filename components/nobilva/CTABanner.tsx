@@ -46,6 +46,11 @@ type CTABannerProps = {
    * 省略時は variant に応じて `cta-banner` / `final-cta`。
    */
   trackId?: string;
+  /**
+   * フォームを LINE の面の下端の帯ではなく、「フォームで質問する」の文字リンクにする。
+   * サービスページのヒーロー直下と最後の組だけで使う（チーム・FAQ・仕組みのページは帯のまま）
+   */
+  formAsTextLink?: boolean;
 };
 
 export function CTABanner({
@@ -58,6 +63,7 @@ export function CTABanner({
   monitorTeamBadge = false,
   hideMonthlyLimit = false,
   trackId,
+  formAsTextLink = false,
 }: CTABannerProps) {
   const trackPrefix = trackId ?? (variant === "final" ? "final-cta" : "cta-banner");
   const line = lineStyles[variant];
@@ -172,8 +178,17 @@ export function CTABanner({
             data-track-cta={`${trackPrefix}-diagnosis`}
             className="inline-block bg-orange-500 text-white font-bold text-base md:text-lg px-8 py-3.5 hover:bg-orange-600 transition-colors"
           >
-            今すぐ申し込む →
+            {/* 狭い幅では「無料の学習面談を／予約する →」のかたまりで折る */}
+            <span className="inline-block">無料の学習面談を</span>
+            <wbr />
+            <span className="inline-block">予約する →</span>
           </Link>
+          {/* 面談のボタンが入会の申込みと読まれないように */}
+          <p className="-mt-2 text-xs md:text-sm text-white/85">
+            <span className="inline-block">30分・オンライン・</span>
+            <wbr />
+            <span className="inline-block">その場での申込みは求めません</span>
+          </p>
         </div>
       </div>
 
@@ -213,6 +228,17 @@ export function CTABanner({
           className={line.qrClass}
         />
       </a>
+      {formAsTextLink ? (
+        <div className="px-6 md:px-8 pb-5 -mt-2 text-sm">
+          <Link
+            href={NOBILVA_CONTACT_FORM_PATH}
+            data-track-cta={`${trackPrefix}-form`}
+            className="font-bold text-white underline underline-offset-4 hover:text-white/80"
+          >
+            フォームで質問する
+          </Link>
+        </div>
+      ) : (
       <Link
         href={NOBILVA_CONTACT_FORM_PATH}
         data-track-cta={`${trackPrefix}-form`}
@@ -221,6 +247,7 @@ export function CTABanner({
         フォームで質問する
         <span aria-hidden="true">→</span>
       </Link>
+      )}
       </div>
       )}
     </div>
