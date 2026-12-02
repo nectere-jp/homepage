@@ -128,7 +128,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
 
         // LINE CTA: gift 指定時は特典カード型（表紙サムネ + 3項目箇条書き + ボタン + PC QR）、
         // それ以外は簡素型＝特典なし型（タイトル + 説明 + ボタン + PC QR）。
-        // どちらの型も、LINE ボタンの隣に「フォームで質問する」を並べる。
+        // どちらの型も、LINE ボタンの下に「LINEを使っていない方は フォームで質問する →」の文字リンクを置く。
         // 冒頭のコンパクト型（cta-block-line-compact）は表紙・特典名・ボタンだけ
         if (isLine && node.properties) {
           const lineUrl = link !== '#' ? link : 'https://lin.ee/XXwhO3b';
@@ -185,69 +185,43 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
           const formHref = articleSlug
             ? `${NOBILVA_CONTACT_FORM_PATH}?from=${encodeURIComponent(articleSlug)}`
             : NOBILVA_CONTACT_FORM_PATH;
-          const formIcon = {
+          // LINE が主、フォームは LINE を使っていない人の控え。ボタンにはせず、LINE ボタンの下の小さな文字リンクにする
+          const formAlt = {
             type: 'element' as const,
-            tagName: 'svg',
-            properties: {
-              viewBox: '0 0 24 24',
-              width: '22',
-              height: '22',
-              fill: 'none',
-              stroke: 'currentColor',
-              strokeWidth: '2',
-              strokeLinecap: 'round',
-              strokeLinejoin: 'round',
-              ariaHidden: 'true',
-              style: 'flex-shrink:0;',
-            },
+            tagName: 'div',
+            properties: { className: ['cta-line-form-alt'] },
             children: [
-              // 用紙と、書き込んでいるペン
+              { type: 'text' as const, value: 'LINEを使っていない方は ' },
               {
                 type: 'element' as const,
-                tagName: 'path',
-                properties: { d: 'M12 20H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v3' },
-                children: [],
-              },
-              {
-                type: 'element' as const,
-                tagName: 'path',
-                properties: { d: 'M8 9h5M8 13h3' },
-                children: [],
-              },
-              {
-                type: 'element' as const,
-                tagName: 'path',
-                properties: { d: 'M18.4 12.6a1.5 1.5 0 0 1 2.1 2.1L15 20.2l-3 .8.8-3z' },
-                children: [],
+                tagName: 'a',
+                properties: {
+                  className: ['cta-line-form-link'],
+                  href: formHref,
+                  'data-track-cta': formTrack,
+                },
+                children: [{ type: 'text' as const, value: 'フォームで質問する →' }],
               },
             ],
           };
-          const formButton = {
-            type: 'element' as const,
-            tagName: 'a',
-            properties: {
-              className: ['cta-block-button', 'cta-line-button', 'cta-line-form'],
-              href: formHref,
-              'data-track-cta': formTrack,
-              style:
-                'display:inline-flex;align-items:center;gap:8px;background:#f6ce4a;color:#1a1a1a;' +
-                'font-weight:900;padding:14px 22px;border-radius:999px;text-decoration:none;' +
-                'font-size:16px;box-shadow:0 2px 8px rgba(0,0,0,0.12);',
-            },
-            children: [formIcon, { type: 'text' as const, value: 'フォームで質問する' }],
-          };
 
-          // LINE ボタン + PC では横に QR + フォームのボタン。特典カード型と特典なし型（簡素型）で同じ形を使う
+          // LINE ボタン（特典カード型はその下に注記）+ フォームの文字リンク、PC では右に QR。特典カード型と特典なし型（簡素型）で同じ形を使う
           // QR は CSS 側で `.cta-line-qr` を 1024px 以上だけ display:block にする
           const lineFoot = {
             type: 'element' as const,
             tagName: 'div',
             properties: {
               className: ['cta-line-foot'],
-              style: 'display:flex;flex-wrap:wrap;gap:12px 14px;align-items:center;justify-content:center;',
+              style: 'display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;',
             },
             children: [
               lineButton,
+              ...(isSimple ? [] : [{
+                type: 'element' as const,
+                tagName: 'p',
+                properties: { className: ['cta-line-note'] },
+                children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+              }]),
               {
                 type: 'element' as const,
                 tagName: 'a',
@@ -274,7 +248,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                   },
                 ],
               },
-              formButton,
+              formAlt,
             ] as Element[],
           };
 
@@ -557,12 +531,6 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                 },
                 // ボタン + PC では横に QR
                 lineFoot,
-                {
-                  type: 'element' as const,
-                  tagName: 'p',
-                  properties: { className: ['cta-line-note'] },
-                  children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
-                },
               ] as Element[],
             },
           ] as Element[];

@@ -516,15 +516,23 @@
     @apply no-underline;
     color: inherit;
   }
-  /* LINE のカードに並べる「フォームで相談する」。LINE とフォームに主従をつけないので、
-     形と大きさは LINE ボタン（.cta-line-button）と同じ。カードが緑と白だけで単調にならないよう、
-     塗りは Nobilva の黄色（冊子の表紙・LP の見出し帯と同じ #f6ce4a）にする */
-  .prose .cta-block-line a.cta-line-button.cta-line-form,
-  .cta-block-line .cta-line-button.cta-line-form {
-    background: #f6ce4a !important;
-    color: #1a1a1a !important;
+  /* LINE のカードの「LINEを使っていない方は フォームで質問する →」。
+     LINE が主で、フォームは LINE のハードルが高い人の控えなので、ボタンにせず小さな文字リンクにする */
+  .prose .cta-block-line .cta-line-form-alt,
+  .cta-block-line .cta-line-form-alt {
+    color: #fff;
+    font-size: 13px;
+    line-height: 1.6;
+    opacity: 0.95;
   }
-  /* 2つのボタンの幅をそろえる（スマホで縦に積んだときに、長さの違いで主従に見えないように） */
+  .prose .cta-block-line a.cta-line-form-link,
+  .cta-block-line a.cta-line-form-link {
+    color: #fff !important;
+    font-weight: 700;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    white-space: nowrap;
+  }
   .cta-block-line .cta-line-foot > .cta-line-button {
     min-width: 236px;
     justify-content: center;
@@ -579,10 +587,12 @@
       padding: 28px !important;
       display: grid !important;
       grid-template-columns: 42% 1fr;
+      /* 表紙の列は縦いっぱいに置き、右の列に特典名・箇条書き・ボタン・注記を積む
+         （ボタンを下に横一列で並べると、カードの四隅が空いて見えるため） */
       grid-template-areas:
         "left right"
-        "foot foot"
-        "note note";
+        "left foot";
+      grid-template-rows: auto 1fr;
       column-gap: 28px;
       row-gap: 2px;
       align-items: stretch;
@@ -625,14 +635,60 @@
     }
     .cta-line-inner-gift > .cta-line-foot {
       grid-area: foot;
-      justify-content: center;
+      align-items: flex-start !important;
+      align-self: start;
       margin-top: 0 !important;
+    }
+  }
+  /* QR が出る幅では、LINE ボタン・注記・フォームの文字リンクを縦に積み、その右に QR を添える */
+  @media (min-width: 1024px) {
+    .cta-block-line .cta-line-foot {
+      display: grid !important;
+      grid-template-columns: auto auto;
+      grid-template-areas:
+        "line qr"
+        "note qr"
+        "form qr";
+      gap: 8px 20px !important;
+      align-items: center;
+      justify-content: center;
+    }
+    .cta-block-line .cta-line-foot > .cta-line-button {
+      grid-area: line;
+      justify-self: start;
+    }
+    .cta-block-line .cta-line-foot > .cta-line-note {
+      grid-area: note;
+      max-width: 340px;
+    }
+    .cta-block-line .cta-line-foot > .cta-line-form-alt {
+      grid-area: form;
+      white-space: nowrap;
+    }
+    .cta-block-line .cta-line-foot > .cta-line-qr {
+      grid-area: qr;
+    }
+    /* 文字リンクの行は QR の下まで使う（右の列が狭い特典カード型でも QR がはみ出さないように） */
+    .cta-block-line .cta-line-foot {
+      grid-template-areas:
+        "line qr"
+        "note qr"
+        "form form";
+    }
+    .cta-line-inner-gift > .cta-line-foot {
+      justify-content: start;
+    }
+    /* 特典なし型は注記がないので、ボタンを QR の高さの中央に置く */
+    .cta-block-line .cta-line-inner-simple > .cta-line-foot {
+      grid-template-areas:
+        "line qr"
+        "form form";
     }
   }
 
   /* LINE ボタンの下の注記（LINE 登録だけで受け取れる・面談の申込みは要らない） */
   .cta-block-line .cta-line-note {
-    margin: 12px 0 0 !important;
+    margin: 0 !important;
     color: #fff !important;
     font-size: 11.5px;
     line-height: 1.6;
@@ -640,8 +696,8 @@
     text-align: center;
   }
   @media (min-width: 768px) {
-    .cta-line-inner-gift > .cta-line-note {
-      grid-area: note;
+    .cta-line-inner-gift .cta-line-note {
+      text-align: left;
     }
   }
 

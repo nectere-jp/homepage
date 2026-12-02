@@ -460,6 +460,7 @@ export default async function BlogPostPage(props: {
                       if (
                         className?.includes('cta-block-button') ||
                         className?.includes('cta-line-button') ||
+                        className?.includes('cta-line-form-link') ||
                         className?.includes('cta-line-qr') ||
                         className?.includes('cta-kindle-link')
                       ) {
