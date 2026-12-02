@@ -5,12 +5,12 @@ import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { CTAButton } from '../ui/CTAButton';
-import { SlotPicker } from './SlotPicker';
 
 /**
  * キミセン先行導入の面談お申し込みフォーム。
  * 郵送DMの「面談のお申し込み用紙」と同じ項目をそろえている（用紙のQRコードからここに来る）。
  * 送信先は /api/contact/kimisen。お問い合わせ一覧には種別「kimisen」で入る。
+ * 面談の日時はここでは聞かず、申し込みのあとに弊社から候補を出す。
  */
 
 export const KIMISEN_GRADES = ['中学生', '高校生', '浪人生'] as const;
@@ -21,8 +21,6 @@ export const KIMISEN_REQUESTS = [
   'まずメールで情報がほしい',
   '冬期講習のあとに連絡がほしい',
 ] as const;
-/** この希望を選んだときは、面談の日時を選んでもらう */
-const REQUESTS_NEEDING_SCHEDULE: string[] = [KIMISEN_REQUESTS[0], KIMISEN_REQUESTS[1]];
 
 type FormState = {
   school: string;
@@ -32,9 +30,6 @@ type FormState = {
   email: string;
   grades: string[];
   requests: string[];
-  scheduleSlots: string[];
-  noSlotAvailable: boolean;
-  scheduleCustom: string;
   message: string;
   privacy: boolean;
 };
@@ -47,9 +42,6 @@ const initialState: FormState = {
   email: '',
   grades: [],
   requests: [],
-  scheduleSlots: [],
-  noSlotAvailable: false,
-  scheduleCustom: '',
   message: '',
   privacy: false,
 };
@@ -116,8 +108,6 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
     setForm((prev) => ({ ...prev, [key]: value }));
 
-  const needsSchedule = form.requests.some((r) => REQUESTS_NEEDING_SCHEDULE.includes(r));
-
   const validate = (): boolean => {
     const next: Partial<Record<keyof FormState, string>> = {};
     if (!form.school.trim()) next.school = '塾名・校舎名をご記入ください';
@@ -125,10 +115,6 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       next.email = 'メールアドレスを正しくご記入ください';
     if (form.requests.length === 0) next.requests = 'ご希望を1つ以上お選びください';
-    if (needsSchedule) {
-      if (form.noSlotAvailable ? !form.scheduleCustom.trim() : form.scheduleSlots.length === 0)
-        next.scheduleSlots = '面談の日時を1つ以上お選びいただくか、ご希望の日時をご記入ください';
-    }
     if (!form.privacy) next.privacy = 'プライバシーポリシーへの同意が必要です';
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -145,9 +131,6 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          scheduleSlots: needsSchedule && !form.noSlotAvailable ? form.scheduleSlots : [],
-          scheduleCustom: needsSchedule && form.noSlotAvailable ? form.scheduleCustom : '',
-          noSlotAvailable: needsSchedule && form.noSlotAvailable,
           ...(refCode ? { ref: refCode } : {}),
         }),
       });
@@ -217,25 +200,6 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
         <Error field="requests" />
       </fieldset>
 
-      {needsSchedule && (
-        <fieldset>
-          <legend className="flex items-center text-sm font-bold text-blue mb-1">
-            面談のご希望日時 <Badge required />
-          </legend>
-          <p className="text-sm text-gray-500 mb-4">
-            面談は30分ほどで、料金はかかりません。日時が決まりましたら、メールでお知らせします。
-          </p>
-          <SlotPicker
-            selected={form.scheduleSlots}
-            onChange={(v) => set('scheduleSlots', v)}
-            noSlotAvailable={form.noSlotAvailable}
-            onNoSlotAvailableChange={(v) => set('noSlotAvailable', v)}
-            custom={form.scheduleCustom}
-            onCustomChange={(v) => set('scheduleCustom', v)}
-          />
-          <Error field="scheduleSlots" />
-        </fieldset>
-      )}
 
       <div>
         <label htmlFor="kimisen-message" className="flex items-center text-sm font-bold text-blue mb-2">

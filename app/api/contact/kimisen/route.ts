@@ -8,7 +8,7 @@ import { sendAdminNotificationEmail, sendAutoReplyEmail } from '@/lib/email';
  *
  * キミセン先行導入の面談お申し込み（app/[locale]/contact/kimisen）。
  * お問い合わせと同じ contacts コレクションに種別「kimisen」で保存する。
- * 希望日時は【希望日時】行に入れる。管理画面はこの行を読んで日程を確定する。
+ * 面談の日時はフォームでは聞かず、申し込みのあとに弊社から候補を出す。
  */
 
 const schema = z.object({
@@ -19,9 +19,6 @@ const schema = z.object({
   email: z.string().trim().email(),
   grades: z.array(z.string().max(20)).max(10),
   requests: z.array(z.string().max(50)).min(1).max(10),
-  scheduleSlots: z.array(z.string().max(40)).max(3),
-  noSlotAvailable: z.boolean().optional(),
-  scheduleCustom: z.string().max(300).optional(),
   message: z.string().max(2000).optional(),
   privacy: z.boolean().refine((v) => v === true),
   ref: z.string().max(40).optional(),
@@ -31,18 +28,11 @@ export async function POST(request: NextRequest) {
   try {
     const data = schema.parse(await request.json());
 
-    const schedule = data.noSlotAvailable
-      ? data.scheduleCustom?.trim()
-        ? `候補なし: ${data.scheduleCustom.trim()}`
-        : ''
-      : data.scheduleSlots.join(' / ');
-
     const lines = [
       `【塾名・校舎名】${data.school}`,
       ...(data.position ? [`【役職】${data.position}`] : []),
       `【対象の学年】${data.grades.join('、') || '未入力'}`,
       `【ご希望】${data.requests.join('、')}`,
-      ...(schedule ? [`【希望日時】${schedule}`] : []),
       ...(data.ref ? [`【経路】${data.ref}`] : []),
       '',
       data.message?.trim() || '（ご質問などはありません）',
