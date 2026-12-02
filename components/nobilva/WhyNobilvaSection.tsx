@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import type { ReactNode } from "react";
 import Image from "next/image";
 import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
-import { NobilvaLogo } from "./Icons";
 import { CTABanner } from "./CTABanner";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 import { OutlineLink } from "./OutlineLink";
-import { BASIC_PRICE } from "./PricingSection";
 
 interface Reason {
   title: ReactNode;
@@ -16,7 +14,6 @@ interface Reason {
   description: ReactNode;
   image?: string;
   placeholder?: boolean;
-  chart?: boolean;
   link?: { label: string; href: string };
 }
 
@@ -30,7 +27,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           学習<wbr />サポート
         </>
       ),
-      imageAlt: "野球選手特有の事情に合わせた学習サポート",
+      imageAlt: "練習の日は45分、オフの日は90分、試合と遠征の日は15分にした1週間の計画の例",
       description: (
         <>
           練習スケジュール・<wbr />遠征・<wbr />疲労度を<wbr />考慮した計画を、<wbr />
@@ -50,7 +47,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           最低限の<wbr />「オール3<wbr />死守」
         </>
       ),
-      imageAlt: "どんな進路も逃さない最低限のオール3死守",
+      imageAlt: "5教科すべて3をとると、スポーツ推薦・推薦入試・一般入試のどれも選べることを示す図",
       description: (
         <>
           野球推薦でも、<wbr />一般受験でも、<wbr />指定校推薦でも、<wbr />
@@ -58,7 +55,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           Nobilvaは<wbr />国数英理社の<wbr />5教科<wbr />すべてで<wbr />最低ラインを<wbr />守る<wbr />戦略を<wbr />立てます。
         </>
       ),
-      image: "/images/nobilva/why/02-baseline.png",
+      image: "/images/nobilva/why/02-all3.png",
     },
     {
       title: (
@@ -68,7 +65,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           練習で<wbr />疲れた日の<wbr />「最低限」が<wbr />守れる
         </>
       ),
-      imageAlt: "毎日サポートがあるから練習で疲れた日の最低限が守れる",
+      imageAlt: "ふだんの日は約60分、疲れた日は15分のメニューにする例",
       description: (
         <>
           「今日は疲れたから無理」を<wbr />ゼロに<wbr />するのではなく、<wbr />
@@ -76,7 +73,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           毎日<wbr />メンターに<wbr />報告するから、<wbr />サボりたい日も<wbr />最低限だけは<wbr />守れます。
         </>
       ),
-      image: "/images/nobilva/why/03-tired-day-menu.png",
+      image: "/images/nobilva/why/03-tired-day.png",
     },
     {
       title: (
@@ -86,86 +83,16 @@ function buildReasons(diagnosisHref: string): Reason[] {
           圧倒的に<wbr />お得
         </>
       ),
-      imageAlt: "全教科込みの金額だから圧倒的にお得",
+      imageAlt: "Nobilvaは月18,000円から（税抜）、一般的な学習塾は月3〜5万円であることを比べた図",
       description: (
         <>
           一見<wbr />安く見える<wbr />塾や<wbr />学習サービスも、<wbr />5教科を<wbr />カバーしようと<wbr />すると<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
           Nobilvaなら、<wbr />2万円台で<wbr />週1面談での<wbr />日割り計画と<wbr />毎日の<wbr />進捗確認が<wbr />すべて<wbr />含まれています。
         </>
       ),
-      chart: true,
+      image: "/images/nobilva/why/04-cost.png",
     },
   ];
-}
-
-/** 保護者向け資料（11/21版）の横棒グラフと同じ並び。max は横幅 100% にあたる金額 */
-const COST_MAX = 70000;
-
-function MiniCostChart() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [visible, setVisible] = useState(false);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setVisible(true); observer.disconnect(); } },
-      { threshold: 0.3 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
-  const pct = (yen: number) => (visible ? `${(yen / COST_MAX) * 100}%` : "0%");
-  const bar = "absolute inset-y-0 left-0 transition-all duration-1000 ease-out";
-
-  return (
-    <div ref={ref} className="bg-white rounded-lg p-5 aspect-[4/3] flex flex-col justify-center gap-5 md:gap-6">
-      {/* 学習塾（5教科）: 3万円までを濃く、5万円までを薄く */}
-      <div>
-        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">学習塾（5教科）</p>
-        <div className="relative h-7 md:h-8">
-          <div className={`${bar} bg-gray-300`} style={{ width: pct(50000) }} />
-          <div className={`${bar} bg-gray-500`} style={{ width: pct(30000) }} />
-          <span
-            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-gray-700 whitespace-nowrap transition-all duration-1000 ease-out"
-            style={{ left: pct(50000) }}
-          >
-            月3〜5万円
-          </span>
-        </div>
-      </div>
-
-      {/* 個別指導（5教科）: 6万円〜（右端を矢印に） */}
-      <div>
-        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">個別指導（5教科）</p>
-        <div className="relative h-7 md:h-8">
-          <div
-            className={`${bar} bg-gray-400 flex items-center justify-end pr-4`}
-            style={{ width: pct(60000), clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)" }}
-          >
-            <span className="text-xs md:text-sm font-bold text-white whitespace-nowrap">月6万円〜</span>
-          </div>
-        </div>
-      </div>
-
-      {/* Nobilva: ベーシックプランの月額 */}
-      <div>
-        <div className="mb-1"><NobilvaLogo height={14} /></div>
-        <div className="relative h-7 md:h-8">
-          <div className={`${bar} bg-nobilva-accent`} style={{ width: pct(BASIC_PRICE) }} />
-          <span
-            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-nobilva-accent whitespace-nowrap transition-all duration-1000 ease-out"
-            style={{ left: pct(BASIC_PRICE) }}
-          >
-            月{BASIC_PRICE.toLocaleString()}円 全教科込み
-          </span>
-        </div>
-      </div>
-
-      <p className="text-[10px] md:text-xs text-gray-400 text-right">※Nobilvaはベーシックプランの月額（税抜）</p>
-    </div>
-  );
 }
 
 interface WhyNobilvaSectionProps {
@@ -194,11 +121,9 @@ export function WhyNobilvaSection({
             key={i}
             className="flex flex-col md:flex-row items-center gap-6 md:gap-10"
           >
-            {/* 左: 画像 or チャート */}
-            <div className="w-3/4 max-w-[280px] mx-auto md:w-[38%] md:max-w-none md:mx-0 shrink-0">
-              {reason.chart ? (
-                <MiniCostChart />
-              ) : reason.placeholder ? (
+            {/* 左: 画像 */}
+            <div className="w-full md:w-[38%] shrink-0">
+              {reason.placeholder ? (
                 <div className="aspect-[4/3] bg-gray-200 rounded-lg" />
               ) : reason.image ? (
                 <div className="relative aspect-[4/3] rounded-lg overflow-hidden">
