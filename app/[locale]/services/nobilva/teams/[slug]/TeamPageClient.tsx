@@ -306,8 +306,10 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
       badge: "練習や試合のスケジュールに合わせて\n作成します！",
       body:
         "専属メンターが練習・試合スケジュールと得意不得意、学校の進度を踏まえて、1週間分の日割り学習計画を作成します。",
-      imageSrc: "/images/nobilva/tasklist.png",
-      imageAlt: "Nobilva の学習計画画面（日割りタスクリスト）",
+      imageSrc: "/images/nobilva/app-plan.png",
+      imageWidth: 854,
+      imageHeight: 1183,
+      imageAlt: "Nobilva の学習計画画面（今日やること）",
     },
     {
       no: "②",
@@ -316,7 +318,9 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
       badge: "習慣づくりを徹底的にサポート！",
       body:
         "毎日ひとことチャットで報告。メンターが24時間以内に返信し、必要に応じて翌日の計画を微調整します。",
-      imageSrc: "/images/nobilva/chat.png",
+      imageSrc: "/images/nobilva/app-chat.png",
+      imageWidth: 910,
+      imageHeight: 1098,
       imageAlt: "Nobilva のメンターとのチャット画面",
     },
   ];
@@ -347,17 +351,15 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
               {p.body}
             </p>
 
-            <div className="relative mt-5 max-w-[280px] md:max-w-[320px] mx-auto">
-              {/* 画像は上部だけ見えて下は見切れるデザイン（aspect-[6/5] で ~38% 表示） */}
-              <div className="aspect-[6/5] overflow-hidden">
-                <Image
-                  src={p.imageSrc}
-                  alt={p.imageAlt}
-                  width={800}
-                  height={1700}
-                  className="w-full h-auto object-cover object-top"
-                />
-              </div>
+            <div className="relative mt-5 max-w-[240px] md:max-w-[280px] mx-auto">
+              {/* 画像は端末の上部だけを切り出したもの（保護者向け資料と同じ画面） */}
+              <Image
+                src={p.imageSrc}
+                alt={p.imageAlt}
+                width={p.imageWidth}
+                height={p.imageHeight}
+                className="w-full h-auto"
+              />
               <div
                 className="absolute -top-3 -left-2 md:-left-4 bg-nobilva-main text-gray-900 font-black text-xs md:text-sm px-3 py-1.5 shadow-md z-10 whitespace-pre-line"
                 style={{ transform: "rotate(-4deg)" }}
