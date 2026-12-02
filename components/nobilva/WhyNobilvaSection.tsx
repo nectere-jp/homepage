@@ -75,7 +75,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           毎日<wbr />メンターに<wbr />報告するから、<wbr />サボりたい日も<wbr />最低限だけは<wbr />守れます。
         </>
       ),
-      image: "/images/nobilva/why/03-daily-support.png",
+      image: "/images/nobilva/why/03-tired-day-menu.png",
     },
     {
       title: (
