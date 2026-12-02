@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { headers } from "next/headers";
 import { Noto_Sans_JP } from "next/font/google";
 import Script from "next/script";
+import { ctaExperimentBootScript } from "@/lib/cta-experiments";
 import "./globals.css";
 
 const VALID_LANGS = ['ja', 'en', 'de'] as const;
@@ -47,6 +48,10 @@ export default async function RootLayout({
         {/* ?internal=1 フラグを全ページで即座にキャプチャ → localStorage 永続化 */}
         <Script id="internal-flag" strategy="beforeInteractive">
           {`try{if(new URLSearchParams(location.search).get('internal')==='1')localStorage.setItem('nectere_internal','1')}catch(e){}`}
+        </Script>
+        {/* CTA の 1 週ごとの比較: 開いた日付のパターンを <html data-cta-<項目>> に付ける（lib/cta-experiments.ts） */}
+        <Script id="cta-experiments" strategy="beforeInteractive">
+          {ctaExperimentBootScript()}
         </Script>
         {/* 自サイトのドメインへの事前接続（フォントファイルが自サイトから提供されるため） */}
         <link rel="preconnect" href="https://www.nectere.jp" />

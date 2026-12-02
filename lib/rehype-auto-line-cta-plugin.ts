@@ -56,12 +56,10 @@ function applyGiftToExistingCard(node: Element, giftKey: LineGiftKey) {
   };
 }
 
-/** カードを置く位置の目安（本文の文字数に対する割合） */
-const TARGET_RATIO = 0.4;
 /** h2 がこの数より少ない短い記事には入れない */
 const MIN_H2 = 4;
-/** この見出しの直前には置かない（本論が終わったあとの節） */
-const TAIL_HEADING_RE = /よくある質問|まとめ|参考にした資料|出典/;
+/** 手で置いた `:::cta-line` が本文のこの割合より前にあれば、冒頭のコンパクト型は入れない */
+const EARLY_MANUAL_RATIO = 0.3;
 
 function textOf(node: RootContent | ElementContent): string {
   if (node.type === 'text') return node.value;
@@ -80,28 +78,27 @@ function hasClass(node: RootContent, name: string): boolean {
 }
 
 /**
- * `:::cta-line` を書いていない記事に、LINE・フォームのカードを自動で入れる。
+ * Nobilva の記事の冒頭に、LINE のコンパクト型カードを自動で入れる。
  *
- * リライト前の記事は CTA が記事末の面談 1 つだけで、スマホでは 14〜27 画面スクロールしないと
- * 1 つも出てこない。Markdown を触らずに、本文の 4 割あたりの h2 の直前にカードを出す。
- * 記事に `:::cta-line` を手で置けば、そちらが優先されてこの処理は働かない。
+ * 平均スクロールが本文の 36〜55% で、本文の 4 割あたりに置いていたカードは半分近くの読者に見られていなかった。
+ * 冒頭で答えを書いた最初の節が終わったところ（2 つ目の h2 の直前）に、表紙・特典名・ボタンだけの
+ * 背の低いカードを置く。Markdown は触らない。
  *
- * - remarkCtaPlugin が作るのと同じ形（div.cta-block.cta-block-line + [CTA_BLOCK:JSON]）で入れるので、
- *   rehypeCtaPlugin の前に置く
- * - 野球の中学生向け（と対象学年が未設定）の記事は特典カード型、
- *   野球以外の競技と高校生向けの記事は特典なし型（特典の冊子は野球×高校受験のため）
- * - 計測 ID は `<スラッグの _ 区切り>_auto_line`。手で置いたカード（_mid_line）と区別できる
+ * - h2 が 4 つ未満の短い記事には入れない
+ * - 手で置いた `:::cta-line` が本文の 3 割より前にある記事には入れない。手で置いたカードは今の位置のまま残す
+ * - remarkCtaPlugin が作るのと同じ形（div.cta-block.cta-block-line + [CTA_BLOCK:JSON]）に
+ *   cta-block-line-compact を足して入れるので、rehypeCtaPlugin の前に置く
+ * - 特典: frontmatter の lineGift があればその特典、なければ野球の中学生向けは guide、
+ *   野球以外の競技と高校生向けは特典なし型（特典の冊子は野球×高校受験のため）
+ * - 計測 ID は `<スラッグの _ 区切り>_top_line` + 特典の trackSuffix
  */
 export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (options) => {
   return (tree) => {
     if (!options?.enabled) return;
     const children = tree.children;
     const existing = children.filter((n): n is Element => hasClass(n, 'cta-block-line'));
-    if (existing.length > 0) {
-      if (options.lineGift && options.lineGift !== 'guide') {
-        existing.forEach((n) => applyGiftToExistingCard(n, options.lineGift as LineGiftKey));
-      }
-      return;
+    if (existing.length > 0 && options.lineGift && options.lineGift !== 'guide') {
+      existing.forEach((n) => applyGiftToExistingCard(n, options.lineGift as LineGiftKey));
     }
 
     // 本文の長さを測る。CTA ブロック（中身は JSON の文字列）は数えない
@@ -114,27 +111,25 @@ export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (opti
       .filter((i) => i >= 0);
     if (h2Indexes.length < MIN_H2) return;
 
-    // 最初の h2 と、本論のあとの節（よくある質問・まとめ・参考資料）を除いて、4 割にいちばん近い h2 を選ぶ
-    let best = -1;
-    let bestDiff = Infinity;
+    // 手で置いたカードが本文の 3 割より前にあれば、それが冒頭のカードの役目をする
     let offset = 0;
-    children.forEach((node, i) => {
-      if (i !== h2Indexes[0] && isElement(node, 'h2') && !TAIL_HEADING_RE.test(textOf(node))) {
-        const diff = Math.abs(offset / total - TARGET_RATIO);
-        if (diff < bestDiff) {
-          bestDiff = diff;
-          best = i;
-        }
-      }
+    for (let i = 0; i < children.length; i++) {
+      if (hasClass(children[i], 'cta-block-line') && offset / total < EARLY_MANUAL_RATIO) return;
       offset += lengths[i];
-    });
-    if (best === -1) return;
+    }
+
+    const insertAt = h2Indexes[1];
 
     const isSports = options.targetSport === 'sports';
     const isHighSchool = options.targetStage === 'high-school';
-    const giftKey = options.lineGift;
+    // lineGift があればその特典。なければ野球の中学生向けは guide、野球以外の競技と高校生向けは特典なし
+    const giftKey: LineGiftKey | null = options.lineGift
+      ? options.lineGift
+      : isSports || isHighSchool
+        ? null
+        : 'guide';
     const gift = giftKey ? getLineGift(giftKey) : null;
-    const id = `${options.slug.replace(/-/g, '_')}_auto_line${gift ? gift.trackSuffix : ''}`;
+    const id = `${options.slug.replace(/-/g, '_')}_top_line${gift ? gift.trackSuffix : ''}`;
     const data: Record<string, string> = gift
       ? {
           type: 'line',
@@ -143,34 +138,27 @@ export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (opti
           giftKey: giftKey as string,
           button: 'LINEで受け取る',
           link: LINE_ADD_URL,
+          compact: '1',
         }
-      : isSports || isHighSchool
-        ? {
-            type: 'line',
-            id,
-            title: isHighSchool
-              ? `${isSports ? '部活' : '野球'}と勉強の‖両立について‖相談してみませんか`
-              : '部活と高校受験の‖両立について‖相談してみませんか',
-            description: 'LINEでもフォームでも‖受け付けています。‖LINEでは、‖受験に関するお知らせも‖お届けします。',
-            button: 'LINEで相談する',
-            link: LINE_ADD_URL,
-          }
-        : {
-            type: 'line',
-            id,
-            gift: '高校受験の基本のき‖（野球×高校受験 両立ガイド）',
-            button: 'LINEで受け取る',
-            link: LINE_ADD_URL,
-          };
+      : {
+          type: 'line',
+          id,
+          title: isHighSchool
+            ? `${isSports ? '部活' : '野球'}と勉強の‖両立について‖相談してみませんか`
+            : '部活と高校受験の‖両立について‖相談してみませんか',
+          button: 'LINEで相談する',
+          link: LINE_ADD_URL,
+          compact: '1',
+        };
 
     const card: Element = {
       type: 'element',
       tagName: 'div',
       properties: {
-        className: ['cta-block', 'cta-block-line'],
+        className: ['cta-block', 'cta-block-line', 'cta-block-line-compact'],
         'data-cta-type': 'line',
         'data-cta-title': data.title || '',
-        'data-cta-description': data.description || '',
+        'data-cta-description': '',
         'data-cta-button': data.button,
         'data-cta-link': data.link,
         'data-cta-id': id,
@@ -178,6 +166,6 @@ export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (opti
       },
       children: [{ type: 'text', value: `[CTA_BLOCK:${JSON.stringify(data)}]` }],
     };
-    children.splice(best, 0, card, { type: 'text', value: '\n' });
+    children.splice(insertAt, 0, card, { type: 'text', value: '\n' });
   };
 };

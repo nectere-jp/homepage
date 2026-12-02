@@ -1,6 +1,47 @@
 {
-  "updatedAt": "2026-11-25T05:55:40.228Z",
+  "updatedAt": "2026-12-02T04:15:53.919Z",
   "posts": [
+    {
+      "slug": "koukou-sports-suisen-mensetsu",
+      "title": "高校のスポーツ推薦の面接で聞かれること｜部活と勉強の質問への答え方と練習の進め方",
+      "description": "高校のスポーツ推薦の面接では、その高校を選んだ理由、中学の部活で力を入れたこと、高校で競技と勉強をどう両立するかがよく聞かれます。答えは文を丸暗記せず、自分が実際にしてきたことを1つずつ短いメモにして、12月から声に出して答える練習をしておくと、言い方を変えた追加の質問にも落ち着いて答えることができます。",
+      "date": "2026-11-27",
+      "author": "中村龍人",
+      "category": "進路・受験",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "スポーツ推薦",
+        "面接",
+        "高校受験",
+        "部活"
+      ],
+      "image": "/images/blog/koukou-sports-suisen-mensetsu-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mwyi1efn_gmn7djle",
+        "secondaryKeywords": [
+          "スポーツ推薦 面接 聞かれること",
+          "高校 スポーツ推薦 面接 志望理由",
+          "高校推薦 面接 質問",
+          "スポーツ推薦 面接 落ちる"
+        ],
+        "relatedArticles": [
+          "toritsu-sports-suisen",
+          "sports-suisen-taisaku-itsukara",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "sports-tokutaisei"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "career",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
+    },
     {
       "slug": "bukatsu-chugakusei-test-benkyou",
       "title": "部活がある中学生のテスト勉強の方法｜覚える問題と解く問題を分けるやり方と前日までの進め方",
@@ -706,9 +747,10 @@
     },
     {
       "slug": "study-plan-continuation-junior-high-school",
-      "title": "なぜ学習計画は三日坊主で終わる？ 中学生が「続けられる子」に変わる5ステップ",
-      "description": "中学生の学習計画が三日坊主で終わってしまう根本原因を解説。やる気や根性の問題ではなく、計画の立て方や環境設定に原因があります。思春期特有の心理を踏まえた習慣化の具体的ステップと、保護者の適切な関わり方を紹介します。",
+      "title": "勉強が続かない中学生へ｜部活で予定どおりにいかなくても勉強を続ける立て直し方",
+      "description": "部活がある中学生の勉強は、練習が延びた日や試合の日に予定どおりにできず、遅れた分が気になってやる気が下がったところで止まってしまうことがよくあります。ゆとりのある1週間の計画にしてやった量を記録し、止まったときは少ない量から再開すると、勉強を続けやすくなります。",
       "date": "2026-04-04",
+      "dateModified": "2026-11-27",
       "author": "中村龍人",
       "category": "学習のコツ",
       "categoryType": "article",
@@ -716,21 +758,30 @@
         "nobilva"
       ],
       "tags": [
-        "野球",
-        "野球部",
-        "勉強両立",
-        "学習習慣"
+        "部活",
+        "勉強計画",
+        "学習習慣",
+        "勉強両立"
       ],
-      "image": "/images/blog/1779778751060-402e8ac2.jpg",
+      "image": "/images/blog/study-plan-continuation-junior-high-school-thumb.png",
       "seo": {
         "primaryKeyword": "kw_mnkgym4i_5rmcto7m",
-        "secondaryKeywords": [],
-        "relatedArticles": []
+        "secondaryKeywords": [
+          "勉強が続かない",
+          "勉強 集中力 続かない",
+          "勉強 三日坊主 中学生"
+        ],
+        "relatedArticles": [
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "bukatsu-chugakusei-test-benkyou",
+          "bukatsu-kitaku-go-benkyou-shinasai-ryouritsu"
+        ]
       },
       "locale": "ja",
       "published": true,
-      "targetReader": "both",
-      "targetStage": "junior-high"
+      "targetReader": "student",
+      "targetStage": "junior-high",
+      "lineGift": "test-plan"
     },
     {
       "slug": "club-camp-study-balance-methods-junior-high",
@@ -817,7 +868,7 @@
     {
       "slug": "sports-suisen-taisaku-itsukara",
       "title": "野球推薦で高校から声がかかる時期はいつ？中3夏の大会前後が中心｜スカウトの流れと学年別の準備",
-      "description": "野球推薦で高校から声がかかる時期は、中3夏の大会の前後から、私立高校の入試相談がある12月より前が中心です。中3になる前の冬に、高校の関係者が中学野球の現場で選手を見ていることもあります。",
+      "description": "野球推薦で高校から声がかかる時期は、中3夏の大会の前後から、私立高校の入試相談がある12月より前が中心です。高校から推薦が来なかったときは、体験入部に自分から申し込んだり、顧問の先生に相談したりして推薦を目指すこともできます。",
       "date": "2026-03-12",
       "dateModified": "2026-11-13",
       "author": "中村龍人",
