@@ -44,8 +44,8 @@ export function EmpathySection() {
 
           {/* 右: オール3死守 */}
           <div className="w-full md:w-1/2 text-center md:text-left">
-            <p className="text-base md:text-lg lg:text-xl font-bold text-gray-600 mb-3 md:mb-4">
-              どんな進路にも必要な最低ライン
+            <p className="text-xl md:text-2xl lg:text-3xl font-black text-gray-900 mb-2 md:mb-3">
+              5教科
             </p>
             <p className="flex flex-wrap gap-2 md:gap-3 justify-center md:justify-start">
               <span className="inline-flex gap-2 md:gap-3">
@@ -71,6 +71,10 @@ export function EmpathySection() {
             </p>
             <p className="text-2xl md:text-3xl font-black text-gray-900 mt-2">
               を目指します
+            </p>
+            <p className="text-sm md:text-base text-gray-700 leading-relaxed mt-4 md:mt-5 break-keep">
+              5教科<wbr />オール3は、<wbr />野球推薦、<wbr />推薦入試、<wbr />一般入試など、<wbr />
+              どんな進路でも<wbr />必要になる<wbr />最低限の<wbr />成績です。
             </p>
             <p className="text-xs md:text-sm text-gray-500 mt-2 md:mt-3">
               ＊成績を保証するものではありません
