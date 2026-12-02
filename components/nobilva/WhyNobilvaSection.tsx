@@ -25,18 +25,20 @@ function buildReasons(diagnosisHref: string): Reason[] {
     {
       title: (
         <>
-          野球選手<wbr />特有の<wbr />事情に<wbr />合わせた
+          練習や<wbr />試合の<wbr />予定に<wbr />合わせた
           <br />
           学習<wbr />サポート
         </>
       ),
-      imageAlt: "野球選手特有の事情に合わせた学習サポート",
+      imageAlt: "練習や試合の予定に合わせた学習サポート",
       description: (
         <>
           練習スケジュール・<wbr />遠征・<wbr />疲労度を<wbr />考慮した計画を、<wbr />
-          毎週<wbr />メンターと<wbr />作成。<wbr />
+          毎週<wbr />メンターと<wbr />作成します。<wbr />
           試合や<wbr />遠征の<wbr />前後は<wbr />最小限に、<wbr />オフの日や<wbr />テスト前は<wbr />集中的にと、<wbr />
-          野球の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。
+          部活の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。<wbr />
+          たとえば<wbr />野球部なら、<wbr />夏の<wbr />大会前は<wbr />英単語だけに<wbr />絞り、<wbr />
+          大会の<wbr />あとに<wbr />5教科の<wbr />遅れを<wbr />取り戻すと<wbr />いった<wbr />組み方を<wbr />します。
         </>
       ),
       image: "/images/nobilva/why/01-week-plan.png",
@@ -53,7 +55,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
       imageAlt: "どんな進路も逃さない最低限のオール3死守",
       description: (
         <>
-          野球推薦でも、<wbr />一般受験でも、<wbr />指定校推薦でも、<wbr />
+          スポーツ推薦でも、<wbr />一般受験でも、<wbr />指定校推薦でも、<wbr />
           内申点「オール3」が<wbr />進路を<wbr />選ぶときの<wbr />土台に<wbr />なります。<wbr />
           Nobilvaは<wbr />国数英理社の<wbr />5教科<wbr />すべてで<wbr />最低ラインを<wbr />守る<wbr />戦略を<wbr />立てます。
         </>
@@ -63,17 +65,18 @@ function buildReasons(diagnosisHref: string): Reason[] {
     {
       title: (
         <>
-          毎日<wbr />サポートが<wbr />あるから
+          疲れた日用の<wbr />メニューが<wbr />あるから
           <br />
-          練習で<wbr />疲れた日の<wbr />「最低限」が<wbr />守れる
+          練習の<wbr />あとも<wbr />「最低限」が<wbr />守れる
         </>
       ),
-      imageAlt: "毎日サポートがあるから練習で疲れた日の最低限が守れる",
+      imageAlt: "疲れた日用のメニューがあるから練習のあとも最低限が守れる",
       description: (
         <>
-          「今日は疲れたから無理」を<wbr />ゼロに<wbr />するのではなく、<wbr />
-          疲れた日用の<wbr />15分<wbr />メニューを<wbr />用意。<wbr />
-          毎日<wbr />メンターに<wbr />報告するから、<wbr />サボりたい日も<wbr />最低限だけは<wbr />守れます。
+          「今日は疲れたから無理」という日の<wbr />ために、<wbr />
+          15分で<wbr />できる<wbr />メニューを<wbr />計画に<wbr />入れておきます。<wbr />
+          ベーシックプランでは<wbr />毎日<wbr />メンターに<wbr />報告するので、<wbr />
+          サボりたい日も<wbr />最低限だけは<wbr />守ることが<wbr />できます。
         </>
       ),
       image: "/images/nobilva/why/03-tired-day-menu.png",
