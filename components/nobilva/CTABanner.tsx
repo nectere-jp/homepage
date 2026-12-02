@@ -212,7 +212,7 @@ export function CTABanner({
         data-track-cta={`${trackPrefix}-form`}
         className="flex items-center justify-between gap-3 border-t border-white/30 px-6 md:px-8 py-3.5 text-sm md:text-base font-bold text-white hover:bg-[#05b34c] transition-colors"
       >
-        フォームで相談する
+        フォームで質問する
         <span aria-hidden="true">→</span>
       </Link>
       </div>
