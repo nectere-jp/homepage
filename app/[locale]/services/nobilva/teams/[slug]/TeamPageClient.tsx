@@ -233,7 +233,7 @@ function TeamHero({ team }: { team: Team }) {
               </p>
 
               {/* Line 2: 野球 / 勉強 を白ボックス+オレンジ文字で強調 */}
-              <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
+              <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
                 <span className="inline-block bg-white text-nobilva-accent px-2 md:px-3 pt-0.5 pb-1.5 md:pt-1 md:pb-2.5 mr-1">
                   野球
                 </span>
@@ -245,7 +245,7 @@ function TeamHero({ team }: { team: Team }) {
               </p>
 
               {/* Line 3 */}
-              <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
+              <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
                 サポートします
               </p>
             </div>
