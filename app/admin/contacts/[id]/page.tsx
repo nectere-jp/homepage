@@ -165,10 +165,6 @@ export default function ContactDetailPage(props: {
   if (!contact) return null;
 
   const isDiagnosis = contact.inquiryType === "nobilva-diagnosis";
-  // キミセンの面談お申し込み（/contact/kimisen）も希望日時があれば日程を確定できる
-  const hasSchedule =
-    isDiagnosis ||
-    (contact.inquiryType === "kimisen" && /【希望日時】/.test(contact.message));
 
   return (
     <div>
@@ -265,8 +261,8 @@ export default function ContactDetailPage(props: {
             </div>
           </div>
 
-          {/* Schedule Assignment (Nobilva diagnosis / Kimisen) */}
-          {hasSchedule && params && (
+          {/* Schedule Assignment (diagnosis only) */}
+          {isDiagnosis && params && (
             <ScheduleAssignment
               contactId={params.id}
               contact={contact}
@@ -482,7 +478,6 @@ const ScheduleAssignment = ({
             dateDisplay: formatDateDisplay(date),
             userName: contact.name,
             userEmail: contact.email,
-            service: contact.inquiryType === "kimisen" ? "kimisen" : "nobilva",
           }),
         }
       );
@@ -526,7 +521,6 @@ const ScheduleAssignment = ({
             action: "reschedule",
             userName: contact.name,
             userEmail: contact.email,
-            service: contact.inquiryType === "kimisen" ? "kimisen" : "nobilva",
             message: rescheduleMsg,
           }),
         }
