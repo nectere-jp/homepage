@@ -80,12 +80,12 @@ function buildReasons(diagnosisHref: string): Reason[] {
     {
       title: (
         <>
-          塾や<wbr />他の<wbr />オンライン<wbr />学習塾より
+          全教科<wbr />込みの<wbr />金額だから
           <br />
           圧倒的に<wbr />お得
         </>
       ),
-      imageAlt: "塾や他のオンライン学習塾より圧倒的にお得",
+      imageAlt: "全教科込みの金額だから圧倒的にお得",
       description: (
         <>
           通塾型の塾は<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
