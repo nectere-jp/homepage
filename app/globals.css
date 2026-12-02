@@ -516,22 +516,25 @@
     @apply no-underline;
     color: inherit;
   }
-  /* LINE のカードの「LINEを使っていない方は フォームで質問する →」。
-     LINE が主で、フォームは LINE のハードルが高い人の控えなので、ボタンにせず小さな文字リンクにする */
-  .prose .cta-block-line .cta-line-form-alt,
-  .cta-block-line .cta-line-form-alt {
-    color: #fff;
-    font-size: 13px;
-    line-height: 1.6;
-    opacity: 0.95;
-  }
+  /* LINE のカードの「フォームで質問する」。LINE が主で、フォームは LINE のハードルが高い人の控えなので、
+     塗りの LINE ボタンより一段弱い白枠のボタンにする（幅は LINE ボタンと同じ） */
   .prose .cta-block-line a.cta-line-form-link,
   .cta-block-line a.cta-line-form-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 236px;
+    padding: 10px 22px;
+    border: 2px solid #fff;
+    border-radius: 999px;
     color: #fff !important;
-    font-weight: 700;
-    text-decoration: underline !important;
-    text-underline-offset: 3px;
-    white-space: nowrap;
+    font-size: 15px;
+    font-weight: 800;
+    text-decoration: none !important;
+    transition: background-color 0.2s;
+  }
+  .cta-block-line a.cta-line-form-link:hover {
+    background: rgba(255, 255, 255, 0.12);
   }
   .cta-block-line .cta-line-foot > .cta-line-button {
     min-width: 236px;
@@ -640,15 +643,15 @@
       margin-top: 0 !important;
     }
   }
-  /* QR が出る幅では、LINE ボタン・注記・フォームの文字リンクを縦に積み、その右に QR を添える */
+  /* QR が出る幅では、LINE とフォームのボタンを縦に積んで右に QR を添え、注記はその下に置く */
   @media (min-width: 1024px) {
     .cta-block-line .cta-line-foot {
       display: grid !important;
       grid-template-columns: auto auto;
       grid-template-areas:
         "line qr"
-        "note qr"
-        "form qr";
+        "form qr"
+        "note note";
       gap: 8px 20px !important;
       align-items: center;
       justify-content: center;
@@ -659,30 +662,22 @@
     }
     .cta-block-line .cta-line-foot > .cta-line-note {
       grid-area: note;
-      max-width: 340px;
     }
     .cta-block-line .cta-line-foot > .cta-line-form-alt {
       grid-area: form;
-      white-space: nowrap;
     }
     .cta-block-line .cta-line-foot > .cta-line-qr {
       grid-area: qr;
     }
-    /* 文字リンクの行は QR の下まで使う（右の列が狭い特典カード型でも QR がはみ出さないように） */
-    .cta-block-line .cta-line-foot {
-      grid-template-areas:
-        "line qr"
-        "note qr"
-        "form form";
-    }
+
     .cta-line-inner-gift > .cta-line-foot {
       justify-content: start;
     }
-    /* 特典なし型は注記がないので、ボタンを QR の高さの中央に置く */
+    /* 特典なし型は注記がないので、2つのボタンと QR だけ */
     .cta-block-line .cta-line-inner-simple > .cta-line-foot {
       grid-template-areas:
         "line qr"
-        "form form";
+        "form qr";
     }
   }
 
