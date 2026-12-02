@@ -24,18 +24,20 @@ function buildReasons(diagnosisHref: string): Reason[] {
     {
       title: (
         <>
-          野球選手<wbr />特有の<wbr />事情に<wbr />合わせた
+          練習や<wbr />試合の<wbr />予定に<wbr />合わせた
           <br />
           学習<wbr />サポート
         </>
       ),
-      imageAlt: "野球選手特有の事情に合わせた学習サポート",
+      imageAlt: "練習や試合の予定に合わせた学習サポート",
       description: (
         <>
           練習スケジュール・<wbr />遠征・<wbr />疲労度を<wbr />考慮した計画を、<wbr />
-          毎週<wbr />メンターと<wbr />作成。<wbr />
+          毎週<wbr />メンターと<wbr />作成します。<wbr />
           試合直前は最小限に、<wbr />テスト前は集中的にと、<wbr />
-          野球の<wbr />年間サイクルに<wbr />合わせて<wbr />学習量を<wbr />調整します。
+          部活の<wbr />年間の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。<wbr />
+          たとえば<wbr />野球部なら、<wbr />夏の<wbr />大会前は<wbr />英単語だけに<wbr />絞り、<wbr />
+          大会の<wbr />あとに<wbr />5教科の<wbr />遅れを<wbr />取り戻すと<wbr />いった<wbr />組み方を<wbr />します。
         </>
       ),
       image: "/images/nobilva/why/01-planning.png",
