@@ -88,9 +88,8 @@ function buildReasons(diagnosisHref: string): Reason[] {
       imageAlt: "全教科込みの金額だから圧倒的にお得",
       description: (
         <>
-          通塾型の塾は<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
-          Nobilvaは<wbr />月18,000円〜で、<wbr />
-          日割り計画・<wbr />週1面談・<wbr />毎日の<wbr />進捗確認が<wbr />すべて<wbr />含まれています。
+          一見<wbr />安く見える<wbr />塾や<wbr />学習サービスも、<wbr />5教科を<wbr />カバーしようと<wbr />すると<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
+          Nobilvaなら、<wbr />2万円台で<wbr />週1面談での<wbr />日割り計画と<wbr />毎日の<wbr />進捗確認が<wbr />すべて<wbr />含まれています。
         </>
       ),
       chart: true,
