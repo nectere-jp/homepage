@@ -8,6 +8,8 @@ interface FinalCTASectionProps {
   hideLine?: boolean;
   monitorTeamBadge?: boolean;
   hideMonthlyLimit?: boolean;
+  /** フォームを白枠のボタンにする（サービスページだけ） */
+  formAsSecondaryButton?: boolean;
 }
 
 export function FinalCTASection({
@@ -17,6 +19,7 @@ export function FinalCTASection({
   hideLine,
   monitorTeamBadge,
   hideMonthlyLimit,
+  formAsSecondaryButton,
 }: FinalCTASectionProps = {}) {
   return (
     <Section>
@@ -28,6 +31,7 @@ export function FinalCTASection({
         hideLine={hideLine}
         monitorTeamBadge={monitorTeamBadge}
         hideMonthlyLimit={hideMonthlyLimit}
+        formAsSecondaryButton={formAsSecondaryButton}
       />
     </Section>
   );

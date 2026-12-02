@@ -150,7 +150,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
 
         // LINE CTA: gift 指定時は特典カード型（表紙サムネ + 3項目箇条書き + ボタン + PC QR）、
         // それ以外は簡素型＝特典なし型（タイトル + 説明 + ボタン + PC QR）。
-        // どちらの型も、LINE ボタンの下に「LINEを使っていない方は フォームで質問する →」の文字リンクを置く。
+        // どちらの型も、LINE ボタンの下に「フォームで質問する」の白枠のボタンを置く。
         // 冒頭のコンパクト型（cta-block-line-compact）は表紙・特典名・ボタンだけ
         if (isLine && node.properties) {
           const lineUrl = link !== '#' ? link : 'https://lin.ee/XXwhO3b';
@@ -209,13 +209,12 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
           const formHref = articleSlug
             ? `${NOBILVA_CONTACT_FORM_PATH}?from=${encodeURIComponent(articleSlug)}`
             : NOBILVA_CONTACT_FORM_PATH;
-          // LINE が主、フォームは LINE を使っていない人の控え。ボタンにはせず、LINE ボタンの下の小さな文字リンクにする
+          // LINE が主、フォームは LINE を使っていない人の控え。塗りの LINE ボタンより一段弱い白枠のボタンにする
           const formAlt = {
             type: 'element' as const,
             tagName: 'div',
             properties: { className: ['cta-line-form-alt'] },
             children: [
-              { type: 'text' as const, value: 'LINEを使っていない方は ' },
               {
                 type: 'element' as const,
                 tagName: 'a',
@@ -224,12 +223,12 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                   href: formHref,
                   'data-track-cta': formTrack,
                 },
-                children: [{ type: 'text' as const, value: 'フォームで質問する →' }],
+                children: [{ type: 'text' as const, value: 'フォームで質問する' }],
               },
             ],
           };
 
-          // LINE ボタン（特典カード型はその下に注記）+ フォームの文字リンク、PC では右に QR。特典カード型と特典なし型（簡素型）で同じ形を使う
+          // LINE ボタン（特典カード型はその下に注記）+ フォームの白枠のボタン、PC では右に QR。特典カード型と特典なし型（簡素型）で同じ形を使う
           // QR は CSS 側で `.cta-line-qr` を 1024px 以上だけ display:block にする
           const lineFoot = {
             type: 'element' as const,
