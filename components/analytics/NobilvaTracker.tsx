@@ -236,10 +236,13 @@ export function NobilvaTracker() {
       queueEvent(buildPayload(legacyEventType, pathname, { section: ctaName }));
 
       // GA4 側: イベント名は Phase 3 の指示通り (キーイベント登録済みの名前は変えない)
+      // 1 週ごとの比較（lib/cta-experiments.ts）の対象のボタンには data-cta-variant="<項目>:<パターン>" が付いている
+      const ctaVariant = target.dataset.ctaVariant;
       const gaParams = {
         cta_id: ctaName,
         article_slug: slug || '',
         cta_type: ctaType,
+        ...(ctaVariant ? { cta_variant: ctaVariant } : {}),
       };
       if (ctaType === 'consult') ga('consultation_click', gaParams);
       else if (ctaType === 'line') ga('line_register', gaParams);
@@ -277,7 +280,13 @@ export function NobilvaTracker() {
           const href = anchor?.getAttribute?.('href') || null;
           const ctaType = classifyCtaType(ctaName, href);
           queueEvent(buildPayload('cta_view', pathname, { section: ctaName }));
-          ga('cta_view', { cta_id: ctaName, article_slug: slug || '', cta_type: ctaType });
+          const ctaVariant = el.dataset.ctaVariant;
+          ga('cta_view', {
+            cta_id: ctaName,
+            article_slug: slug || '',
+            cta_type: ctaType,
+            ...(ctaVariant ? { cta_variant: ctaVariant } : {}),
+          });
           observer.unobserve(el);
         }
       },

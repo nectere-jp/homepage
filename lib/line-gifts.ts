@@ -4,8 +4,9 @@
  * 記事の frontmatter に `lineGift: <キー>` を書くと、その記事の LINE カード（自動挿入・手書きの `:::cta-line` の両方）が
  * ここに登録した特典の表示になる。書いていない記事は従来どおり `guide`（高校受験の基本のき）。
  *
- * guide 以外の特典は友だち追加のあとのキーワード送信で届ける（LINE 公式アカウントのキーワード応答に keyword を登録する）。
- * 計測 ID は `<スラッグ>_auto_line` などのあとに trackSuffix を足すので、特典ごとのクリックを管理画面で分けて見られる。
+ * guide は友だち追加のあいさつメッセージで届く。test-plan も 2026-12-02 からあいさつメッセージに PDF のリンクが入り、
+ * 友だち追加だけで届く。「計画シート」と送ったときのキーワード応答も残しているので、keyword は消さない。
+ * 計測 ID は `<スラッグ>_top_line` などのあとに trackSuffix を足すので、特典ごとのクリックを管理画面で分けて見られる。
  */
 export interface LineGift {
   /** カードの大見出し。‖ は SE 幅で文節の途中で折れないための改行候補 */
@@ -17,10 +18,15 @@ export interface LineGift {
   label: string;
   /** チェックリストの3項目。PDF の実際の中身から書く */
   items: string[];
-  /** 友だち追加のあとに送ってもらうキーワード（guide は不要） */
+  /** LINE 公式アカウントのキーワード応答に登録したキーワード（guide は不要） */
   keyword?: string;
   /** 計測 ID の末尾 */
   trackSuffix: string;
+  /**
+   * LINE カードの見出しの比較（lib/cta-experiments.ts の line-heading）の B（悩み型）の文面。
+   * A は小見出し「LINEで無料で受け取れます」+ 見出しに特典名
+   */
+  headingB: { badge: string; heading: string };
 }
 
 export const LINE_GIFTS = {
@@ -36,12 +42,16 @@ export const LINE_GIFTS = {
       '学年別スケジュールと‖すきま時間の使い方',
     ],
     trackSuffix: '',
+    headingB: {
+      badge: '高校受験の基本のき（無料の冊子）',
+      heading: '推薦か一般入試か‖決める前に‖入試のしくみを‖1冊で',
+    },
   },
   'test-plan': {
     name: 'テスト前の‖計画シート‖（2週間分・‖記入例つき）',
     cover: '/images/nobilva/line-test-plan-cover.jpg',
     coverAlt: 'テスト前の計画シート（2週間分）表紙',
-    label: '友だち追加のあと‖「計画シート」と‖送ると届きます',
+    label: '友だち追加ですぐに届きます',
     // PDF (public/docs/nobilva-test-plan.pdf) の中身
     items: [
       '練習のある日・‖ない日・‖試合の日で‖分けて書ける‖1週間の表',
@@ -50,6 +60,10 @@ export const LINE_GIFTS = {
     ],
     keyword: '計画シート',
     trackSuffix: '_testplan',
+    headingB: {
+      badge: 'テスト前の計画シート（無料）',
+      heading: '練習のある日に‖合わせて‖テスト前2週間の‖予定を立てる',
+    },
   },
 } satisfies Record<string, LineGift>;
 
