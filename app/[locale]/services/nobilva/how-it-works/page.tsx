@@ -188,13 +188,12 @@ export default function HowItWorksPage() {
                 <div className="relative mt-4">
                   <div className="relative aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-t-[2rem] bg-white mx-auto max-w-xs">
                     <Image
-                      src="/images/nobilva/pillars/session.png"
+                      src="/images/nobilva/app-plan.png"
                       alt="Nobilva の日割り学習計画アプリの画面"
                       fill
                       sizes="(min-width: 768px) 320px, 100vw"
-                      className="object-cover object-top"
+                      className="object-contain"
                     />
-                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-white pointer-events-none" />
                   </div>
                   <div
                     className="absolute -top-4 -left-3 md:-left-4 bg-nobilva-main text-gray-900 font-black text-sm md:text-base px-4 py-2 shadow-lg z-10"
@@ -231,13 +230,12 @@ export default function HowItWorksPage() {
                 <div className="relative mt-4">
                   <div className="relative aspect-[4/5] md:aspect-[5/6] overflow-hidden rounded-t-[2rem] bg-white mx-auto max-w-xs">
                     <Image
-                      src="/images/nobilva/pillars/chat.png"
+                      src="/images/nobilva/app-chat.png"
                       alt="メンターとの毎日のチャット画面"
                       fill
                       sizes="(min-width: 768px) 320px, 100vw"
-                      className="object-cover object-top"
+                      className="object-contain"
                     />
-                    <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-white pointer-events-none" />
                   </div>
                   <div
                     className="absolute -top-4 -right-3 md:-right-4 bg-nobilva-main text-gray-900 font-black text-sm md:text-base px-4 py-2 shadow-lg z-10"
@@ -266,19 +264,22 @@ export default function HowItWorksPage() {
                 title: "学校の時間を\n最大限に生かす。",
                 description:
                   "学校の授業・宿題・小テストを最大限活用する計画を立てます。塾のように「別の教材をやる」のではなく、学校で配られた教材を中心に据えることで、学校の成績に直結する学習を実現します。",
-                image: "/images/nobilva/guidelines/1.png",
+                image: "/images/nobilva/guidelines/1-school.png",
+                imageAlt: "学校の授業のノート・宿題・小テストが定期テストと内申点につながる図",
               },
               {
                 title: "ご家庭との\n役割分担を明確化",
                 description:
                   "計画作成・進捗管理・振り返りはすべてメンターが担当。ご家庭にお願いするのは「学習時間の確保」と「スケジュール共有」だけ。共働き・送迎で忙しいご家庭でも無理なく続けられます。",
-                image: "/images/nobilva/guidelines/2.png",
+                image: "/images/nobilva/guidelines/2-roles.png",
+                imageAlt: "計画作成・進捗管理・振り返りはメンター、勉強の時間と場所の確保と予定の共有はご家庭が受け持つ図",
               },
               {
                 title: "強制ではなく\n習慣づくり",
                 description:
                   "「やらされる勉強」ではなく「自分で決めた計画をこなす」感覚を育てます。できなかった日も責めず、週1回の面談で理由を一緒に整理。数ヶ月かけて、その生徒に合ったリズムが育っていきます。",
-                image: "/images/nobilva/guidelines/3.png",
+                image: "/images/nobilva/guidelines/3-habit.png",
+                imageAlt: "計画を決めて毎日こなし、面談で整理することをくり返す図",
               },
             ].map((item) => (
               <div
@@ -288,13 +289,13 @@ export default function HowItWorksPage() {
                 <h3 className="text-2xl md:text-2xl lg:text-3xl font-black text-gray-900 whitespace-pre-line leading-snug mb-4 break-keep">
                   {item.title}
                 </h3>
-                <div className="relative aspect-[4/3] mb-4 rounded-xl overflow-hidden bg-white mx-auto w-2/3 max-w-[240px] md:w-full md:max-w-none">
+                <div className="relative aspect-[4/3] mb-4 rounded-xl overflow-hidden bg-white w-full">
                   <Image
                     src={item.image}
-                    alt=""
+                    alt={item.imageAlt}
                     fill
-                    sizes="(min-width: 768px) 33vw, 66vw"
-                    className="object-cover"
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    className="object-contain"
                   />
                 </div>
                 <p className="text-sm md:text-base text-gray-600 leading-relaxed break-keep">
@@ -326,24 +327,24 @@ export default function HowItWorksPage() {
                 title: "オンライン面談（30分）",
                 description:
                   "専属メンターと週1回のオンライン面談。1週間の振り返り・課題の分解・来週の計画方針を30分で整理します。面談メモはチャットで共有。保護者の方は希望があれば最後の5分のみ同席可能です。",
-                image: "/images/nobilva/week/sat.png",
-                imageAlt: "オンライン面談を受ける様子のイラスト",
+                image: "/images/nobilva/week/sat-session.png",
+                imageAlt: "週1回30分のオンライン面談で、1週間の振り返り・課題の分解・来週の計画の方針を整理する図",
               },
               {
                 day: "日",
                 title: "翌週の計画が届く",
                 description:
                   "面談を踏まえて、メンターが翌週分の日割り学習計画を作成。練習日程・試合予定に合わせた量の調整を行い、チャットで送信します。各日の科目・教材ページ・問題番号・所要時間目安まで具体的に記載されます。",
-                image: "/images/nobilva/week/sun.png",
-                imageAlt: "スマートフォンに届く1週間分の学習計画のイラスト",
+                image: "/images/nobilva/app-plan.png",
+                imageAlt: "Nobilvaのアプリの計画画面",
               },
               {
                 days: ["月", "火", "水", "木", "金"],
                 title: "計画に沿って勉強を進める",
                 description:
                   "練習から帰宅後、日割りに沿って1日15〜30分の学習。夜にチャットで進捗報告（短文でOK）。メンターは24時間以内に返信し、詰まった問題には類題を指定。試合や遠征の日は計画を軽めに再調整します。",
-                image: "/images/nobilva/week/weekday.png",
-                imageAlt: "机に向かって勉強する中学生のイラスト",
+                image: "/images/nobilva/week/weekday-desk.jpg",
+                imageAlt: "野球道具の入ったリュックと勉強机のイラスト",
               },
             ].map((item) => (
               <div
@@ -395,12 +396,12 @@ export default function HowItWorksPage() {
                     {item.description}
                   </p>
                 </div>
-                <div className="relative w-4/5 max-w-[320px] mx-auto md:w-56 md:max-w-none md:mx-0 aspect-[2/1] mt-4 md:mt-0">
+                <div className="relative w-full max-w-[400px] mx-auto md:w-72 md:max-w-none md:mx-0 aspect-[4/3] mt-4 md:mt-0">
                   <Image
                     src={item.image}
                     alt={item.imageAlt}
                     fill
-                    sizes="(min-width: 768px) 224px, 320px"
+                    sizes="(min-width: 768px) 288px, 400px"
                     className="object-contain"
                   />
                 </div>
