@@ -64,17 +64,18 @@ function buildReasons(diagnosisHref: string): Reason[] {
     {
       title: (
         <>
-          毎日<wbr />サポートが<wbr />あるから
+          疲れた日用の<wbr />メニューが<wbr />あるから
           <br />
-          練習で<wbr />疲れた日の<wbr />「最低限」が<wbr />守れる
+          練習の<wbr />あとも<wbr />「最低限」が<wbr />守れる
         </>
       ),
-      imageAlt: "毎日サポートがあるから練習で疲れた日の最低限が守れる",
+      imageAlt: "疲れた日用のメニューがあるから練習のあとも最低限が守れる",
       description: (
         <>
-          「今日は疲れたから無理」を<wbr />ゼロに<wbr />するのではなく、<wbr />
-          疲れた日用の<wbr />15分<wbr />メニューを<wbr />用意。<wbr />
-          毎日<wbr />メンターに<wbr />報告するから、<wbr />サボりたい日も<wbr />最低限だけは<wbr />守れます。
+          「今日は疲れたから無理」という日の<wbr />ために、<wbr />
+          15分で<wbr />できる<wbr />メニューを<wbr />計画に<wbr />入れておきます。<wbr />
+          ベーシックプランでは<wbr />毎日<wbr />メンターに<wbr />報告するので、<wbr />
+          サボりたい日も<wbr />最低限だけは<wbr />守ることが<wbr />できます。
         </>
       ),
       image: "/images/nobilva/why/03-daily-support.png",
