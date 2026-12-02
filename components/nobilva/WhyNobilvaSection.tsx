@@ -38,7 +38,7 @@ function buildReasons(diagnosisHref: string): Reason[] {
           野球の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。
         </>
       ),
-      image: "/images/nobilva/why/01-planning.png",
+      image: "/images/nobilva/why/01-week-plan.png",
       link: { label: "無料でシミュレーションしてみる", href: diagnosisHref },
     },
     {
