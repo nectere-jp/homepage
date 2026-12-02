@@ -47,10 +47,10 @@ type CTABannerProps = {
    */
   trackId?: string;
   /**
-   * フォームを LINE の面の下端の帯ではなく、「フォームで質問する」の文字リンクにする。
+   * フォームを LINE の面の下端の帯ではなく、「フォームで質問する」の白枠のボタンにする。
    * サービスページのヒーロー直下と最後の組だけで使う（チーム・FAQ・仕組みのページは帯のまま）
    */
-  formAsTextLink?: boolean;
+  formAsSecondaryButton?: boolean;
 };
 
 export function CTABanner({
@@ -63,7 +63,7 @@ export function CTABanner({
   monitorTeamBadge = false,
   hideMonthlyLimit = false,
   trackId,
-  formAsTextLink = false,
+  formAsSecondaryButton = false,
 }: CTABannerProps) {
   const trackPrefix = trackId ?? (variant === "final" ? "final-cta" : "cta-banner");
   const line = lineStyles[variant];
@@ -185,9 +185,9 @@ export function CTABanner({
           </Link>
           {/* 面談のボタンが入会の申込みと読まれないように */}
           <p className="-mt-2 text-xs md:text-sm text-white/85">
-            <span className="inline-block">30分・オンライン・</span>
+            <span className="inline-block">30分のオンライン面談です。</span>
             <wbr />
-            <span className="inline-block">その場での申込みは求めません</span>
+            <span className="inline-block">その場で申し込む必要はありません</span>
           </p>
         </div>
       </div>
@@ -219,21 +219,29 @@ export function CTABanner({
               資料をプレゼント！
             </p>
           </div>
+          {/* スマホ・タブレットでは QR を読めないので、代わりにボタンの形を見せる（面全体が LINE へのリンク） */}
+          <span className="lg:hidden mt-1 inline-flex w-full max-w-[320px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-black text-[#06C755] shadow-md">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5 shrink-0">
+              <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
+            </svg>
+            LINEで相談する
+          </span>
         </div>
         <Image
           src="/images/nobilva/line-qr.png"
           alt="LINE QRコード"
           width={100}
           height={100}
-          className={line.qrClass}
+          className={`hidden lg:block ${line.qrClass}`}
         />
       </a>
-      {formAsTextLink ? (
-        <div className="px-6 md:px-8 pb-5 -mt-2 text-sm">
+      {formAsSecondaryButton ? (
+        // LINE が主で、フォームは LINE のハードルが高い人の控え。塗りの LINE ボタンより一段弱い白枠のボタンにする
+        <div className="px-6 md:px-8 pb-6 -mt-1">
           <Link
             href={NOBILVA_CONTACT_FORM_PATH}
             data-track-cta={`${trackPrefix}-form`}
-            className="font-bold text-white underline underline-offset-4 hover:text-white/80"
+            className="inline-flex w-full max-w-[320px] items-center justify-center rounded-full border-2 border-white px-6 py-2.5 text-base font-bold text-white transition-colors hover:bg-white/10"
           >
             フォームで質問する
           </Link>

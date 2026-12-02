@@ -168,8 +168,8 @@ export default async function NobilvaPage(props: {
 
       {/* CTA バナー（Hero直下） */}
       <div id="nobilva-hero-cta" className="max-w-6xl mx-auto px-4 sm:px-6 md:px-10">
-        {/* ヒーロー直下と最後の組は面談と LINE を残し、フォームは文字リンク。途中の組（why・voices）は面談のボタンだけ */}
-        <CTABanner trackId="hero-banner" formAsTextLink />
+        {/* ヒーロー直下と最後の組は面談と LINE を残し、フォームは白枠のボタン。途中の組（why・voices）は面談のボタンだけ */}
+        <CTABanner trackId="hero-banner" formAsSecondaryButton />
       </div>
 
       {/* 固定CTA（デスクトップ右下） */}
@@ -238,7 +238,7 @@ export default async function NobilvaPage(props: {
 
       {/* 最終CTA */}
       <div data-track-section="final-cta">
-        <FinalCTASection formAsTextLink />
+        <FinalCTASection formAsSecondaryButton />
       </div>
     </div>
   );
