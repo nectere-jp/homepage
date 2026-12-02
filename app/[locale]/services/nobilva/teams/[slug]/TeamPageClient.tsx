@@ -590,21 +590,26 @@ function GuaranteeOfferBanner({ teamName }: { teamName: string }) {
             {teamName}のみなさま限定
           </p>
           <p className="font-black leading-tight text-2xl md:text-4xl lg:text-5xl">
+            5教科
             <span
               className="text-nobilva-main"
               style={yellowOutlineStyleThick}
             >
               オール3
             </span>
-            が取れなければ
-            <br className="md:hidden" />
+            が<br className="md:hidden" />取れなければ
+          </p>
+          <p className="font-black leading-tight text-lg md:text-2xl lg:text-3xl mt-3 md:mt-4">
+            当該学期の月謝を
+          </p>
+          <p className="font-black leading-tight text-3xl md:text-5xl lg:text-6xl mt-1 md:mt-2">
             <span
               className="text-nobilva-main"
               style={yellowOutlineStyleThick}
             >
               全額返金
             </span>
-            します。
+            <span className="text-xl md:text-3xl lg:text-4xl">いたします</span>
           </p>
         </div>
 
