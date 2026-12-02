@@ -4,8 +4,9 @@
  * 記事の frontmatter に `lineGift: <キー>` を書くと、その記事の LINE カード（自動挿入・手書きの `:::cta-line` の両方）が
  * ここに登録した特典の表示になる。書いていない記事は従来どおり `guide`（高校受験の基本のき）。
  *
- * guide 以外の特典は友だち追加のあとのキーワード送信で届ける（LINE 公式アカウントのキーワード応答に keyword を登録する）。
- * 計測 ID は `<スラッグ>_auto_line` などのあとに trackSuffix を足すので、特典ごとのクリックを管理画面で分けて見られる。
+ * guide は友だち追加のあいさつメッセージで届く。test-plan も 2026-12-02 からあいさつメッセージに PDF のリンクが入り、
+ * 友だち追加だけで届く。「計画シート」と送ったときのキーワード応答も残しているので、keyword は消さない。
+ * 計測 ID は `<スラッグ>_top_line` などのあとに trackSuffix を足すので、特典ごとのクリックを管理画面で分けて見られる。
  */
 export interface LineGift {
   /** カードの大見出し。‖ は SE 幅で文節の途中で折れないための改行候補 */
@@ -17,7 +18,7 @@ export interface LineGift {
   label: string;
   /** チェックリストの3項目。PDF の実際の中身から書く */
   items: string[];
-  /** 友だち追加のあとに送ってもらうキーワード（guide は不要） */
+  /** LINE 公式アカウントのキーワード応答に登録したキーワード（guide は不要） */
   keyword?: string;
   /** 計測 ID の末尾 */
   trackSuffix: string;
@@ -41,7 +42,7 @@ export const LINE_GIFTS = {
     name: 'テスト前の‖計画シート‖（2週間分・‖記入例つき）',
     cover: '/images/nobilva/line-test-plan-cover.jpg',
     coverAlt: 'テスト前の計画シート（2週間分）表紙',
-    label: '友だち追加のあと‖「計画シート」と‖送ると届きます',
+    label: '友だち追加ですぐに届きます',
     // PDF (public/docs/nobilva-test-plan.pdf) の中身
     items: [
       '練習のある日・‖ない日・‖試合の日で‖分けて書ける‖1週間の表',
