@@ -525,9 +525,12 @@ export interface ScheduleConfirmEmailData {
   staffName: string;
   date: string;       // "6/05（木）"
   time: string;       // "18:00-18:30"
+  /** どのサービスの面談か。省略時は Nobilva */
+  service?: 'nobilva' | 'kimisen';
 }
 
 export async function sendScheduleConfirmEmail(data: ScheduleConfirmEmailData): Promise<void> {
+  if (data.service === 'kimisen') return sendKimisenScheduleConfirmEmail(data);
   const subject = '【Nobilva】面談日時が確定しました';
 
   const html = `
@@ -631,9 +634,12 @@ export interface ScheduleRescheduleEmailData {
   userName: string;
   userEmail: string;
   message: string;
+  /** どのサービスの面談か。省略時は Nobilva */
+  service?: 'nobilva' | 'kimisen';
 }
 
 export async function sendScheduleRescheduleEmail(data: ScheduleRescheduleEmailData): Promise<void> {
+  if (data.service === 'kimisen') return sendKimisenScheduleRescheduleEmail(data);
   const subject = '【Nobilva】面談日時の再調整のお願い';
 
   const html = `
@@ -699,4 +705,144 @@ Email: contact@nectere.jp
     console.error('[sendScheduleRescheduleEmail] Resend error:', error);
     throw new Error(`Failed to send reschedule email: ${error.message}`);
   }
+}
+
+// ─── キミセンの面談メール（日時確定・再調整） ───────────────────
+// 塾の先生向け。Nectere の色で、署名は「キミセン（Nectere）」。
+
+const KIMISEN_FORM_URL = 'https://www.nectere.jp/ja/contact/kimisen';
+
+function escapeHtmlText(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+function kimisenEmailFrame(title: string, body: string): string {
+  return `
+    <div style="font-family: ${STYLE.fontFamily}; max-width: 600px; margin: 0 auto; padding: 24px; color: ${STYLE.text};">
+      <div style="margin-bottom: 28px; padding-bottom: 16px; border-bottom: 2px solid ${STYLE.blue};">
+        <p style="margin: 0; font-size: 20px; font-weight: 700; color: ${STYLE.blue};">キミセン</p>
+        <p style="margin: 4px 0 0; font-size: 12px; color: ${STYLE.textMuted};">AI学習サービス（Nectere）</p>
+      </div>
+      <h2 style="color: ${STYLE.blue}; font-size: 18px; font-weight: 700; margin: 0 0 20px;">${title}</h2>
+      ${body}
+      <div style="margin-top: 32px; padding-top: 20px; border-top: 1px solid ${STYLE.border};">
+        <p style="color: ${STYLE.blue}; font-weight: 700; margin: 0 0 8px;">キミセン（Nectere）</p>
+        <p style="color: ${STYLE.textMuted}; margin: 0; font-size: 14px;">電話: 03-6820-9037　Email: contact@nectere.jp</p>
+      </div>
+    </div>
+  `;
+}
+
+async function sendKimisenMail(to: string, subject: string, html: string, text: string, tag: string): Promise<void> {
+  const fromName = process.env.CONTACT_FROM_NAME || 'Nectere';
+  const fromEmail = process.env.CONTACT_FROM_EMAIL || 'onboarding@resend.dev';
+  const { error } = await resend.emails.send({
+    from: `${fromName} <${fromEmail}>`,
+    to,
+    replyTo: process.env.CONTACT_EMAIL || 'contact@nectere.jp',
+    subject,
+    html,
+    text,
+  });
+  if (error) {
+    console.error(`[${tag}] Resend error:`, error);
+    throw new Error(`Failed to send ${tag}: ${error.message}`);
+  }
+}
+
+async function sendKimisenScheduleConfirmEmail(data: ScheduleConfirmEmailData): Promise<void> {
+  const name = escapeHtmlText(data.userName);
+  const body = `
+      <p style="line-height: 1.8; margin: 0 0 16px;">
+        ${name}様<br>
+        キミセンの面談にお申し込みいただき、ありがとうございます。面談の日時が決まりましたので、お知らせいたします。
+      </p>
+      <div style="background-color: ${STYLE.pinkLight}; padding: 20px; border-radius: ${STYLE.radius}; margin: 20px 0; border: 1px solid ${STYLE.border};">
+        <table style="width: 100%; border-collapse: collapse;">
+          <tr>
+            <td style="padding: 8px 0; color: ${STYLE.textMuted}; width: 100px; font-size: 14px;">日時</td>
+            <td style="padding: 8px 0; font-weight: 700; font-size: 16px;">${escapeHtmlText(data.date)} ${escapeHtmlText(data.time)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: ${STYLE.textMuted}; font-size: 14px;">担当</td>
+            <td style="padding: 8px 0; font-weight: 600;">${escapeHtmlText(data.staffName)}</td>
+          </tr>
+          <tr>
+            <td style="padding: 8px 0; color: ${STYLE.textMuted}; font-size: 14px;">形式</td>
+            <td style="padding: 8px 0;">オンライン・30分ほど</td>
+          </tr>
+        </table>
+      </div>
+      <p style="line-height: 1.8; margin: 0 0 16px;">
+        面談のURLは、前日までに別のメールでお送りします。当日は画面を共有しながら、生徒が実際に使う様子をお見せします。事前の準備はいりません。
+      </p>
+      <p style="line-height: 1.8; margin: 0;">日時の変更をご希望の場合は、このメールにご返信ください。</p>
+  `;
+  const text = `
+面談の日時が決まりました
+
+${data.userName}様
+
+キミセンの面談にお申し込みいただき、ありがとうございます。面談の日時が決まりましたので、お知らせいたします。
+
+日時: ${data.date} ${data.time}
+担当: ${data.staffName}
+形式: オンライン・30分ほど
+
+面談のURLは、前日までに別のメールでお送りします。当日は画面を共有しながら、生徒が実際に使う様子をお見せします。事前の準備はいりません。
+
+日時の変更をご希望の場合は、このメールにご返信ください。
+
+---
+キミセン（Nectere）
+電話: 03-6820-9037
+Email: contact@nectere.jp
+  `.trim();
+  await sendKimisenMail(
+    data.userEmail,
+    '【キミセン】面談の日時が決まりました',
+    kimisenEmailFrame('面談の日時が決まりました', body),
+    text,
+    'sendKimisenScheduleConfirmEmail',
+  );
+}
+
+async function sendKimisenScheduleRescheduleEmail(data: ScheduleRescheduleEmailData): Promise<void> {
+  const body = `
+      <p style="line-height: 1.8; margin: 0 0 16px;">
+        ${escapeHtmlText(data.userName)}様<br>
+        キミセンの面談にお申し込みいただき、ありがとうございます。
+      </p>
+      <div style="background-color: ${STYLE.pinkLight}; padding: 20px; border-radius: ${STYLE.radius}; margin: 20px 0; border: 1px solid ${STYLE.border}; white-space: pre-wrap; line-height: 1.8;">${escapeHtmlText(data.message)}</div>
+      <p style="line-height: 1.8; margin: 16px 0;">
+        お手数ですが、このメールにご返信いただくか、<a href="${KIMISEN_FORM_URL}" style="color: ${STYLE.blue};">お申し込みフォーム</a>からもう一度ご都合のよい日時をお知らせください。
+      </p>
+  `;
+  const text = `
+面談の日時の再調整のお願い
+
+${data.userName}様
+
+キミセンの面談にお申し込みいただき、ありがとうございます。
+
+${data.message}
+
+お手数ですが、このメールにご返信いただくか、お申し込みフォーム（${KIMISEN_FORM_URL}）からもう一度ご都合のよい日時をお知らせください。
+
+---
+キミセン（Nectere）
+電話: 03-6820-9037
+Email: contact@nectere.jp
+  `.trim();
+  await sendKimisenMail(
+    data.userEmail,
+    '【キミセン】面談の日時の再調整のお願い',
+    kimisenEmailFrame('面談の日時の再調整のお願い', body),
+    text,
+    'sendKimisenScheduleRescheduleEmail',
+  );
 }

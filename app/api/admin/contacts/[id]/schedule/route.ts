@@ -25,6 +25,7 @@ export async function POST(
 
     if (action === 'confirm') {
       const { staffId, staffName, date, startTime, endTime, dateDisplay, userName, userEmail } = body;
+      const service = body.service === 'kimisen' ? 'kimisen' : 'nobilva';
 
       if (!staffId || !date || !startTime || !userName || !userEmail) {
         return errorResponse('Required fields missing', 400);
@@ -43,6 +44,7 @@ export async function POST(
         staffName: staffName || '',
         date: dateDisplay || date,
         time: `${startTime}-${endTime || ''}`,
+        service,
       });
 
       // Update contact status + save confirmed schedule info
@@ -62,12 +64,13 @@ export async function POST(
 
     } else if (action === 'reschedule') {
       const { userName, userEmail, message } = body;
+      const service = body.service === 'kimisen' ? 'kimisen' : 'nobilva';
 
       if (!userEmail || !userName || !message) {
         return errorResponse('Required fields missing', 400);
       }
 
-      await sendScheduleRescheduleEmail({ userName, userEmail, message });
+      await sendScheduleRescheduleEmail({ userName, userEmail, message, service });
       await updateContactStatus(contactId, 'in_progress');
       await updateContactSchedule(contactId, {
         rescheduleSentAt: new Date().toISOString(),
