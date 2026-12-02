@@ -67,7 +67,8 @@ export function CTABanner({
     <div
       // 画面に固定する CTA（StickyCta）は、このバナーが画面に入っている間は隠れる
       data-sticky-hide=""
-      className={`grid grid-cols-1 ${hideLine ? "" : "md:grid-cols-[1fr_auto]"} gap-4 md:gap-6 ${className}`}
+      // 面談と LINE を横に並べるのは PC 幅から（タブレット幅で並べると面談の面が狭く、見出しと写真が窮屈になる）
+      className={`grid grid-cols-1 ${hideLine ? "" : "lg:grid-cols-[1fr_auto]"} gap-4 md:gap-6 ${className}`}
     >
       {/* 左: 無料学習面談 */}
       <div
@@ -109,7 +110,8 @@ export function CTABanner({
           height={240}
           className="absolute right-0 bottom-0 w-36 h-36 md:w-60 md:h-60 object-contain pointer-events-none"
         />
-        <div className="relative flex-1 flex flex-col items-start justify-center gap-4 md:py-10">
+        {/* 右下の写真（顔）に文字が重ならないよう、写真の幅の分だけ右を空ける */}
+        <div className="relative flex-1 flex flex-col items-start justify-center gap-4 pr-20 sm:pr-28 md:py-10 md:pr-[230px]">
           {monitorTeamBadge ? (
             <>
               <div>
@@ -147,9 +149,11 @@ export function CTABanner({
                     毎月20名限定
                   </p>
                 )}
-                <p className="text-3xl md:text-4xl lg:text-5xl font-black leading-none">
-                  <span className="text-white">無料学習面談</span>
-                  <span className="text-white">実施中！</span>
+                {/* 「無料学習面談」「実施中！」のかたまりの間だけで折り返す（「実施／中！」のように折れないように） */}
+                <p className="text-3xl md:text-4xl xl:text-5xl font-black leading-tight">
+                  <span className="inline-block text-white">無料学習面談</span>
+                  <wbr />
+                  <span className="inline-block text-white">実施中！</span>
                 </p>
               </div>
               <p className="text-sm md:text-base text-white/80 leading-relaxed break-keep">
