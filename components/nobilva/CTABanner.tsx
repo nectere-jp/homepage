@@ -111,7 +111,7 @@ export function CTABanner({
           className="absolute right-0 bottom-0 w-36 h-36 md:w-60 md:h-60 object-contain pointer-events-none"
         />
         {/* 右下の写真（顔）に文字が重ならないよう、写真の幅の分だけ右を空ける */}
-        <div className="relative flex-1 flex flex-col items-start justify-center gap-4 pr-20 sm:pr-28 md:py-10 md:pr-[230px]">
+        <div className="relative flex-1 flex flex-col items-start justify-center gap-4 pr-20 sm:pr-28 md:py-10 md:pr-[230px] lg:pr-[190px]">
           {monitorTeamBadge ? (
             <>
               <div>
@@ -150,7 +150,7 @@ export function CTABanner({
                   </p>
                 )}
                 {/* 「無料学習面談」「実施中！」のかたまりの間だけで折り返す（「実施／中！」のように折れないように） */}
-                <p className="text-3xl md:text-4xl xl:text-5xl font-black leading-tight">
+                <p className="text-3xl md:text-4xl font-black leading-tight">
                   <span className="inline-block text-white">無料学習面談</span>
                   <wbr />
                   <span className="inline-block text-white">実施中！</span>
