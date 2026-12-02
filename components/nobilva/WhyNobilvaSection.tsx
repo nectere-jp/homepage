@@ -8,6 +8,7 @@ import { NobilvaLogo } from "./Icons";
 import { CTABanner } from "./CTABanner";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 import { OutlineLink } from "./OutlineLink";
+import { BASIC_PRICE } from "./PricingSection";
 
 interface Reason {
   title: ReactNode;
@@ -97,14 +98,8 @@ function buildReasons(diagnosisHref: string): Reason[] {
   ];
 }
 
-const subjects = [
-  { label: "英語", amount: 15000, color: "#ef4444" },
-  { label: "数学", amount: 15000, color: "#f97316" },
-  { label: "国語", amount: 12000, color: "#eab308" },
-  { label: "理科", amount: 10000, color: "#22c55e" },
-  { label: "社会", amount: 10000, color: "#3b82f6" },
-];
-const jukuTotal = subjects.reduce((s, v) => s + v.amount, 0);
+/** 保護者向け資料（11/21版）の横棒グラフと同じ並び。max は横幅 100% にあたる金額 */
+const COST_MAX = 70000;
 
 function MiniCostChart() {
   const ref = useRef<HTMLDivElement>(null);
@@ -121,57 +116,54 @@ function MiniCostChart() {
     return () => observer.disconnect();
   }, []);
 
-  const nobilvaHeight = (18000 / jukuTotal) * 100;
+  const pct = (yen: number) => (visible ? `${(yen / COST_MAX) * 100}%` : "0%");
+  const bar = "absolute inset-y-0 left-0 transition-all duration-1000 ease-out";
 
   return (
-    <div ref={ref} className="bg-white rounded-lg p-5 aspect-[4/3] flex flex-col">
-      <div className="flex-1 flex items-end justify-center gap-8 md:gap-12 pb-4">
-        <div className="flex flex-col items-center gap-2 w-24 md:w-28">
-          <span className="text-xs md:text-sm font-bold text-nobilva-accent">¥18,000〜</span>
-          <div className="w-full relative" style={{ height: "180px" }}>
-            <div
-              className="absolute bottom-0 w-full rounded-t-md bg-nobilva-accent transition-all duration-1000 ease-out flex items-center justify-center"
-              style={{ height: visible ? `${nobilvaHeight}%` : "0%" }}
-            >
-              <span className="text-[10px] md:text-xs text-white font-bold">全科目</span>
-            </div>
-          </div>
-          <NobilvaLogo height={14} />
-        </div>
-        <div className="flex flex-col items-center gap-2 w-24 md:w-28">
-          <span className="text-xs md:text-sm font-bold text-gray-500">¥{jukuTotal.toLocaleString()}〜</span>
-          <div className="w-full relative" style={{ height: "180px" }}>
-            {(() => {
-              let offset = 0;
-              return subjects.map((subj, i) => {
-                const h = (subj.amount / jukuTotal) * 100;
-                const bottom = offset;
-                offset += h;
-                return (
-                  <div
-                    key={subj.label}
-                    className="absolute w-full flex items-center justify-center transition-all duration-1000 ease-out"
-                    style={{
-                      bottom: `${bottom}%`,
-                      height: visible ? `${h}%` : "0%",
-                      backgroundColor: subj.color,
-                      transitionDelay: visible ? `${i * 150}ms` : "0ms",
-                      borderTopLeftRadius: i === subjects.length - 1 ? "0.375rem" : 0,
-                      borderTopRightRadius: i === subjects.length - 1 ? "0.375rem" : 0,
-                    }}
-                  >
-                    <span className="text-[10px] md:text-xs text-white font-bold">{subj.label}</span>
-                  </div>
-                );
-              });
-            })()}
-          </div>
-          <span className="text-xs md:text-sm font-bold text-gray-700">一般的な学習塾</span>
+    <div ref={ref} className="bg-white rounded-lg p-5 aspect-[4/3] flex flex-col justify-center gap-5 md:gap-6">
+      {/* 学習塾（5教科）: 3万円までを濃く、5万円までを薄く */}
+      <div>
+        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">学習塾（5教科）</p>
+        <div className="relative h-7 md:h-8">
+          <div className={`${bar} bg-gray-300`} style={{ width: pct(50000) }} />
+          <div className={`${bar} bg-gray-500`} style={{ width: pct(30000) }} />
+          <span
+            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-gray-700 whitespace-nowrap transition-all duration-1000 ease-out"
+            style={{ left: pct(50000) }}
+          >
+            月3〜5万円
+          </span>
         </div>
       </div>
-      <div className="border-t border-gray-200 pt-2 text-center">
-        <p className="text-[10px] md:text-xs text-gray-400">※5科目受講時の月額目安</p>
+
+      {/* 個別指導（5教科）: 6万円〜（右端を矢印に） */}
+      <div>
+        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">個別指導（5教科）</p>
+        <div className="relative h-7 md:h-8">
+          <div
+            className={`${bar} bg-gray-400 flex items-center justify-end pr-4`}
+            style={{ width: pct(60000), clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)" }}
+          >
+            <span className="text-xs md:text-sm font-bold text-white whitespace-nowrap">月6万円〜</span>
+          </div>
+        </div>
       </div>
+
+      {/* Nobilva: ベーシックプランの月額 */}
+      <div>
+        <div className="mb-1"><NobilvaLogo height={14} /></div>
+        <div className="relative h-7 md:h-8">
+          <div className={`${bar} bg-nobilva-accent`} style={{ width: pct(BASIC_PRICE) }} />
+          <span
+            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-nobilva-accent whitespace-nowrap transition-all duration-1000 ease-out"
+            style={{ left: pct(BASIC_PRICE) }}
+          >
+            月{BASIC_PRICE.toLocaleString()}円 全教科込み
+          </span>
+        </div>
+      </div>
+
+      <p className="text-[10px] md:text-xs text-gray-400 text-right">※Nobilvaはベーシックプランの月額（税抜）</p>
     </div>
   );
 }
