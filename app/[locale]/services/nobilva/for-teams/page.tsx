@@ -117,6 +117,16 @@ export default function ForTeamsPage() {
         <div className="max-w-4xl mx-auto px-6 md:px-12 lg:px-16">
           <SectionHeading center className="mb-8">お問い合わせ・/資料請求</SectionHeading>
 
+          <div className="relative w-40 aspect-square mx-auto mb-8">
+            <Image
+              src="/images/nobilva/teams-materials.jpg"
+              alt="教科書の入った封筒とボールのイラスト"
+              fill
+              sizes="160px"
+              className="object-contain"
+            />
+          </div>
+
           {/* シンプル導線: 公式LINE QR + 電話 + メール (PDF p8) */}
           <QuickContactCard />
 
@@ -294,7 +304,7 @@ function TwoPillarsSection() {
       title: "週1オンライン面談",
       subtitle: "で日割り学習計画",
       badge: "練習や試合のスケジュールに\n合わせて作成します！",
-      image: "/images/nobilva/pillars/session.png",
+      image: "/images/nobilva/app-plan.png",
       alt: "Nobilva の日割り学習計画アプリの画面",
       body: "専属メンターが翌週の日割り計画を毎週作成。遠征・試合期・テスト前後でも「何をやればいいか」が毎朝はっきりします。",
     },
@@ -303,7 +313,7 @@ function TwoPillarsSection() {
       title: "毎日のチャット",
       subtitle: "で細やかな進捗確認",
       badge: "習慣づくりを\n徹底的にサポート！",
-      image: "/images/nobilva/pillars/chat.png",
+      image: "/images/nobilva/app-chat.png",
       alt: "メンターとの毎日のチャット画面",
       body: "専用チャットで、その日の学習結果をひとこと報告。続かない日は理由を一緒に分解、できた日はちゃんと積み上げます。",
     },
@@ -334,10 +344,8 @@ function TwoPillarsSection() {
                   alt={p.alt}
                   fill
                   sizes="(min-width: 768px) 384px, 320px"
-                  className="object-cover object-top"
+                  className="object-contain"
                 />
-                {/* 下端フェード: 画面外に見切れる演出 */}
-                <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-b from-transparent to-white pointer-events-none" />
               </div>
             </div>
 
@@ -359,17 +367,20 @@ function ThreeGuidelinesSection() {
     {
       title: "学校の時間を\n最大限に活かす。",
       body: "学校の授業／宿題／小テストを最大限活用する計画を立てます。塾のように「別の教材をやる」のではなく、学校の勉強を中心に据え、時間を有効活用しつつ成績に直結する学習を実現します。",
-      image: "/images/nobilva/guidelines/1.png",
+      image: "/images/nobilva/guidelines/1-school.png",
+      imageAlt: "学校の授業のノート・宿題・小テストが定期テストと内申点につながる図",
     },
     {
       title: "ご家庭との\n役割分担を明確化",
       body: "計画作成・進捗管理・振り返りは全てメンターが担当。ご家庭にお願いするのは「学習環境の確保」と「スケジュール共有」だけ。共働きや送迎などで忙しいご家庭でも無理なく続けられます。",
-      image: "/images/nobilva/guidelines/2.png",
+      image: "/images/nobilva/guidelines/2-roles.png",
+      imageAlt: "計画作成・進捗管理・振り返りはメンター、勉強の時間と場所の確保と予定の共有はご家庭が受け持つ図",
     },
     {
       title: "強制ではなく\n習慣づくり",
       body: "「やらされる勉強」ではなく「自分で決めた計画をこなす」感覚を育てます。できなかった日も責めず、週1回の面談で理由を一緒に整理。数ヶ月かけて、その子に合ったリズムが育っていきます。",
-      image: "/images/nobilva/guidelines/3.png",
+      image: "/images/nobilva/guidelines/3-habit.png",
+      imageAlt: "計画を決めて毎日こなし、面談で整理することをくり返す図",
     },
   ];
 
@@ -388,13 +399,13 @@ function ThreeGuidelinesSection() {
             <h3 className="text-2xl md:text-2xl lg:text-3xl font-black text-gray-900 leading-snug whitespace-pre-line mb-4 break-keep">
               {g.title}
             </h3>
-            <div className="relative w-2/3 max-w-[240px] mx-auto md:w-full md:max-w-none md:mx-0 aspect-[3/2] mb-4 rounded-xl overflow-hidden bg-white">
+            <div className="relative w-full aspect-[3/2] mb-4 rounded-xl overflow-hidden bg-white">
               <Image
                 src={g.image}
-                alt=""
+                alt={g.imageAlt}
                 fill
-                sizes="(min-width: 768px) 33vw, 66vw"
-                className="object-cover"
+                sizes="(min-width: 768px) 33vw, 100vw"
+                className="object-contain"
               />
             </div>
             <p className="text-sm md:text-base text-gray-700 leading-relaxed break-keep">
