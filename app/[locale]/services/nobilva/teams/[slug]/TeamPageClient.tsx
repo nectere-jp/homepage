@@ -115,7 +115,6 @@ export function TeamPageClient({ team }: { team: Team }) {
       {/* B3: オール3死守 */}
       <div id="team-empathy">
         <EmpathySection />
-        <AllThreeNote />
       </div>
 
       {/* B4: チーム限定オファー */}
@@ -230,11 +229,11 @@ function TeamHero({ team }: { team: Team }) {
             <div className="font-black text-gray-900 tracking-tight">
               {/* Line 1: kicker */}
               <p className="text-base md:text-2xl lg:text-3xl xl:text-4xl leading-none">
-                本気で野球に取り組む中学生の
+                野球に本気で取り組む中学生の
               </p>
 
               {/* Line 2: 野球 / 勉強 を白ボックス+オレンジ文字で強調 */}
-              <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
+              <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
                 <span className="inline-block bg-white text-nobilva-accent px-2 md:px-3 pt-0.5 pb-1.5 md:pt-1 md:pb-2.5 mr-1">
                   野球
                 </span>
@@ -246,7 +245,7 @@ function TeamHero({ team }: { team: Team }) {
               </p>
 
               {/* Line 3 */}
-              <p className="text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
+              <p className="text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">
                 サポートします
               </p>
             </div>
@@ -303,20 +302,24 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
       no: "①",
       title: "週1オンライン面談",
       titleSuffix: "で日割り学習計画",
-      badge: "練習や試合のスケジュールに合わせて\n作成します！",
+      badge: "予定にあわせ一週間の\n日割りの計画を作成します",
       body:
         "専属メンターが練習・試合スケジュールと得意不得意、学校の進度を踏まえて、1週間分の日割り学習計画を作成します。",
-      imageSrc: "/images/nobilva/tasklist.png",
-      imageAlt: "Nobilva の学習計画画面（日割りタスクリスト）",
+      imageSrc: "/images/nobilva/app-plan.png",
+      imageWidth: 854,
+      imageHeight: 1183,
+      imageAlt: "Nobilva の学習計画画面（今日やること）",
     },
     {
       no: "②",
       title: "毎日のチャット",
       titleSuffix: "で細やかな進捗確認",
-      badge: "習慣づくりを徹底的にサポート！",
+      badge: "その日の分が終わったら報告。\nメンターが毎日返信します",
       body:
         "毎日ひとことチャットで報告。メンターが24時間以内に返信し、必要に応じて翌日の計画を微調整します。",
-      imageSrc: "/images/nobilva/chat.png",
+      imageSrc: "/images/nobilva/app-chat.png",
+      imageWidth: 910,
+      imageHeight: 1098,
       imageAlt: "Nobilva のメンターとのチャット画面",
     },
   ];
@@ -347,17 +350,15 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
               {p.body}
             </p>
 
-            <div className="relative mt-5 max-w-[280px] md:max-w-[320px] mx-auto">
-              {/* 画像は上部だけ見えて下は見切れるデザイン（aspect-[6/5] で ~38% 表示） */}
-              <div className="aspect-[6/5] overflow-hidden">
-                <Image
-                  src={p.imageSrc}
-                  alt={p.imageAlt}
-                  width={800}
-                  height={1700}
-                  className="w-full h-auto object-cover object-top"
-                />
-              </div>
+            <div className="relative mt-5 max-w-[240px] md:max-w-[280px] mx-auto">
+              {/* 画像は端末の上部だけを切り出したもの（保護者向け資料と同じ画面） */}
+              <Image
+                src={p.imageSrc}
+                alt={p.imageAlt}
+                width={p.imageWidth}
+                height={p.imageHeight}
+                className="w-full h-auto"
+              />
               <div
                 className="absolute -top-3 -left-2 md:-left-4 bg-nobilva-main text-gray-900 font-black text-xs md:text-sm px-3 py-1.5 shadow-md z-10 whitespace-pre-line"
                 style={{ transform: "rotate(-4deg)" }}
@@ -379,21 +380,6 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
         </OutlineLink>
       </div>
     </Section>
-  );
-}
-
-/* --------------------------------------------------------------
- * B3 追加注記: EmpathySection の下に添える
- * -------------------------------------------------------------- */
-function AllThreeNote() {
-  return (
-    <section className="bg-white pb-16 md:pb-20 -mt-8 md:-mt-12">
-      <div className="max-w-4xl mx-auto px-6 md:px-12 lg:px-16">
-        <p className="text-sm md:text-base text-gray-700 leading-relaxed">
-          内申点は、野球推薦でも推薦入試でも一般入試でも合否に関わる数字です。まずオール3を下回らないことが、進路の選択肢を残す土台になります。
-        </p>
-      </div>
-    </section>
   );
 }
 
@@ -588,28 +574,33 @@ function GuaranteeOfferBanner({ teamName }: { teamName: string }) {
             {teamName}のみなさま限定
           </p>
           <p className="font-black leading-tight text-2xl md:text-4xl lg:text-5xl">
+            5教科
             <span
               className="text-nobilva-main"
               style={yellowOutlineStyleThick}
             >
               オール3
             </span>
-            が取れなければ
-            <br className="md:hidden" />
+            が<br className="md:hidden" />取れなければ
+          </p>
+          <p className="font-black leading-tight text-lg md:text-2xl lg:text-3xl mt-3 md:mt-4">
+            当該学期の月謝を
+          </p>
+          <p className="font-black leading-tight text-3xl md:text-5xl lg:text-6xl mt-1 md:mt-2">
             <span
               className="text-nobilva-main"
               style={yellowOutlineStyleThick}
             >
               全額返金
             </span>
-            します。
+            <span className="text-xl md:text-3xl lg:text-4xl">いたします</span>
           </p>
         </div>
 
         {/* 適用条件の概要（細字・font-sans で普通のゴシックに戻す） */}
         <p className="font-sans font-normal text-[11px] md:text-xs text-white/85 leading-relaxed mt-6 md:mt-8">
           <span>【適用条件の概要】</span>
-          対象はベーシックプランです／学期の初めから終わりまで在籍した学期の5科目の評定が対象です／学年末評定の場合は、前学期までの成績に条件があります／週1回の面談を8割以上実施などが条件です／返金は該当学期の月額のみです／返金対象は入会後2学期までで、3学期目以降は返金なしプランに自動移行します。
+          対象はベーシックプランです／学期開始から14日以内に入会し、その学期の終わりまで在籍した場合に、その学期の国数英理社の評定が対象です／学年末評定の場合は、前学期までの成績に1がある場合は除きます／チャット応答率8割以上、週1回の面談の無断欠席2回以内が条件です／返金は該当学期の月額のみです／返金対象は入会後2学期までで、3学期目以降は返金なしプランに自動移行します。
           <button
             type="button"
             onClick={() => setIsTermsOpen(true)}
@@ -752,6 +743,11 @@ function buildTeamFAQ(team: Team) {
       answer: `はい。チームを通じたご案内という性質上、お子さまのご利用状況や成績の状況を${teamName}事務局と共有することがあります。共有する内容については、ご入会時にご説明します。`,
     },
     {
+      question: "なぜ「オール3」なのですか？",
+      answer:
+        "内申点は、野球推薦・推薦入試では出願基準として、一般入試では調査書点として、どの受験方式でも合否に関わる数字です。多くの高校でオール3がその最低ラインにあたり、学校によってはさらに高い基準が求められます。まずこのラインを下回らないことが、進路の選択肢を残すための土台になると考えています。",
+    },
+    {
       question: "野球の指導や練習への影響はありますか？",
       answer:
         "ありません。Nobilvaが関わるのは学習面のみで、野球の指導方針には一切介入しません。学習計画は練習・試合・遠征のスケジュールを最優先に組むため、チーム活動と競合しない設計です。",
@@ -788,7 +784,7 @@ function buildTeamFAQ(team: Team) {
     common.push({
       question: "「オール3が取れなければ全額返金」の詳細を教えてください",
       answer:
-        "ベーシックプランで、ご入会後、学期の初めから終わりまで在籍した各学期の5科目（国語・数学・英語・理科・社会）の評定が対象です。対象学期中、週1回の面談を8割以上実施いただき、かつ面談の無断欠席が学期で1回まで（前日までにご連絡のあった欠席は除く）の場合に適用されます。オール3に届かなかった場合、その学期にお支払いいただいた月額を全額返金します（入会金・教材費・システム管理費は対象外）。3学期は学年末成績で判定し、1学期または2学期のいずれかで評定1がついた科目については、3未満でも返金対象外です。返金対象は入会後2学期までとし、3学期目以降は返金なしプランに自動移行します。各学期の通知表確定から14日以内に、通知表の写しを添えてご連絡ください。",
+        "ベーシックプランで、学期開始から14日以内に入会し、その学期の終わりまで在籍した各学期の5科目（国語・数学・英語・理科・社会）の評定が対象です。対象学期中、チャットへの応答率が8割以上で、かつ週1回の面談の無断欠席が学期で2回まで（前日までにご連絡のあった欠席は除く）の場合に適用されます。オール3に届かなかった場合、その学期にお支払いいただいた月額を全額返金します（入会金・教材費・システム管理費は対象外）。3学期は学年末成績で判定し、1学期または2学期のいずれかで評定1がついた科目については、3未満でも返金対象外です。返金対象は入会後2学期までとし、3学期目以降は返金なしプランに自動移行します。各学期の通知表確定から14日以内に、通知表の写しを添えてご連絡ください。",
     });
   }
 

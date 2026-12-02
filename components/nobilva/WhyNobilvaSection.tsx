@@ -8,6 +8,7 @@ import { NobilvaLogo } from "./Icons";
 import { CTABanner } from "./CTABanner";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 import { OutlineLink } from "./OutlineLink";
+import { BASIC_PRICE } from "./PricingSection";
 
 interface Reason {
   title: ReactNode;
@@ -34,13 +35,13 @@ function buildReasons(diagnosisHref: string): Reason[] {
         <>
           練習スケジュール・<wbr />遠征・<wbr />疲労度を<wbr />考慮した計画を、<wbr />
           毎週<wbr />メンターと<wbr />作成します。<wbr />
-          試合直前は最小限に、<wbr />テスト前は集中的にと、<wbr />
-          部活の<wbr />年間の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。<wbr />
+          試合や<wbr />遠征の<wbr />前後は<wbr />最小限に、<wbr />オフの日や<wbr />テスト前は<wbr />集中的にと、<wbr />
+          部活の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。<wbr />
           たとえば<wbr />野球部なら、<wbr />夏の<wbr />大会前は<wbr />英単語だけに<wbr />絞り、<wbr />
           大会の<wbr />あとに<wbr />5教科の<wbr />遅れを<wbr />取り戻すと<wbr />いった<wbr />組み方を<wbr />します。
         </>
       ),
-      image: "/images/nobilva/why/01-planning.png",
+      image: "/images/nobilva/why/01-week-plan.png",
       link: { label: "無料の学習面談で相談する", href: diagnosisHref },
     },
     {
@@ -54,9 +55,9 @@ function buildReasons(diagnosisHref: string): Reason[] {
       imageAlt: "どんな進路も逃さない最低限のオール3死守",
       description: (
         <>
-          スポーツ推薦でも、<wbr />推薦入試でも、<wbr />一般入試でも――<wbr />
-          内申点「オール3」があれば<wbr />選択肢は<wbr />格段に<wbr />広がります。<wbr />
-          Nobilvaは<wbr />5教科<wbr />すべてで<wbr />最低ラインを<wbr />守る<wbr />戦略を<wbr />立てます。
+          スポーツ推薦でも、<wbr />一般受験でも、<wbr />指定校推薦でも、<wbr />
+          内申点「オール3」が<wbr />進路を<wbr />選ぶときの<wbr />土台に<wbr />なります。<wbr />
+          Nobilvaは<wbr />国数英理社の<wbr />5教科<wbr />すべてで<wbr />最低ラインを<wbr />守る<wbr />戦略を<wbr />立てます。
         </>
       ),
       image: "/images/nobilva/why/02-baseline.png",
@@ -78,22 +79,21 @@ function buildReasons(diagnosisHref: string): Reason[] {
           サボりたい日も<wbr />最低限だけは<wbr />守ることが<wbr />できます。
         </>
       ),
-      image: "/images/nobilva/why/03-daily-support.png",
+      image: "/images/nobilva/why/03-tired-day-menu.png",
     },
     {
       title: (
         <>
-          塾や<wbr />他の<wbr />オンライン<wbr />学習塾より
+          全教科<wbr />込みの<wbr />金額だから
           <br />
           圧倒的に<wbr />お得
         </>
       ),
-      imageAlt: "塾や他のオンライン学習塾より圧倒的にお得",
+      imageAlt: "全教科込みの金額だから圧倒的にお得",
       description: (
         <>
-          通塾型の塾は<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
-          Nobilvaは<wbr />月18,000円〜で、<wbr />
-          日割り計画と<wbr />週1面談が<wbr />含まれ、<wbr />ベーシックプランでは<wbr />毎日の<wbr />進捗確認も<wbr />付きます。
+          一見<wbr />安く見える<wbr />塾や<wbr />学習サービスも、<wbr />5教科を<wbr />カバーしようと<wbr />すると<wbr />月3〜5万円、<wbr />個別指導なら<wbr />6万円超えも。<wbr />
+          Nobilvaなら、<wbr />2万円台で<wbr />週1面談での<wbr />日割り計画と<wbr />毎日の<wbr />進捗確認が<wbr />すべて<wbr />含まれています。
         </>
       ),
       chart: true,
@@ -101,14 +101,8 @@ function buildReasons(diagnosisHref: string): Reason[] {
   ];
 }
 
-const subjects = [
-  { label: "英語", amount: 15000, color: "#ef4444" },
-  { label: "数学", amount: 15000, color: "#f97316" },
-  { label: "国語", amount: 12000, color: "#eab308" },
-  { label: "理科", amount: 10000, color: "#22c55e" },
-  { label: "社会", amount: 10000, color: "#3b82f6" },
-];
-const jukuTotal = subjects.reduce((s, v) => s + v.amount, 0);
+/** 保護者向け資料（11/21版）の横棒グラフと同じ並び。max は横幅 100% にあたる金額 */
+const COST_MAX = 70000;
 
 function MiniCostChart() {
   const ref = useRef<HTMLDivElement>(null);
@@ -125,57 +119,54 @@ function MiniCostChart() {
     return () => observer.disconnect();
   }, []);
 
-  const nobilvaHeight = (18000 / jukuTotal) * 100;
+  const pct = (yen: number) => (visible ? `${(yen / COST_MAX) * 100}%` : "0%");
+  const bar = "absolute inset-y-0 left-0 transition-all duration-1000 ease-out";
 
   return (
-    <div ref={ref} className="bg-white rounded-lg p-5 aspect-[4/3] flex flex-col">
-      <div className="flex-1 flex items-end justify-center gap-8 md:gap-12 pb-4">
-        <div className="flex flex-col items-center gap-2 w-24 md:w-28">
-          <span className="text-xs md:text-sm font-bold text-nobilva-accent">¥18,000〜</span>
-          <div className="w-full relative" style={{ height: "180px" }}>
-            <div
-              className="absolute bottom-0 w-full rounded-t-md bg-nobilva-accent transition-all duration-1000 ease-out flex items-center justify-center"
-              style={{ height: visible ? `${nobilvaHeight}%` : "0%" }}
-            >
-              <span className="text-[10px] md:text-xs text-white font-bold">全科目</span>
-            </div>
-          </div>
-          <NobilvaLogo height={14} />
-        </div>
-        <div className="flex flex-col items-center gap-2 w-24 md:w-28">
-          <span className="text-xs md:text-sm font-bold text-gray-500">¥{jukuTotal.toLocaleString()}〜</span>
-          <div className="w-full relative" style={{ height: "180px" }}>
-            {(() => {
-              let offset = 0;
-              return subjects.map((subj, i) => {
-                const h = (subj.amount / jukuTotal) * 100;
-                const bottom = offset;
-                offset += h;
-                return (
-                  <div
-                    key={subj.label}
-                    className="absolute w-full flex items-center justify-center transition-all duration-1000 ease-out"
-                    style={{
-                      bottom: `${bottom}%`,
-                      height: visible ? `${h}%` : "0%",
-                      backgroundColor: subj.color,
-                      transitionDelay: visible ? `${i * 150}ms` : "0ms",
-                      borderTopLeftRadius: i === subjects.length - 1 ? "0.375rem" : 0,
-                      borderTopRightRadius: i === subjects.length - 1 ? "0.375rem" : 0,
-                    }}
-                  >
-                    <span className="text-[10px] md:text-xs text-white font-bold">{subj.label}</span>
-                  </div>
-                );
-              });
-            })()}
-          </div>
-          <span className="text-xs md:text-sm font-bold text-gray-700">一般的な学習塾</span>
+    <div ref={ref} className="bg-white rounded-lg p-5 aspect-[4/3] flex flex-col justify-center gap-5 md:gap-6">
+      {/* 学習塾（5教科）: 3万円までを濃く、5万円までを薄く */}
+      <div>
+        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">学習塾（5教科）</p>
+        <div className="relative h-7 md:h-8">
+          <div className={`${bar} bg-gray-300`} style={{ width: pct(50000) }} />
+          <div className={`${bar} bg-gray-500`} style={{ width: pct(30000) }} />
+          <span
+            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-gray-700 whitespace-nowrap transition-all duration-1000 ease-out"
+            style={{ left: pct(50000) }}
+          >
+            月3〜5万円
+          </span>
         </div>
       </div>
-      <div className="border-t border-gray-200 pt-2 text-center">
-        <p className="text-[10px] md:text-xs text-gray-400">※5科目受講時の月額目安</p>
+
+      {/* 個別指導（5教科）: 6万円〜（右端を矢印に） */}
+      <div>
+        <p className="text-xs md:text-sm font-bold text-gray-700 mb-1">個別指導（5教科）</p>
+        <div className="relative h-7 md:h-8">
+          <div
+            className={`${bar} bg-gray-400 flex items-center justify-end pr-4`}
+            style={{ width: pct(60000), clipPath: "polygon(0 0, calc(100% - 12px) 0, 100% 50%, calc(100% - 12px) 100%, 0 100%)" }}
+          >
+            <span className="text-xs md:text-sm font-bold text-white whitespace-nowrap">月6万円〜</span>
+          </div>
+        </div>
       </div>
+
+      {/* Nobilva: ベーシックプランの月額 */}
+      <div>
+        <div className="mb-1"><NobilvaLogo height={14} /></div>
+        <div className="relative h-7 md:h-8">
+          <div className={`${bar} bg-nobilva-accent`} style={{ width: pct(BASIC_PRICE) }} />
+          <span
+            className="absolute inset-y-0 flex items-center pl-2 text-xs md:text-sm font-bold text-nobilva-accent whitespace-nowrap transition-all duration-1000 ease-out"
+            style={{ left: pct(BASIC_PRICE) }}
+          >
+            月{BASIC_PRICE.toLocaleString()}円 全教科込み
+          </span>
+        </div>
+      </div>
+
+      <p className="text-[10px] md:text-xs text-gray-400 text-right">※Nobilvaはベーシックプランの月額（税抜）</p>
     </div>
   );
 }
