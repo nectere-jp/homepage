@@ -34,8 +34,8 @@ function buildReasons(diagnosisHref: string): Reason[] {
         <>
           練習スケジュール・<wbr />遠征・<wbr />疲労度を<wbr />考慮した計画を、<wbr />
           毎週<wbr />メンターと<wbr />作成。<wbr />
-          試合直前は最小限に、<wbr />テスト前は集中的にと、<wbr />
-          野球の<wbr />年間サイクルに<wbr />合わせて<wbr />学習量を<wbr />調整します。
+          試合や<wbr />遠征の<wbr />前後は<wbr />最小限に、<wbr />オフの日や<wbr />テスト前は<wbr />集中的にと、<wbr />
+          野球の<wbr />予定に<wbr />合わせて<wbr />学習量を<wbr />調整します。
         </>
       ),
       image: "/images/nobilva/why/01-planning.png",
