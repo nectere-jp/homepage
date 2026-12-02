@@ -169,6 +169,14 @@ export function PlanCard({
             <span className="text-lg md:text-xl font-bold text-nobilva-accent">円</span>
             <span className="text-xs md:text-sm font-normal text-gray-500">（税抜）</span>
           </div>
+          {originalPrice > discountedPrice && (
+            <p className="text-xs md:text-sm font-bold text-gray-700 mt-2">
+              チームのご紹介で毎月ずっと
+              <span className="text-nobilva-accent">
+                {(originalPrice - discountedPrice).toLocaleString()}円OFF
+              </span>
+            </p>
+          )}
         </div>
       ) : (
         <div className="mb-6 md:mb-8">
