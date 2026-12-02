@@ -16,6 +16,8 @@ import { rehypeAutoLineCtaPlugin } from "@/lib/rehype-auto-line-cta-plugin";
 import { TableOfContents } from "@/components/blog/TableOfContents";
 import { Heading } from "@/components/blog/Heading";
 import { AuthorSocialLinks } from "@/components/blog/AuthorSocialLinks";
+import { ArticleStickyCta } from "@/components/nobilva/ArticleStickyCta";
+import { getArticleStickyContents } from "@/lib/sticky-cta-content";
 import { BASE_URL } from "@/lib/seo";
 import {
   NOBILVA_DEFINITION,
@@ -231,6 +233,18 @@ export default async function BlogPostPage(props: {
   );
 
   const proseThemeClass = isNobilva ? "prose-nobilva" : "prose-default";
+
+  // 画面に固定する CTA。冒頭の自動 LINE カードと同じ範囲（Nobilva の記事、お知らせを除く）に出す
+  const showStickyCta = !!isNobilva && post.category !== "お知らせ";
+  const stickyContents = showStickyCta
+    ? getArticleStickyContents({
+        slug,
+        lineGift: post.lineGift,
+        targetSport: post.targetSport,
+        targetStage: post.targetStage,
+        targetReader: post.targetReader,
+      })
+    : null;
 
   return (
     <main className="min-h-screen bg-white">
@@ -703,6 +717,9 @@ export default async function BlogPostPage(props: {
           )}
         </Container>
       </Section>
+      {stickyContents && (
+        <ArticleStickyCta line={stickyContents.line} consult={stickyContents.consult} />
+      )}
     </main>
   );
 }
