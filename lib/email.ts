@@ -139,12 +139,44 @@ ${data.message}
 }
 
 /**
+ * 自動返信の文面の種類。
+ * - default: /contact（お問い合わせ）。文面はここを変えると全種別に効く
+ * - kimisenConsultation: /contact/kimisen（キミセンの面談申し込みフォーム）からの送信だけ。
+ *   お問い合わせ種別が kimisen でも /contact から来たものは default のまま
+ */
+export type AutoReplyVariant = 'default' | 'kimisenConsultation';
+
+const AUTO_REPLY_COPY: Record<
+  AutoReplyVariant,
+  { subject: string; heading: string; thanks: string; received: string; nextStep: string }
+> = {
+  default: {
+    subject: 'お問い合わせを受け付けました - Nectere',
+    heading: 'お問い合わせありがとうございます',
+    thanks: 'この度は、Nectereにお問い合わせいただき、誠にありがとうございます。',
+    received: '以下の内容でお問い合わせを受け付けました。',
+    nextStep: '担当者より24時間以内にご返信いたします',
+  },
+  kimisenConsultation: {
+    subject: '【キミセン】面談のお申し込みを受け付けました - Nectere',
+    heading: 'お申し込みありがとうございます',
+    thanks: 'この度は、キミセンの面談にお申し込みいただき、誠にありがとうございます。',
+    received: '以下の内容でお申し込みを受け付けました。',
+    nextStep: '面談の候補の日時を、2〜3営業日以内に弊社からご連絡します',
+  },
+};
+
+/**
  * ユーザー向け自動返信メールを送信
  */
-export async function sendAutoReplyEmail(data: ContactEmailData): Promise<void> {
+export async function sendAutoReplyEmail(
+  data: ContactEmailData,
+  options: { variant?: AutoReplyVariant } = {},
+): Promise<void> {
   const inquiryTypeLabel = INQUIRY_TYPE_LABELS[data.inquiryType] || data.inquiryType;
+  const copy = AUTO_REPLY_COPY[options.variant ?? 'default'];
   
-  const subject = 'お問い合わせを受け付けました - Nectere';
+  const subject = copy.subject;
   
   const html = `
     <div style="font-family: ${STYLE.fontFamily}; max-width: 600px; margin: 0 auto; padding: 24px; color: ${STYLE.text};">
@@ -154,7 +186,7 @@ export async function sendAutoReplyEmail(data: ContactEmailData): Promise<void> 
       </div>
 
       <h2 style="color: ${STYLE.blue}; font-size: 18px; font-weight: 700; margin: 0 0 20px; padding-left: 12px; border-left: 4px solid ${STYLE.pink};">
-        お問い合わせありがとうございます
+        ${copy.heading}
       </h2>
       
       <div style="margin: 24px 0;">
@@ -162,8 +194,8 @@ export async function sendAutoReplyEmail(data: ContactEmailData): Promise<void> 
           ${data.name}様
         </p>
         <p style="color: ${STYLE.text}; line-height: 1.8; margin: 0;">
-          この度は、Nectereにお問い合わせいただき、誠にありがとうございます。<br>
-          以下の内容でお問い合わせを受け付けました。
+          ${copy.thanks}<br>
+          ${copy.received}
         </p>
       </div>
       
@@ -184,7 +216,7 @@ export async function sendAutoReplyEmail(data: ContactEmailData): Promise<void> 
       
       <div style="background-color: ${STYLE.pinkLight}; border-left: 4px solid ${STYLE.pink}; padding: 16px; margin: 20px 0; border-radius: 0 ${STYLE.radius} ${STYLE.radius} 0;">
         <p style="color: ${STYLE.text}; margin: 0; font-weight: 600;">
-          ✓ 担当者より24時間以内にご返信いたします
+          ✓ ${copy.nextStep}
         </p>
       </div>
       
@@ -218,19 +250,19 @@ export async function sendAutoReplyEmail(data: ContactEmailData): Promise<void> 
   `;
   
   const text = `
-お問い合わせありがとうございます
+${copy.heading}
 
 ${data.name}様
 
-この度は、Nectereにお問い合わせいただき、誠にありがとうございます。
-以下の内容でお問い合わせを受け付けました。
+${copy.thanks}
+${copy.received}
 
 お問い合わせ種別: ${inquiryTypeLabel}
 
 メッセージ:
 ${data.message}
 
-✓ 担当者より24時間以内にご返信いたします
+✓ ${copy.nextStep}
 
 【営業時間のご案内】
 平日 9:00 - 18:00
