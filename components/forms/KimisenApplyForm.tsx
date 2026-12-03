@@ -46,6 +46,13 @@ const initialState: FormState = {
   privacy: false,
 };
 
+const FIELD_LABELS: Partial<Record<keyof FormState, string>> = {
+  school: '塾名・校舎名',
+  name: 'ご担当者名',
+  email: 'メールアドレス',
+  privacy: 'プライバシーポリシーへの同意',
+};
+
 const inputClass =
   'w-full px-4 py-3 border border-gray-200 rounded-xl focus:ring-2 focus:ring-pink/20 focus:border-pink transition-all bg-white';
 
@@ -105,8 +112,15 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
   const [submitting, setSubmitting] = useState(false);
   const [failed, setFailed] = useState(false);
 
-  const set = <K extends keyof FormState>(key: K, value: FormState[K]) =>
+  const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
+    // 直した項目のエラーは消す（足りない項目の一覧からも外れる）
+    setErrors((prev) => {
+      if (!prev[key]) return prev;
+      const { [key]: _removed, ...rest } = prev;
+      return rest;
+    });
+  };
 
   const validate = (): boolean => {
     const next: Partial<Record<keyof FormState, string>> = {};
@@ -116,6 +130,10 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
       next.email = 'メールアドレスを正しくご記入ください';
     if (!form.privacy) next.privacy = 'プライバシーポリシーへの同意が必要です';
     setErrors(next);
+    const first = (Object.keys(FIELD_LABELS) as (keyof FormState)[]).find((k) => next[k]);
+    if (first) {
+      document.getElementById(`kimisen-${first}`)?.focus();
+    }
     return Object.keys(next).length === 0;
   };
 
@@ -215,6 +233,7 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
       <div>
         <label className="flex items-start gap-3 cursor-pointer">
           <input
+            id="kimisen-privacy"
             type="checkbox"
             checked={form.privacy}
             onChange={(e) => set('privacy', e.target.checked)}
@@ -239,9 +258,19 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
         </p>
       </div>
 
+      {Object.keys(errors).length > 0 && (
+        <div role="alert" className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-sm">
+          入力が足りない項目があります：
+          {(Object.keys(FIELD_LABELS) as (keyof FormState)[])
+            .filter((k) => errors[k])
+            .map((k) => FIELD_LABELS[k])
+            .join('、')}
+        </div>
+      )}
+
       {failed && (
         <div className="p-4 bg-red-50 border border-red-200 rounded-2xl text-red-800 text-sm">
-          送信できませんでした。時間をおいてもう一度お試しいただくか、お電話（03-6820-9037）でお申し込みください。
+          送信できませんでした。時間をおいて、もう一度お試しください。
         </div>
       )}
 
