@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import { useRouter } from 'next/navigation';
 import Link from 'next/link';
 import { useLocale } from 'next-intl';
 import { CTAButton } from '../ui/CTAButton';
@@ -10,6 +9,7 @@ import { CTAButton } from '../ui/CTAButton';
  * キミセン先行導入の面談お申し込みフォーム。
  * 郵送DMの「面談のお申し込み用紙」と同じ項目をそろえている（用紙のQRコードからここに来る）。
  * 送信先は /api/contact/kimisen。お問い合わせ一覧には種別「kimisen」で入る。
+ * 送信が終わったら、フォームの場所にお礼と次の連絡の案内を出す（共通の完了ページには移らない）。
  * 面談の日時はここでは聞かず、申し込みのあとに弊社から候補を出す。
  */
 
@@ -105,12 +105,12 @@ function CheckboxList({
 }
 
 export function KimisenApplyForm({ refCode }: { refCode?: string }) {
-  const router = useRouter();
   const locale = useLocale();
   const [form, setForm] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<Partial<Record<keyof FormState, string>>>({});
   const [submitting, setSubmitting] = useState(false);
   const [failed, setFailed] = useState(false);
+  const [done, setDone] = useState(false);
 
   const set = <K extends keyof FormState>(key: K, value: FormState[K]) => {
     setForm((prev) => ({ ...prev, [key]: value }));
@@ -152,7 +152,8 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
         }),
       });
       if (res.ok) {
-        router.push(`/${locale}/contact/complete`);
+        setDone(true);
+        window.scrollTo({ top: 0 });
         return;
       }
       setFailed(true);
@@ -186,6 +187,17 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
       <Error field={field} />
     </div>
   );
+
+  if (done) {
+    return (
+      <div role="status" className="p-6 md:p-8 rounded-2xl bg-gray-50 border border-gray-100">
+        <p className="text-lg font-bold text-blue mb-3">お申し込みありがとうございます。</p>
+        <p className="text-text leading-relaxed">
+          面談の候補の日時を、2〜3営業日以内に弊社からご連絡します。
+        </p>
+      </div>
+    );
+  }
 
   return (
     <form onSubmit={onSubmit} noValidate className="space-y-8">
