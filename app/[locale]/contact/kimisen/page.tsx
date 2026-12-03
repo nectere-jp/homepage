@@ -1,43 +1,43 @@
+import { notFound } from "next/navigation";
 import { Container } from "@/components/layout/Container";
 import { KimisenApplyForm } from "@/components/forms/KimisenApplyForm";
-import { getCanonicalUrl } from "@/lib/seo";
 import type { Metadata } from "next";
 
 /**
  * キミセン先行導入の面談お申し込み（郵送DMの申し込み用紙のQRコードの行き先）。
- * DMを受け取った塾だけが来るページなので、検索には出さない。
- * QRコードは ?ref=dm を付けて、お問い合わせ一覧で経路がわかるようにしている。
+ * QRコードは https://www.nectere.jp/ja/contact/kimisen?ref=dm に固定で印刷済みなので、URLは変えない。
+ * DMを受け取った塾だけが来るページなので、検索には出さず、サイトマップにも載せない。日本語ページだけ。
  */
 export async function generateMetadata(): Promise<Metadata> {
   return {
     title: "キミセン 面談のお申し込み | Nectere",
-    description: "AI学習サービス「キミセン」の先行導入について、30分のオンライン面談をお申し込みいただけます。",
-    alternates: { canonical: getCanonicalUrl("/contact/kimisen") },
+    description: "キミセンの先行導入について、オンラインの面談をお申し込みいただけます。",
     robots: { index: false, follow: false },
   };
 }
 
 export default async function KimisenApplyPage(props: {
+  params: Promise<{ locale: string }>;
   searchParams: Promise<{ ref?: string | string[] }>;
 }) {
+  const { locale } = await props.params;
+  if (locale !== "ja") notFound();
+
   const { ref } = await props.searchParams;
-  const refCode = typeof ref === "string" ? ref.slice(0, 40) : undefined;
+  const refCode = typeof ref === "string" ? ref.slice(0, 40) : "";
 
   return (
     <div className="pt-32 md:pt-48 pb-16 md:pb-24 bg-white min-h-screen">
       <Container>
         <div className="max-w-2xl mx-auto">
-          <p className="text-sm font-bold text-pink text-center mb-3">AI学習サービス キミセン</p>
           <h1 className="text-3xl md:text-4xl font-bold text-blue mb-6 text-center">
-            面談のお申し込み
+            キミセン 面談のお申し込み
           </h1>
-          <p className="text-text leading-relaxed mb-12">
-            30分ほどのオンライン面談で、画面を共有しながら生徒が実際に使う様子をお見せします。料金はかかりません。お申し込みのあと、面談の候補の日時を弊社からご連絡します。先行導入のお申し込みは2027年1月末までです。
+          <p className="text-text leading-relaxed">
+            お申し込みのあと、面談の候補の日時を弊社からご連絡します。面談はオンラインで30分ほど、料金はかかりません。
           </p>
+          <p className="mt-3 mb-12 font-bold text-red-600">先行導入のお申し込みは2027年1月末までです。</p>
           <KimisenApplyForm refCode={refCode} />
-          <p className="mt-12 text-sm text-gray-500 text-center">
-            お電話でも受け付けています　03-6820-9037（担当 養田）
-          </p>
         </div>
       </Container>
     </div>
