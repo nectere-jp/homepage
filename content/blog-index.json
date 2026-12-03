@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-03T04:40:16.278Z",
+  "updatedAt": "2026-12-03T15:41:58.955Z",
   "posts": [
     {
       "slug": "koukou-bukatsu-benkyou-ryoritsu",
@@ -1114,9 +1114,10 @@
     },
     {
       "slug": "baseball-study",
-      "title": "野球と勉強の両立方法｜平日1時間しか取れない中学生の勉強時間のつくり方",
-      "description": "練習のある平日に勉強へ使える時間は1時間ほどです。1週間の予定を書き出して使える時間を見つける手順、朝や移動中に向いている勉強、週単位の目標の立て方、優先する科目の絞り方を5つのステップで解説します。",
+      "title": "野球と勉強の両立｜中学の部活とクラブチームで違う勉強時間のつくり方",
+      "description": "野球をしている中学生は、練習のある日に15分ほどの勉強を毎日続け、練習のない日にまとめて勉強すると、勉強と両立しやすくなります。練習のない時間帯は中学の部活とクラブチームで違い、部活なら週2日以上ある休養日、クラブチームなら練習のない平日の夕方がその時間になります。",
       "date": "2026-02-07",
+      "dateModified": "2026-12-04",
       "author": "中村龍人",
       "category": "学習のコツ",
       "categoryType": "article",
@@ -1126,22 +1127,30 @@
       "tags": [
         "野球",
         "野球部",
+        "クラブチーム",
         "勉強両立"
       ],
-      "image": "/images/blog/1777827650247-2e258d7c.jpg",
+      "image": "/images/blog/baseball-study-thumb.png",
       "seo": {
         "primaryKeyword": "kw_mlt3rr1a_uizgwt0h",
         "secondaryKeywords": [
-          "野球 中学生 勉強 両立",
-          "高校受験 部活 両立",
-          "内申点 野球部 対策"
+          "中学生 野球と勉強の両立",
+          "野球部 勉強できない",
+          "クラブチーム 勉強 両立",
+          "中学硬式野球 勉強"
         ],
-        "relatedArticles": []
+        "relatedArticles": [
+          "athletic-recruitment",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "bukatsu-intaigo-benkyou-guide",
+          "bukatsu-benkyou-ryoritsu-support-erabikata"
+        ]
       },
       "locale": "ja",
       "published": true,
       "targetReader": "both",
-      "targetStage": "junior-high"
+      "targetStage": "junior-high",
+      "lineGift": "test-plan"
     }
   ]
 }
