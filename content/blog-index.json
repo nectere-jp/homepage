@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-02T04:15:53.919Z",
+  "updatedAt": "2026-12-03T04:40:16.278Z",
   "posts": [
+    {
+      "slug": "koukou-bukatsu-benkyou-ryoritsu",
+      "title": "高校生の部活と勉強の両立｜練習のある日とない日で分ける1週間の進め方",
+      "description": "高校生が部活と勉強を両立するには、学校から出される課題と小テストを先に片づけ、家での勉強の量を練習のある日とない日で分けて決めておきます。練習のある日は45分ほど、疲れた日は15分で終わる量にとどめ、練習のない日に解き直しをまとめると、試合や遠征が続く週でも定期テストの準備を続けることができます。",
+      "date": "2026-12-03",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "高校生",
+        "部活動",
+        "勉強両立",
+        "定期テスト"
+      ],
+      "image": "/images/blog/koukou-bukatsu-benkyou-ryoritsu-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mx4ahlt8_xe9dnroi",
+        "secondaryKeywords": [
+          "部活で疲れて勉強できない 高校生",
+          "高校生 部活 勉強 スケジュール",
+          "部活ある日 勉強時間 高校生",
+          "勉強のために部活やめる 高校生"
+        ],
+        "relatedArticles": [
+          "sports-school-study-support",
+          "sports-tokutaisei",
+          "koukou-sports-suisen-mensetsu"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "high-school",
+      "targetSport": "sports"
+    },
     {
       "slug": "koukou-sports-suisen-mensetsu",
       "title": "高校のスポーツ推薦の面接で聞かれること｜部活と勉強の質問への答え方と練習の進め方",
