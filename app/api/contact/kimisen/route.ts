@@ -59,7 +59,8 @@ export async function POST(request: NextRequest) {
       sendAdminNotificationEmail(contactData, {
         subject: `【キミセン】面談のお申し込み - ${data.school}`,
       }),
-      sendAutoReplyEmail(contactData),
+      // このフォームからの送信だけ面談申し込みの文面にする（/contact でキミセン種別を選んだ人は今までどおり）
+      sendAutoReplyEmail(contactData, { variant: 'kimisenConsultation' }),
     ]);
     if (adminResult.status === 'rejected') {
       console.error('[KimisenApply] Admin notification failed:', adminResult.reason);
