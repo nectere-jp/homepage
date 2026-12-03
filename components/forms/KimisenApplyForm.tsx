@@ -114,7 +114,6 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
     if (!form.name.trim()) next.name = 'ご担当者名をご記入ください';
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim()))
       next.email = 'メールアドレスを正しくご記入ください';
-    if (form.requests.length === 0) next.requests = 'ご希望を1つ以上お選びください';
     if (!form.privacy) next.privacy = 'プライバシーポリシーへの同意が必要です';
     setErrors(next);
     return Object.keys(next).length === 0;
@@ -189,7 +188,7 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
 
       <fieldset>
         <legend className="flex items-center text-sm font-bold text-blue mb-3">
-          ご希望 <Badge required />
+          ご希望 <Badge />
         </legend>
         <CheckboxList
           name="requests"
@@ -197,9 +196,7 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
           selected={form.requests}
           onChange={(v) => set('requests', v)}
         />
-        <Error field="requests" />
       </fieldset>
-
 
       <div>
         <label htmlFor="kimisen-message" className="flex items-center text-sm font-bold text-blue mb-2">
