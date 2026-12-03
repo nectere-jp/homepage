@@ -18,7 +18,7 @@ const schema = z.object({
   phone: z.string().trim().max(30).optional(),
   email: z.string().trim().email(),
   grades: z.array(z.string().max(20)).max(10),
-  requests: z.array(z.string().max(50)).min(1).max(10),
+  requests: z.array(z.string().max(50)).max(10),
   message: z.string().max(2000).optional(),
   privacy: z.boolean().refine((v) => v === true),
   ref: z.string().max(40).optional(),
@@ -28,14 +28,19 @@ export async function POST(request: NextRequest) {
   try {
     const data = schema.parse(await request.json());
 
+    // 本文には用紙の全項目と ref（DMのQRコードからなら dm）をそのまま並べる
     const lines = [
       `【塾名・校舎名】${data.school}`,
-      ...(data.position ? [`【役職】${data.position}`] : []),
-      `【対象の学年】${data.grades.join('、') || '未入力'}`,
-      `【ご希望】${data.requests.join('、')}`,
-      ...(data.ref ? [`【経路】${data.ref}`] : []),
+      `【ご担当者名】${data.name}`,
+      `【役職】${data.position || '未記入'}`,
+      `【お電話番号】${data.phone || '未記入'}`,
+      `【メールアドレス】${data.email}`,
+      `【対象の学年】${data.grades.join('、') || '未選択'}`,
+      `【ご希望】${data.requests.join('、') || '未選択'}`,
+      `【ご質問など】`,
+      data.message?.trim() || '未記入',
       '',
-      data.message?.trim() || '（ご質問などはありません）',
+      `【ref】${data.ref || '（なし）'}`,
     ];
 
     const contactData = {
@@ -47,14 +52,13 @@ export async function POST(request: NextRequest) {
       message: lines.join('\n'),
     };
 
-    const saved = await createContactInquiry({
-      ...contactData,
-      ...(data.ref ? { attribution: { ref: data.ref } } : {}),
-    });
+    const saved = await createContactInquiry(contactData);
     console.log('[KimisenApply] Firestore saved:', saved.id);
 
     const [adminResult, autoReplyResult] = await Promise.allSettled([
-      sendAdminNotificationEmail(contactData),
+      sendAdminNotificationEmail(contactData, {
+        subject: `【キミセン】面談のお申し込み - ${data.school}`,
+      }),
       sendAutoReplyEmail(contactData),
     ]);
     if (adminResult.status === 'rejected') {

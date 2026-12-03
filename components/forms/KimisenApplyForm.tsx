@@ -148,7 +148,7 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           ...form,
-          ...(refCode ? { ref: refCode } : {}),
+          ref: refCode ?? '',
         }),
       });
       if (res.ok) {
