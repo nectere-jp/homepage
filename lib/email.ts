@@ -36,10 +36,14 @@ const STYLE = {
 /**
  * 管理者向け通知メールを送信
  */
-export async function sendAdminNotificationEmail(data: ContactEmailData): Promise<void> {
+export async function sendAdminNotificationEmail(
+  data: ContactEmailData,
+  options: { subject?: string } = {},
+): Promise<void> {
   const inquiryTypeLabel = INQUIRY_TYPE_LABELS[data.inquiryType] || data.inquiryType;
   
-  const subject = `【お問い合わせ】${inquiryTypeLabel} - ${data.name}様より`;
+  // 件名を変えたいフォーム（キミセンの面談申し込みなど）は options.subject で渡す
+  const subject = options.subject ?? `【お問い合わせ】${inquiryTypeLabel} - ${data.name}様より`;
   
   const html = `
     <div style="font-family: ${STYLE.fontFamily}; max-width: 600px; margin: 0 auto; padding: 24px; color: ${STYLE.text};">
