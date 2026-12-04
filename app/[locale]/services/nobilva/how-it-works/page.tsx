@@ -3,16 +3,24 @@ import Image from "next/image";
 import { TeamAwareCTABanner } from "@/components/nobilva/TeamAwareCTABanner";
 import { ConcernsSection } from "@/components/nobilva/ConcernsSection";
 import { getCanonicalUrl, getAlternatesLanguages } from "@/lib/seo";
+import { nobilvaOpenGraph } from "@/lib/nobilva";
 
 export async function generateMetadata(): Promise<Metadata> {
+  const title = "サービスの仕組み - Nobilva | Nectere";
+  const description =
+    "Nobilva の三本柱「日割り学習計画・週1回オンライン面談・毎日の進捗確認（ベーシックプラン）」の仕組みをすべて開示します。何が含まれて、メンターは何をして、ご家庭は何を準備すればよいのか。";
   return {
-    title: "サービスの仕組み - Nobilva | Nectere",
-    description:
-      "Nobilva の三本柱「日割り学習計画・週1回オンライン面談・毎日の進捗確認（ベーシックプラン）」の仕組みをすべて開示します。何が含まれて、メンターは何をして、ご家庭は何を準備すればよいのか。",
+    title,
+    description,
     alternates: {
       canonical: getCanonicalUrl("/services/nobilva/how-it-works"),
       languages: getAlternatesLanguages("/services/nobilva/how-it-works"),
     },
+    ...nobilvaOpenGraph({
+      title,
+      description,
+      url: getCanonicalUrl("/services/nobilva/how-it-works"),
+    }),
   };
 }
 

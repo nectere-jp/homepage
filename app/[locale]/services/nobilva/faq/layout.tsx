@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
 import { getCanonicalUrl, getAlternatesLanguages } from "@/lib/seo";
+import { nobilvaOpenGraph } from "@/lib/nobilva";
 import { PARENT_FAQ, STUDENT_FAQ, TEAM_FAQ, flattenFaqs } from "./_data";
 
+const title = "よくあるご質問（FAQ） - Nobilva | Nectere";
+const description =
+  "Nobilva のサービス内容・料金・申込・解約・進路などに関するよくあるご質問をまとめました。保護者・生徒・チーム関係者向けに分かりやすく回答しています。";
+
 export const metadata: Metadata = {
-  title: "よくあるご質問（FAQ） - Nobilva | Nectere",
-  description:
-    "Nobilva のサービス内容・料金・申込・解約・進路などに関するよくあるご質問をまとめました。保護者・生徒・チーム関係者向けに分かりやすく回答しています。",
+  title,
+  description,
   alternates: {
     canonical: getCanonicalUrl("/services/nobilva/faq"),
     languages: getAlternatesLanguages("/services/nobilva/faq"),
   },
+  ...nobilvaOpenGraph({
+    title,
+    description,
+    url: getCanonicalUrl("/services/nobilva/faq"),
+  }),
 };
 
 // 保護者・生徒・チーム関係者の3タブすべての Q&A をフラット化。

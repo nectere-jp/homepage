@@ -15,7 +15,7 @@ import { SolutionIntroSection } from "@/components/nobilva/SolutionIntroSection"
 import { WhyNobilvaSection } from "@/components/nobilva/WhyNobilvaSection";
 import { getAlternatesLanguages, getCanonicalUrl } from "@/lib/seo";
 import { getAllPosts } from "@/lib/blog";
-import { NOBILVA_DEFINITION, NECTERE_ORG_REF } from "@/lib/nobilva";
+import { NOBILVA_DEFINITION, NECTERE_ORG_REF, nobilvaOpenGraph } from "@/lib/nobilva";
 import type { Metadata } from "next";
 
 // 非クリティカルなセクションを動的インポート
@@ -84,15 +84,22 @@ const ArticlesSection = dynamic(
 );
 
 export async function generateMetadata(): Promise<Metadata> {
+  const title =
+    "Nobilva（ノビルバ）｜野球をがんばる中高生のための学習管理サービス｜Nectere";
+  const description =
+    "練習で時間がない、遠征で授業を欠席する、疲れて勉強に手がつかない。野球をがんばる中高生の学習を、日割りの学習計画と週1回のオンライン面談で管理し、ベーシックプランでは毎日のチャットで進捗も確認します。月18,000円（税抜）〜、30日全額返金保証。";
   return {
-    title:
-      "Nobilva（ノビルバ）｜野球をがんばる中高生のための学習管理サービス｜Nectere",
-    description:
-      "練習で時間がない、遠征で授業を欠席する、疲れて勉強に手がつかない。野球をがんばる中高生の学習を、日割りの学習計画と週1回のオンライン面談で管理し、ベーシックプランでは毎日のチャットで進捗も確認します。月18,000円（税抜）〜、30日全額返金保証。",
+    title,
+    description,
     alternates: {
       canonical: getCanonicalUrl("/services/nobilva"),
       languages: getAlternatesLanguages("/services/nobilva"),
     },
+    ...nobilvaOpenGraph({
+      title,
+      description,
+      url: getCanonicalUrl("/services/nobilva"),
+    }),
   };
 }
 
