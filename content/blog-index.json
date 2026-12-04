@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-03T15:45:18.274Z",
+  "updatedAt": "2026-12-04T05:00:29.534Z",
   "posts": [
+    {
+      "slug": "naishin-ageru-houhou",
+      "title": "内申点を上げる方法｜部活がある中1・中2が3学期にできること",
+      "description": "内申点を上げるには、2学期の通知表で教科ごとに3つの観点のA・B・Cを確かめ、BやCがついた観点を、3学期に出す提出物や定期テスト、授業中のノートや振り返りで上げていきます。中1・中2の評定はその学年の1年間の学習をまとめてつけるので、練習や試合と並行して進める3学期の取り組みもその学年の評定に入ります。",
+      "date": "2026-12-04",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "内申点",
+        "部活",
+        "定期テスト",
+        "高校受験"
+      ],
+      "image": "/images/blog/naishin-ageru-houhou-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mx8ih1vp_ld2dilli",
+        "secondaryKeywords": [
+          "内申点 上げ方",
+          "中学生 内申点を上げる方法",
+          "副教科 内申点 上げ方",
+          "内申点 上げ方 中学"
+        ],
+        "relatedArticles": [
+          "chu3-2gakki-naishin",
+          "gakunenmatsu-test-chu1-chu2",
+          "bukatsu-chugakusei-test-benkyou"
+        ]
+      },
+      "locale": "ja",
+      "published": false,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "junior-high",
+      "lineGift": "test-plan"
+    },
     {
       "slug": "koukou-bukatsu-benkyou-ryoritsu",
       "title": "高校生の部活と勉強の両立｜練習のある日とない日で分ける1週間の進め方",
