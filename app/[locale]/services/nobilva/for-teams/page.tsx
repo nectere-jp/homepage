@@ -311,7 +311,7 @@ function TwoPillarsSection() {
     {
       no: "②",
       title: "毎日のチャット",
-      subtitle: "で細やかな進捗確認（ベーシックプラン）",
+      subtitle: "で細やかな進捗確認",
       badge: "習慣づくりを\n徹底的にサポート！",
       image: "/images/nobilva/app-chat.png",
       alt: "メンターとの毎日のチャット画面",

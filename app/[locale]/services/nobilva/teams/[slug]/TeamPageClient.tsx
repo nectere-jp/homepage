@@ -313,7 +313,7 @@ function TwoPillarsSection({ teamSlug }: { teamSlug: string }) {
     {
       no: "②",
       title: "毎日のチャット",
-      titleSuffix: "で細やかな進捗確認（ベーシックプラン）",
+      titleSuffix: "で細やかな進捗確認",
       badge: "その日の分が終わったら報告。\nメンターが毎日返信します",
       body:
         "ベーシックプランでは、毎日ひとことチャットで報告。メンターが24時間以内に返信し、必要に応じて翌日の計画を微調整します。",
