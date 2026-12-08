@@ -2190,6 +2190,37 @@
       ],
       "hubArticleSlug": "baseball-study-balance-hub",
       "targetReader": "student"
+    },
+    "kw_mxe7vvf2_h50e0p39": {
+      "id": "kw_mxe7vvf2_h50e0p39",
+      "clusterAxis": "career",
+      "articleRole": "child",
+      "articleStatus": "draft",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "relatedTags": [
+        "野球"
+      ],
+      "assignedArticles": [
+        "koukou-yakyu-selection"
+      ],
+      "priority": 5,
+      "status": "active",
+      "createdAt": "2026-12-08T05:00:00.000Z",
+      "updatedAt": "2026-12-08T05:00:00.000Z",
+      "variants": [
+        {
+          "keyword": "高校野球 セレクション",
+          "estimatedPv": 0,
+          "currentRank": null,
+          "rankHistory": [],
+          "cvr": null,
+          "expectedRank": null
+        }
+      ],
+      "hubArticleSlug": "baseball-career-path-hub",
+      "targetReader": "parent"
     }
   },
   "usageTracking": {
