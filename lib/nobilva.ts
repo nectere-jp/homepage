@@ -22,6 +22,49 @@ export const NOBILVA_SHORT_TITLE =
 
 export const NOBILVA_SERVICE_URL = "/ja/services/nobilva";
 
+/**
+ * Nobilva のページ（サービスページ・仕組み・FAQ・チーム導入）の Open Graph と Twitter カード。
+ * これまでこれらのページには og:image がなく、ChatGPT などが Nobilva の説明の横に
+ * 関係のない画像（他社のリリースの画像など）を出していたため、ロゴ入りの共通画像を指定する。
+ */
+export const NOBILVA_OG_IMAGE_PATH = "/images/nobilva/og-nobilva.png";
+
+export function nobilvaOpenGraph({
+  title,
+  description,
+  url,
+}: {
+  title: string;
+  description: string;
+  url: string;
+}) {
+  const image = `https://www.nectere.jp${NOBILVA_OG_IMAGE_PATH}`;
+  return {
+    openGraph: {
+      title,
+      description,
+      url,
+      siteName: "Nectere",
+      locale: "ja_JP",
+      type: "website" as const,
+      images: [
+        {
+          url: image,
+          width: 1200,
+          height: 630,
+          alt: "Nobilva（ノビルバ）｜野球をがんばる中高生のための学習管理サービス",
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image" as const,
+      title,
+      description,
+      images: [image],
+    },
+  };
+}
+
 /** Nectere の公式 LINE 友だち追加 URL (sameAs 用) */
 export const NECTERE_LINE_URL = "https://lin.ee/XXwhO3b";
 
