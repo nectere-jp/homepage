@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-05T16:38:06.668Z",
+  "updatedAt": "2026-12-08T04:55:36.338Z",
   "posts": [
+    {
+      "slug": "koukou-yakyu-selection",
+      "title": "高校野球にセレクションはある？中3の体験入部の時期と参加のしかた",
+      "description": "高校野球では、日本高等学校野球連盟（日本高野連）の決まりで、高校が中学生を対象にいわゆるセレクションを行うことが禁じられています。中学生が高校の練習に参加できる場は、都道府県の高野連に届け出た中3向けの体験入部だけで、2026年は7月下旬から8月下旬の夏休みに開いた高校が目立ちました。",
+      "date": "2026-12-08",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "野球",
+        "野球部",
+        "高校野球",
+        "野球推薦"
+      ],
+      "image": "/images/blog/koukou-yakyu-selection-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxe7vvf2_h50e0p39",
+        "secondaryKeywords": [
+          "高校野球 セレクション 禁止",
+          "高校野球 セレクション 受け方",
+          "高校野球部 体験会",
+          "高校野球 セレクションとは"
+        ],
+        "relatedArticles": [
+          "sports-suisen-taisaku-itsukara",
+          "athletic-recruitment",
+          "chu3-2gakki-naishin",
+          "sports-tokutaisei"
+        ]
+      },
+      "locale": "ja",
+      "published": false,
+      "clusterAxis": "career",
+      "articleRole": "child",
+      "targetReader": "parent",
+      "targetStage": "junior-high"
+    },
     {
       "slug": "koukou-bukatsu-benkyou-ryoritsu",
       "title": "高校生の部活と勉強の両立｜練習のある日とない日で分ける1週間の進め方",
