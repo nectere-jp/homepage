@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-05T16:38:06.668Z",
+  "updatedAt": "2026-12-11T07:53:58.946Z",
   "posts": [
+    {
+      "slug": "koukou2-fuyu-juken-bukatsu",
+      "title": "高2の冬から受験勉強は遅い？部活を続ける人の始め方と1週間の計画",
+      "description": "高2の冬から受験勉強を始めても遅くはなく、部活を高3の夏の大会まで続ける人は、引退までの8か月ほどで英語と数学の高1・高2の範囲を終えておくと、引退後の5〜6か月を共通テストと志望校の過去問に使えます。練習のある日は英単語と文法、練習のない日は数学と、日の種類で進める教科を分けておくと続けやすくなります。",
+      "date": "2026-12-11",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "高校生",
+        "大学受験",
+        "部活動",
+        "勉強計画"
+      ],
+      "image": "/images/blog/koukou2-fuyu-juken-bukatsu-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mx9kou2f_fuyujken",
+        "secondaryKeywords": [
+          "高2冬 受験勉強 遅い",
+          "高2冬から受験勉強 間に合う",
+          "高2 冬休み 勉強時間",
+          "部活 大学受験 両立"
+        ],
+        "relatedArticles": [
+          "koukou-bukatsu-benkyou-ryoritsu",
+          "sports-school-study-support",
+          "sports-tokutaisei"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "high-school",
+      "targetSport": "sports"
+    },
     {
       "slug": "koukou-bukatsu-benkyou-ryoritsu",
       "title": "高校生の部活と勉強の両立｜練習のある日とない日で分ける1週間の進め方",
