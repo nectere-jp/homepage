@@ -25,7 +25,7 @@ seo:
     - sports-school-study-support
     - sports-tokutaisei
 locale: ja
-published: false
+published: true
 clusterAxis: time
 articleRole: child
 targetReader: student

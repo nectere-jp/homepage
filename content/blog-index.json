@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T05:13:36.522Z",
+  "updatedAt": "2026-12-11T07:53:58.946Z",
   "posts": [
     {
       "slug": "koukou2-fuyu-juken-bukatsu",
@@ -34,7 +34,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "time",
       "articleRole": "child",
       "targetReader": "student",
