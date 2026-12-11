@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-11T07:53:58.946Z",
+  "updatedAt": "2026-12-11T12:53:36.918Z",
   "posts": [
     {
       "slug": "koukou2-fuyu-juken-bukatsu",
@@ -800,9 +800,10 @@
     },
     {
       "slug": "bukatsu-juku-kayoenai-ryoritsu",
-      "title": "野球部で塾に通えない中学生必見！両立を実現する学習法とは",
-      "description": "野球部が忙しくて塾に通えない中学生と保護者の方へ。時間がなくても成績を維持・向上できる具体的な学習方法、オンライン学習や時間管理のコツ、野球部と勉強を両立させるための実践的なアプローチを詳しく解説します。",
+      "title": "部活で塾に間に合わないときの対処法｜時間帯の変え方と休むときの伝え方",
+      "description": "部活で塾の授業に間に合わない日が続くときは、曜日ごとの練習が終わる時刻と塾の授業の開始時刻を書き出し、間に合わない曜日の授業を開始の遅いクラスか練習のない曜日に移せるかを塾に相談します。",
       "date": "2026-04-06",
+      "dateModified": "2026-12-11",
       "author": "中村龍人",
       "category": "学習のコツ",
       "categoryType": "article",
@@ -810,20 +811,33 @@
         "nobilva"
       ],
       "tags": [
-        "野球",
-        "野球部",
-        "勉強両立"
+        "部活",
+        "塾",
+        "勉強両立",
+        "時間管理"
       ],
-      "image": "/images/blog/1779779253442-b8f55ff6.jpg",
+      "image": "/images/blog/bukatsu-juku-kayoenai-ryoritsu-thumb.png",
       "seo": {
         "primaryKeyword": "kw_mnmjo2i4_lbv68vam",
-        "secondaryKeywords": [],
-        "relatedArticles": []
+        "secondaryKeywords": [
+          "部活 塾 間に合わない",
+          "部活と塾 どっちが大事 中学生",
+          "部活 塾で休む言い方",
+          "部活 塾 しんどい",
+          "部活 塾 通えない"
+        ],
+        "relatedArticles": [
+          "bukatsu-benkyou-ryoritsu-support-erabikata",
+          "juku-nashi-kokoujuken-bukatsu-ryoritsu-guide",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "bukatsu-chugakusei-test-benkyou"
+        ]
       },
       "locale": "ja",
       "published": true,
-      "targetReader": "both",
-      "targetStage": "junior-high"
+      "targetReader": "parent",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
     },
     {
       "slug": "study-plan-continuation-junior-high-school",
