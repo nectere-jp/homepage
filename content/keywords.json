@@ -2190,6 +2190,38 @@
       ],
       "hubArticleSlug": "baseball-study-balance-hub",
       "targetReader": "student"
+    },
+    "kw_mx9kou2f_fuyujken": {
+      "id": "kw_mx9kou2f_fuyujken",
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "articleStatus": "draft",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "relatedTags": [
+        "高校生",
+        "大学受験"
+      ],
+      "assignedArticles": [
+        "koukou2-fuyu-juken-bukatsu"
+      ],
+      "priority": 5,
+      "status": "active",
+      "createdAt": "2026-12-11T05:30:00.000Z",
+      "updatedAt": "2026-12-11T05:30:00.000Z",
+      "variants": [
+        {
+          "keyword": "高2冬から受験勉強",
+          "estimatedPv": 0,
+          "currentRank": null,
+          "rankHistory": [],
+          "cvr": null,
+          "expectedRank": null
+        }
+      ],
+      "hubArticleSlug": "baseball-study-balance-hub",
+      "targetReader": "student"
     }
   },
   "usageTracking": {
