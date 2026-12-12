@@ -68,6 +68,20 @@ export function nobilvaOpenGraph({
 /** Nobilva の公式 Instagram（フッターからリンク） */
 export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva_jp/";
 
+/**
+ * CTA の中の Instagram のカードの文言（サービスページの CTABanner と記事の LINE カードで共通）。
+ * DM では相談から面談の日程の調整までできる。投稿はブログと同じ内容の短い投稿とリール
+ */
+export const NOBILVA_INSTAGRAM_CTA = {
+  title: "Instagram の DM でも相談できます",
+  body: "ブログの内容を短くまとめた投稿とリールを発信中。気になったことは DM でどうぞ。",
+  handle: "@nobilva_jp",
+} as const;
+
+/** Instagram のロゴの色に近いグラデーション（CTA の中のカードの背景） */
+export const INSTAGRAM_GRADIENT =
+  "linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%)";
+
 /** Nectere の公式 LINE 友だち追加 URL (sameAs 用) */
 export const NECTERE_LINE_URL = "https://lin.ee/XXwhO3b";
 
