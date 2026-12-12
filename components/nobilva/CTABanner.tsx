@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LINE_ADD_URL, NOBILVA_CONTACT_FORM_PATH } from "@/lib/constants";
+import { NOBILVA_INSTAGRAM_URL } from "@/lib/nobilva";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 
 const CTA_BG = `linear-gradient(135deg,
@@ -245,6 +246,19 @@ export function CTABanner({
           >
             フォームで質問する
           </Link>
+          {/* Instagram の DM でも相談から面談の調整までできる。LINE・フォームより一段弱く、ボタンにせず小さな文字の一行にする */}
+          <p className="mt-3 text-xs md:text-sm text-white/80">
+            <a
+              href={NOBILVA_INSTAGRAM_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-track-cta={`${trackPrefix}-instagram`}
+              className="underline underline-offset-2 hover:text-white transition-colors"
+            >
+              Instagram の DM
+            </a>
+            でも相談できます
+          </p>
         </div>
       ) : (
       <Link
