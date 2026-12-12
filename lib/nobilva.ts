@@ -65,6 +65,9 @@ export function nobilvaOpenGraph({
   };
 }
 
+/** Nobilva の公式 Instagram（フッターからリンク） */
+export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva_jp/";
+
 /** Nectere の公式 LINE 友だち追加 URL (sameAs 用) */
 export const NECTERE_LINE_URL = "https://lin.ee/XXwhO3b";
 

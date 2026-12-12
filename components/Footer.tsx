@@ -8,6 +8,7 @@ import { usePathname } from 'next/navigation';
 import { Container } from './layout/Container';
 import { NAV_ITEMS, LEGAL_ITEMS, NOBILVA_LEGAL_ITEMS, NOBILVA_NAV_ITEMS } from '@/lib/navigation';
 import { useBusiness } from '@/contexts/BusinessContext';
+import { NOBILVA_INSTAGRAM_URL } from '@/lib/nobilva';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -92,6 +93,36 @@ export function Footer() {
                 ))}
               </ul>
             </div>
+
+            {isNobilva && (
+              <div className="text-left">
+                <h3 className="text-lg font-bold mb-4 text-blue">{t('officialSns')}</h3>
+                <ul className="space-y-2">
+                  <li>
+                    <a
+                      href={NOBILVA_INSTAGRAM_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 text-text hover:text-nobilva-accent transition-colors"
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.8}
+                        aria-hidden="true"
+                        className="w-4 h-4"
+                      >
+                        <rect x="3" y="3" width="18" height="18" rx="5" />
+                        <circle cx="12" cy="12" r="4" />
+                        <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+                      </svg>
+                      Instagram
+                    </a>
+                  </li>
+                </ul>
+              </div>
+            )}
           </div>
         </div>
 
