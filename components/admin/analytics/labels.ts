@@ -54,6 +54,7 @@ export const CTA_TYPE_LABELS: Record<CtaType, string> = {
   consult: "面談",
   line: "LINE",
   form: "フォーム",
+  instagram: "Instagram",
   kindle: "Kindle",
   other: "その他",
 };

@@ -3,6 +3,7 @@ import { getLineGift } from './line-gifts';
 import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
 import { NOBILVA_CONTACT_FORM_PATH } from './constants';
+import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_URL } from './nobilva';
 
 /** 特典カードの小見出し（何がもらえるかを先に言う） */
 const LINE_GIFT_BADGE = 'LINEで無料で受け取れます';
@@ -228,6 +229,59 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
             ],
           };
 
+          // Instagram の DM でも相談から面談の日程の調整までできる。LINE のカードの中に、Instagram の色の小さなカードで添える
+          // 並べ方と色は globals.css の .cta-line-ig-*
+          const igTrack = /line$/i.test(trackCta)
+            ? trackCta.replace(/line$/i, 'instagram')
+            : `${trackCta}-instagram`;
+          const igSpan = (className: string, value: string) => ({
+            type: 'element' as const,
+            tagName: 'span',
+            properties: { className: [className] },
+            children: [{ type: 'text' as const, value }],
+          });
+          const igIcon = {
+            type: 'element' as const,
+            tagName: 'svg',
+            properties: {
+              className: ['cta-line-ig-icon'],
+              viewBox: '0 0 24 24',
+              fill: 'none',
+              stroke: 'currentColor',
+              strokeWidth: '1.8',
+              ariaHidden: 'true',
+            },
+            children: [
+              { type: 'element' as const, tagName: 'rect', properties: { x: '3', y: '3', width: '18', height: '18', rx: '5' }, children: [] },
+              { type: 'element' as const, tagName: 'circle', properties: { cx: '12', cy: '12', r: '4' }, children: [] },
+              { type: 'element' as const, tagName: 'circle', properties: { cx: '17.5', cy: '6.5', r: '1', fill: 'currentColor', stroke: 'none' }, children: [] },
+            ],
+          };
+          const igAlt = {
+            type: 'element' as const,
+            tagName: 'a',
+            properties: {
+              className: ['cta-line-ig-link'],
+              href: NOBILVA_INSTAGRAM_URL,
+              target: '_blank',
+              rel: 'noopener noreferrer',
+              'data-track-cta': igTrack,
+            },
+            children: [
+              igIcon,
+              {
+                type: 'element' as const,
+                tagName: 'span',
+                properties: { className: ['cta-line-ig-text'] },
+                children: [
+                  igSpan('cta-line-ig-title', NOBILVA_INSTAGRAM_CTA.title),
+                  igSpan('cta-line-ig-body', NOBILVA_INSTAGRAM_CTA.body),
+                  igSpan('cta-line-ig-handle', `${NOBILVA_INSTAGRAM_CTA.handle} →`),
+                ],
+              },
+            ],
+          };
+
           // LINE ボタン（特典カード型はその下に注記）+ フォームの白枠のボタン、PC では右に QR。特典カード型と特典なし型（簡素型）で同じ形を使う
           // QR は CSS 側で `.cta-line-qr` を 1024px 以上だけ display:block にする
           const lineFoot = {
@@ -273,6 +327,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                 ],
               },
               formAlt,
+              igAlt,
             ] as Element[],
           };
 

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LINE_ADD_URL, NOBILVA_CONTACT_FORM_PATH } from "@/lib/constants";
+import { INSTAGRAM_GRADIENT, NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_URL } from "@/lib/nobilva";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 
 const CTA_BG = `linear-gradient(135deg,
@@ -245,6 +246,35 @@ export function CTABanner({
           >
             フォームで質問する
           </Link>
+          {/* Instagram の DM でも相談から面談の日程の調整までできる。LINE の面の中に、Instagram の色の小さなカードで添える */}
+          <a
+            href={NOBILVA_INSTAGRAM_URL}
+            target="_blank"
+            rel="noopener noreferrer"
+            data-track-cta={`${trackPrefix}-instagram`}
+            style={{ background: INSTAGRAM_GRADIENT }}
+            className="mt-4 flex w-full max-w-[320px] items-center gap-3 rounded-xl px-4 py-3 text-white shadow-md transition-opacity hover:opacity-90"
+          >
+            <svg
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth={1.8}
+              aria-hidden="true"
+              className="h-7 w-7 shrink-0"
+            >
+              <rect x="3" y="3" width="18" height="18" rx="5" />
+              <circle cx="12" cy="12" r="4" />
+              <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
+            </svg>
+            <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
+              <span className="text-sm md:text-base font-black leading-snug [word-break:auto-phrase]">{NOBILVA_INSTAGRAM_CTA.title}</span>
+              <span className="text-xs leading-relaxed text-white/90 [word-break:auto-phrase]">{NOBILVA_INSTAGRAM_CTA.body}</span>
+              <span className="mt-0.5 text-xs font-bold">
+                {NOBILVA_INSTAGRAM_CTA.handle} <span aria-hidden="true">→</span>
+              </span>
+            </span>
+          </a>
         </div>
       ) : (
       <Link

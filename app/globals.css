@@ -651,6 +651,7 @@
       grid-template-areas:
         "line qr"
         "form qr"
+        "ig ig"
         "note note";
       gap: 8px 20px !important;
       align-items: center;
@@ -669,6 +670,9 @@
     .cta-block-line .cta-line-foot > .cta-line-qr {
       grid-area: qr;
     }
+    .cta-block-line .cta-line-foot > .cta-line-ig-link {
+      grid-area: ig;
+    }
 
     .cta-line-inner-gift > .cta-line-foot {
       justify-content: start;
@@ -677,8 +681,61 @@
     .cta-block-line .cta-line-inner-simple > .cta-line-foot {
       grid-template-areas:
         "line qr"
-        "form qr";
+        "form qr"
+        "ig ig";
     }
+  }
+
+  /* LINE カードの中の Instagram のカード（カードの中のカード）。Instagram のロゴの色に近いグラデーション */
+  .prose .cta-block-line a.cta-line-ig-link,
+  .cta-block-line a.cta-line-ig-link {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    max-width: 420px;
+    margin-top: 6px;
+    padding: 12px 14px;
+    border-radius: 12px;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    color: #fff !important;
+    text-align: left;
+    text-decoration: none !important;
+    transition: opacity 0.2s;
+  }
+  .cta-block-line a.cta-line-ig-link:hover {
+    opacity: 0.9;
+  }
+  .cta-block-line .cta-line-ig-icon {
+    width: 28px;
+    height: 28px;
+    flex-shrink: 0;
+  }
+  .cta-block-line .cta-line-ig-text {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+  .cta-block-line .cta-line-ig-title {
+    font-size: 14px;
+    font-weight: 900;
+    line-height: 1.4;
+  }
+  .cta-block-line .cta-line-ig-body {
+    /* カードの keep-all を受け継ぐと「DM」の前後の空白でしか折れないので、文節で折り返す
+       （auto-phrase に対応していないブラウザはふつうの折り返し） */
+    word-break: normal;
+    word-break: auto-phrase;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.92;
+  }
+  .cta-block-line .cta-line-ig-handle {
+    margin-top: 2px;
+    font-size: 12px;
+    font-weight: 700;
   }
 
   /* LINE ボタンの下の注記（LINE 登録だけで受け取れる・面談の申込みは要らない） */
