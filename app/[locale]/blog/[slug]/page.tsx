@@ -476,6 +476,7 @@ export default async function BlogPostPage(props: {
                         className?.includes('cta-block-button') ||
                         className?.includes('cta-line-button') ||
                         className?.includes('cta-line-form-link') ||
+                        className?.includes('cta-line-ig-link') ||
                         className?.includes('cta-line-qr') ||
                         className?.includes('cta-kindle-link')
                       ) {

@@ -651,6 +651,7 @@
       grid-template-areas:
         "line qr"
         "form qr"
+        "ig ig"
         "note note";
       gap: 8px 20px !important;
       align-items: center;
@@ -669,6 +670,9 @@
     .cta-block-line .cta-line-foot > .cta-line-qr {
       grid-area: qr;
     }
+    .cta-block-line .cta-line-foot > .cta-line-ig {
+      grid-area: ig;
+    }
 
     .cta-line-inner-gift > .cta-line-foot {
       justify-content: start;
@@ -677,8 +681,25 @@
     .cta-block-line .cta-line-inner-simple > .cta-line-foot {
       grid-template-areas:
         "line qr"
-        "form qr";
+        "form qr"
+        "ig ig";
     }
+  }
+
+  /* フォームのボタンの下の「Instagram の DM でも相談できます」の一行。ボタンより一段弱い小さな文字 */
+  .cta-block-line .cta-line-ig {
+    margin: 0 !important;
+    color: #fff !important;
+    font-size: 12px;
+    line-height: 1.6;
+    opacity: 0.88;
+    text-align: center;
+  }
+  .prose .cta-block-line .cta-line-ig a,
+  .cta-block-line .cta-line-ig a {
+    color: #fff !important;
+    text-decoration: underline;
+    text-underline-offset: 2px;
   }
 
   /* LINE ボタンの下の注記（LINE 登録だけで受け取れる・面談の申込みは要らない） */
