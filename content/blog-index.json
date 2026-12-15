@@ -1,6 +1,47 @@
 {
-  "updatedAt": "2026-12-11T12:53:36.918Z",
+  "updatedAt": "2026-12-15T04:54:10.009Z",
   "posts": [
+    {
+      "slug": "kanagawa-naishin-keisan",
+      "title": "神奈川の内申点の計算方法｜オール3・オール4の点数と入試での比率",
+      "description": "神奈川の公立高校入試の内申点は、中2の9教科の評定の合計と、2倍にした中3の9教科の評定の合計を足した135点満点の点数で、オール3なら81点、オール4なら108点です。入試ではこの内申点を100点満点に直して志望校が決めた比率を掛け、同じく100点満点に直した学力検査の点数と足し合わせます。",
+      "date": "2026-12-15",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "内申点",
+        "高校受験",
+        "神奈川",
+        "部活"
+      ],
+      "image": "/images/blog/kanagawa-naishin-keisan-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxakng15_naishinkeisan",
+        "secondaryKeywords": [
+          "神奈川県立高校 内申点オール3",
+          "神奈川県立高校 内申点オール4",
+          "神奈川県 内申点 計算",
+          "神奈川 内申点 比率"
+        ],
+        "relatedArticles": [
+          "chu3-2gakki-naishin",
+          "gakunenmatsu-test-chu1-chu2",
+          "naishin-tarinai-koukou-juken"
+        ]
+      },
+      "locale": "ja",
+      "published": false,
+      "clusterAxis": "career",
+      "articleRole": "child",
+      "targetReader": "parent",
+      "targetStage": "junior-high",
+      "targetSport": "sports",
+      "lineGift": "test-plan"
+    },
     {
       "slug": "koukou2-fuyu-juken-bukatsu",
       "title": "高2の冬から受験勉強は遅い？部活を続ける人の始め方と1週間の計画",
