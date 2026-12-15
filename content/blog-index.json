@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-15T04:54:10.009Z",
+  "updatedAt": "2026-12-15T05:03:28.557Z",
   "posts": [
     {
       "slug": "kanagawa-naishin-keisan",
@@ -34,7 +34,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "career",
       "articleRole": "child",
       "targetReader": "parent",
