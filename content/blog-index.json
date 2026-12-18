@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T04:56:04.368Z",
+  "updatedAt": "2026-12-18T08:25:48.613Z",
   "posts": [
     {
       "slug": "chugaku-asaren-nanji-kara",
@@ -36,7 +36,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "time",
       "articleRole": "child",
       "targetReader": "parent",

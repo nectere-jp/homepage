@@ -27,7 +27,7 @@ seo:
     - bukatsu-chugakusei-benkyou-keikaku
     - bukatsu-chugakusei-test-benkyou
 locale: ja
-published: false
+published: true
 clusterAxis: time
 articleRole: child
 targetReader: parent
