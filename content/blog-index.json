@@ -1,6 +1,48 @@
 {
-  "updatedAt": "2026-12-18T04:31:17.638Z",
+  "updatedAt": "2026-12-18T08:25:48.613Z",
   "posts": [
+    {
+      "slug": "chugaku-asaren-nanji-kara",
+      "title": "朝練は何時から？中学校の開始時刻の例と起きる時刻の決め方",
+      "description": "中学校の朝練の時刻は学校ごとに違いますが、7時から7時半に始まり、8時前後に終わるのが一つの目安です。7時半に始まる日は、通学に20分かかる家庭なら6時ごろに起き、前の晩は22時までに寝ると8時間の睡眠をとることができます。",
+      "date": "2026-12-18",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "朝練",
+        "部活",
+        "睡眠",
+        "勉強両立"
+      ],
+      "image": "/images/blog/chugaku-asaren-nanji-kara-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxbk18ar_asarennanji",
+        "secondaryKeywords": [
+          "部活 朝練 何時から",
+          "中学 朝練 時間",
+          "朝練 意味ない",
+          "朝練 廃止",
+          "朝練 朝ごはん",
+          "朝練 睡眠時間"
+        ],
+        "relatedArticles": [
+          "bukatsu-kitaku-go-benkyou-shinasai-ryouritsu",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "bukatsu-chugakusei-test-benkyou"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "parent",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
+    },
     {
       "slug": "kanagawa-naishin-keisan",
       "title": "神奈川の内申点の計算方法｜オール3・オール4の点数と入試での比率",
