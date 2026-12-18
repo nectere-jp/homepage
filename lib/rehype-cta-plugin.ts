@@ -3,7 +3,7 @@ import { getLineGift } from './line-gifts';
 import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
 import { NOBILVA_CONTACT_FORM_PATH } from './constants';
-import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_URL } from './nobilva';
+import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL } from './nobilva';
 
 /** 特典カードの小見出し（何がもらえるかを先に言う） */
 const LINE_GIFT_BADGE = 'LINEで無料で受け取れます';
@@ -327,7 +327,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                 ],
               },
               formAlt,
-              igAlt,
+              ...(NOBILVA_INSTAGRAM_ENABLED ? [igAlt] : []),
             ] as Element[],
           };
 

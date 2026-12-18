@@ -8,7 +8,7 @@ import { usePathname } from 'next/navigation';
 import { Container } from './layout/Container';
 import { NAV_ITEMS, LEGAL_ITEMS, NOBILVA_LEGAL_ITEMS, NOBILVA_NAV_ITEMS } from '@/lib/navigation';
 import { useBusiness } from '@/contexts/BusinessContext';
-import { NOBILVA_INSTAGRAM_URL } from '@/lib/nobilva';
+import { NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL } from '@/lib/nobilva';
 
 export function Footer() {
   const t = useTranslations('footer');
@@ -94,7 +94,7 @@ export function Footer() {
               </ul>
             </div>
 
-            {isNobilva && (
+            {isNobilva && NOBILVA_INSTAGRAM_ENABLED && (
               <div className="text-left">
                 <h3 className="text-lg font-bold mb-4 text-blue">{t('officialSns')}</h3>
                 <ul className="space-y-2">

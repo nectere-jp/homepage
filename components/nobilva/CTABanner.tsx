@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { LINE_ADD_URL, NOBILVA_CONTACT_FORM_PATH } from "@/lib/constants";
-import { INSTAGRAM_GRADIENT, NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_URL } from "@/lib/nobilva";
+import { INSTAGRAM_GRADIENT, NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL } from "@/lib/nobilva";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 
 const CTA_BG = `linear-gradient(135deg,
@@ -247,6 +247,7 @@ export function CTABanner({
             フォームで質問する
           </Link>
           {/* Instagram の DM でも相談から面談の日程の調整までできる。LINE の面の中に、Instagram の色の小さなカードで添える */}
+          {NOBILVA_INSTAGRAM_ENABLED && (
           <a
             href={NOBILVA_INSTAGRAM_URL}
             target="_blank"
@@ -275,6 +276,7 @@ export function CTABanner({
               </span>
             </span>
           </a>
+          )}
         </div>
       ) : (
       <Link
