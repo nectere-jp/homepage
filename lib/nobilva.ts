@@ -65,6 +65,12 @@ export function nobilvaOpenGraph({
   };
 }
 
+/**
+ * Nobilva の公式 Instagram をサイトに出すか。
+ * 2026-12 に @nobilva_jp が無効になり復旧できないため false。新しいアカウントができたら URL と handle を直して true に戻す
+ */
+export const NOBILVA_INSTAGRAM_ENABLED = false;
+
 /** Nobilva の公式 Instagram（フッターからリンク） */
 export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva_jp/";
 
