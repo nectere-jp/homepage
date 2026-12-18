@@ -110,7 +110,7 @@ link: https://lin.ee/XXwhO3b
 
 - 文部科学省「部活動改革及び地域クラブ活動の推進等に関する総合的なガイドライン」（令和7年12月）https://www.mext.go.jp/sports/content/20251222-spt_oripara-000046180_00234.pdf （2026年12月11日時点）
 - 川崎市教育委員会「かわさき部活動ガイドライン」（令和8年3月）https://www.city.kawasaki.jp/880/cmsfiles/contents/0000112/112771/bukatsuguideline.pdf （2026年12月11日時点）
-- 国立教育政策研究所「学習評価の在り方ハンドブック（中学校編）」https://www.nier.go.jp/kaihatsu/pdf/gakushuhyouka_R010613-02.pdf （2026年12月11日時点）
+- 国立教育政策研究所「学習評価の在り方ハンドブック」（2019年6月）https://www.nier.go.jp/kaihatsu/pdf/gakushuhyouka_R010613-01.pdf （2026年12月11日時点）
 - 文部科学省「令和7年度高等学校入学者選抜の改善等に関する状況調査（公立）」https://www.mext.go.jp/content/20251226-mxt_koukou01-000026790_02.pdf （2026年12月11日時点）
 
 ---
