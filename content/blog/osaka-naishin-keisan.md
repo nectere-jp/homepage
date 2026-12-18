@@ -25,7 +25,7 @@ seo:
     - gakunenmatsu-test-chu1-chu2
     - chu3-moshi-fukushu
 locale: ja
-published: false
+published: true
 clusterAxis: career
 articleRole: child
 targetReader: parent
