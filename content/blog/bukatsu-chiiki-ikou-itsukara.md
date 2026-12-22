@@ -27,7 +27,7 @@ seo:
     - baseball-study
     - bukatsu-juku-kayoenai-ryoritsu
 locale: ja
-published: false
+published: true
 clusterAxis: time
 articleRole: child
 targetReader: parent

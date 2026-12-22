@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-22T04:54:49.626Z",
+  "updatedAt": "2026-12-22T11:39:42.351Z",
   "posts": [
     {
       "slug": "bukatsu-chiiki-ikou-itsukara",
@@ -36,7 +36,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "time",
       "articleRole": "child",
       "targetReader": "parent",
