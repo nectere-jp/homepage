@@ -128,6 +128,17 @@ const nextConfig = {
         destination: '/blog/:slug*',
         permanent: true,
       },
+      // キミセンは専用サイト kimisen.nectere.jp で公開中。旧「準備中」ページから転送する
+      {
+        source: '/:locale(ja|en|de)/services/kimisen',
+        destination: 'https://kimisen.nectere.jp',
+        permanent: true,
+      },
+      {
+        source: '/services/kimisen',
+        destination: 'https://kimisen.nectere.jp',
+        permanent: true,
+      },
       // おきてがみプライバシーポリシーは nectere.jp 側（共通プラポリの #okitegami 節）に集約
       // 旧 /legal/okitegami/privacy-policy へのアクセスを新 URL に 301
       {
