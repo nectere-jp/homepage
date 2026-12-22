@@ -30,8 +30,10 @@ export default async function KimisenApplyPage(props: {
     <div className="pt-32 md:pt-48 pb-16 md:pb-24 bg-white min-h-screen">
       <Container>
         <div className="max-w-2xl mx-auto">
+          {/* スマホでは「キミセン」と後ろの言葉の間で改行させ、言葉の途中で折り返さない */}
           <h1 className="text-3xl md:text-4xl font-bold text-blue mb-6 text-center">
-            キミセン 面談のお申し込み
+            <span className="inline-block">キミセン</span>{" "}
+            <span className="inline-block">面談のお申し込み</span>
           </h1>
           <p className="text-text leading-relaxed">
             お申し込みのあと、面談の候補の日時を弊社からご連絡します。面談はオンラインで30分ほど、料金はかかりません。
