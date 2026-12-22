@@ -990,7 +990,7 @@ export async function generateOutlineFromKeyword(
     'web-design': 'Web制作',
     print: '印刷物制作',
     nobilva: '学習管理サービス「Nobilva」',
-    kimisen: '教育アプリ「キミセン」（準備中）',
+    kimisen: '塾のための学習サービス「キミセン」',
   };
 
   const relatedServices = keywordData.relatedBusiness
@@ -1082,7 +1082,7 @@ export async function generateArticleFromKeyword(
     'web-design': 'Web制作',
     print: '印刷物制作',
     nobilva: '学習管理サービス「Nobilva」',
-    kimisen: '教育アプリ「キミセン」（準備中）',
+    kimisen: '塾のための学習サービス「キミセン」',
   };
 
   const relatedServices = keywordData.relatedBusiness
