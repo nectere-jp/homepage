@@ -6,7 +6,7 @@ import { useLocale } from 'next-intl';
 import { CTAButton } from '../ui/CTAButton';
 
 /**
- * キミセン先行導入の面談お申し込みフォーム。
+ * キミセン先行導入の面談お申し込み・お問い合わせフォーム（質問だけの人も送れる）。
  * 郵送DMの「面談のお申し込み用紙」と同じ項目をそろえている（用紙のQRコードからここに来る）。
  * 送信先は /api/contact/kimisen。お問い合わせ一覧には種別「kimisen」で入る。
  * 送信が終わったら、フォームの場所にお礼と次の連絡の案内を出す（共通の完了ページには移らない）。
@@ -191,9 +191,9 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
   if (done) {
     return (
       <div role="status" className="p-6 md:p-8 rounded-2xl bg-gray-50 border border-gray-100">
-        <p className="text-lg font-bold text-blue mb-3">お申し込みありがとうございます。</p>
+        <p className="text-lg font-bold text-blue mb-3">送信ありがとうございます。</p>
         <p className="text-text leading-relaxed">
-          面談の候補の日時を、2〜3営業日以内に弊社からご連絡します。
+          2〜3営業日以内に弊社からご連絡します。面談をご希望の場合は、そのときに候補の日時をお送りします。
         </p>
       </div>
     );
@@ -288,7 +288,7 @@ export function KimisenApplyForm({ refCode }: { refCode?: string }) {
 
       <div className="pt-4 flex justify-center">
         <CTAButton type="submit" variant="solid" className="text-lg min-w-[200px]" disabled={submitting}>
-          {submitting ? '送信しています…' : '申し込む'}
+          {submitting ? '送信しています…' : '送信する'}
         </CTAButton>
       </div>
     </form>
