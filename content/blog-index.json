@@ -1,6 +1,48 @@
 {
-  "updatedAt": "2026-12-18T08:25:48.613Z",
+  "updatedAt": "2026-12-22T04:54:49.626Z",
   "posts": [
+    {
+      "slug": "bukatsu-chiiki-ikou-itsukara",
+      "title": "部活動の地域移行はいつから？休日の地域クラブで変わる中学生の1週間",
+      "description": "部活動の地域移行（いまの呼び名は地域展開）は、国が令和8年度から13年度までの6年間で、公立中学校の休日の部活動を原則すべて地域クラブに移すことを目指す取り組みです。お子さんが通う中学校で変わる時期は市町村ごとに違うので、市町村の教育委員会が出している推進計画や部活動の方針で確かめることができます。",
+      "date": "2026-12-22",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "部活動",
+        "地域移行",
+        "地域クラブ",
+        "勉強両立"
+      ],
+      "image": "/images/blog/bukatsu-chiiki-ikou-itsukara-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxhq22cl_chiikiikou",
+        "secondaryKeywords": [
+          "部活動地域移行",
+          "部活動の地域展開",
+          "部活動地域移行 メリットデメリット",
+          "部活動地域移行 保護者負担",
+          "部活動地域移行 費用負担",
+          "中学校部活動地域移行"
+        ],
+        "relatedArticles": [
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "baseball-study",
+          "bukatsu-juku-kayoenai-ryoritsu"
+        ]
+      },
+      "locale": "ja",
+      "published": false,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "parent",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
+    },
     {
       "slug": "chugaku-asaren-nanji-kara",
       "title": "朝練は何時から？中学校の開始時刻の例と起きる時刻の決め方",
