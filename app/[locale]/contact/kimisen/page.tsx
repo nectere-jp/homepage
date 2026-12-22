@@ -36,7 +36,7 @@ export default async function KimisenApplyPage(props: {
           <p className="text-text leading-relaxed">
             お申し込みのあと、面談の候補の日時を弊社からご連絡します。面談はオンラインで30分ほど、料金はかかりません。
           </p>
-          <p className="mt-3 mb-12 font-bold text-red-600">先行導入のお申し込みは2027年1月末までです。</p>
+          <p className="mt-3 mb-12 text-sm text-gray-500">※ 先行導入のお申し込みは2027年1月末までです。</p>
           <KimisenApplyForm refCode={refCode} />
         </div>
       </Container>
