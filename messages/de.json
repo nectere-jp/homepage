@@ -35,10 +35,6 @@
     "nobilvaTokushoho": {
       "title": "Gesetz über bestimmte Handelstransaktionen - Nobilva",
       "description": "Nobilva (Nectere) Angaben nach dem Gesetz über bestimmte Handelstransaktionen. Anbieter, Preise, Zahlungsmethoden, Rückgabe und Stornierung."
-    },
-    "kimisen": {
-      "title": "Kimisen - In Vorbereitung | Nectere",
-      "description": "Kimisen ist ein neuer Dienst von Nectere. Derzeit in Vorbereitung. Bitte schauen Sie bald wieder vorbei."
     }
   },
   "common": {
@@ -584,8 +580,8 @@
     },
     "kimisen": {
       "title": "Kimisen",
-      "catchphrase": "In Vorbereitung",
-      "description": "Ein neuer Dienst von Nectere, derzeit in Vorbereitung. Bitte schauen Sie bald wieder vorbei.",
+      "catchphrase": "Schüler werden zu Lehrern",
+      "description": "Ein Lernservice für Nachhilfeschulen, bei dem Schüler lernen, indem sie einem KI-Mitschüler den Stoff erklären. Lehrkräfte sehen vor dem Unterricht, wo es hakt.",
       "cta": "Mehr erfahren"
     }
   },

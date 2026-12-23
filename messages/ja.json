@@ -35,10 +35,6 @@
     "nobilvaTokushoho": {
       "title": "特定商取引法に基づく表記 - Nobilva",
       "description": "Nobilva（Nectere）の特定商取引法に基づく表記。販売業者、販売価格、支払方法、返品・キャンセル等について記載しています。"
-    },
-    "kimisen": {
-      "title": "キミセン - 現在準備中 | Nectere",
-      "description": "キミセンはNectereの新サービスです。現在準備中。公開まで今しばらくお待ちください。"
     }
   },
   "common": {
@@ -128,8 +124,8 @@
     },
     "kimisen": {
       "title": "キミセン",
-      "catchphrase": "現在準備中",
-      "description": "Nectere の新サービス。公開まで今しばらくお待ちください。",
+      "catchphrase": "生徒が先生になる",
+      "description": "AIの同級生に教えて学ぶ、塾のための学習サービス。生徒は家で15分、先生役になって単元を説明し、先生は授業の前に生徒がつまずいた所を確かめられます。",
       "cta": "詳しく見る"
     },
     "okitegami": {
