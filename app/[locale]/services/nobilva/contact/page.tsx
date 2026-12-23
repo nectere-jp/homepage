@@ -12,12 +12,17 @@ import { useRouter, useSearchParams } from "next/navigation";
  * 会社名の欄や翻訳・制作の種別が並ぶので、保護者・生徒向けにこのページを分けた。
  *
  * 送信先は既存の /api/contact。inquiryType は nobilva、company と phone は空にして、
- * 送る人・学年・部活・送信元（?from の値）を message の先頭に書き込む。
+ * 送る人・学年・部活やクラブチーム・送信元（?from の値）を message の先頭に書き込む。
  */
 
 const SENDER_OPTIONS = ["保護者", "生徒本人"] as const;
 const GRADE_OPTIONS = ["小6", "中1", "中2", "中3", "高1", "高2", "高3"] as const;
-const CLUB_OPTIONS = ["野球", "ほかの部活", "部活はしていない"] as const;
+const CLUB_OPTIONS = [
+  "野球",
+  "ほかのスポーツ",
+  "スポーツ以外の部活",
+  "部活やクラブチームはしていない",
+] as const;
 
 const MIN_QUESTION_LENGTH = 5;
 
@@ -50,7 +55,7 @@ function validate(f: FormState): Errors {
     e.email = "メールアドレスを正しく入力してください";
   if (!f.sender) e.sender = "送る人を選んでください";
   if (!f.grade) e.grade = "学年を選んでください";
-  if (!f.club) e.club = "部活を選んでください";
+  if (!f.club) e.club = "部活・クラブチームを選んでください";
   if (f.question.trim().length < MIN_QUESTION_LENGTH)
     e.question = `聞きたいことを${MIN_QUESTION_LENGTH}文字以上で書いてください`;
   if (!f.privacy) e.privacy = "プライバシーポリシーに同意してください";
@@ -63,7 +68,7 @@ function buildMessage(f: FormState, from: string): string {
     "[Nobilva質問フォーム]",
     `送る人: ${f.sender}`,
     `学年: ${f.grade}`,
-    `部活: ${f.club}`,
+    `部活・クラブチーム: ${f.club}`,
     `送信元: ${from}`,
     "",
     f.question.trim(),
@@ -231,7 +236,7 @@ function NobilvaContactForm() {
 
         <div id="field-club">
           <label htmlFor="nc-club" className="mb-2 flex items-center text-sm font-bold text-[#2D2D2D]">
-            部活 <Required />
+            部活・クラブチーム <Required />
           </label>
           <select
             id="nc-club"

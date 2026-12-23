@@ -8,7 +8,7 @@ const COPY: Record<Variant, { kicker: string; sport: string; note: string }> = {
   baseball: {
     kicker: "本気で野球に取り組む中高生の",
     sport: "野球",
-    note: "サッカー・バスケなど、ほかの部活の生徒も受け付けています",
+    note: "サッカー・バスケなど、ほかのスポーツの生徒も受け付けています",
   },
   bukatsu: {
     kicker: "部活に本気で取り組む中高生の",
