@@ -1,6 +1,46 @@
 {
-  "updatedAt": "2026-12-23T08:31:54.880Z",
+  "updatedAt": "2026-12-25T15:19:27.307Z",
   "posts": [
+    {
+      "slug": "chugaku-bukatsu-intai-itsu",
+      "title": "中学の部活の引退はいつ？運動部と吹奏楽部で違う時期と大会の日程",
+      "description": "中学の部活の引退は、運動部なら中3の夏の中学校総合体育大会で負けたときで、都道府県大会までに負ければ7月から8月上旬、ブロック大会や全国大会まで勝ち進むと8月中旬から下旬になります。吹奏楽部は夏のコンクールで勝ち進むほど長く続き、支部大会まで進めば9月、全国大会まで進むと10月末まで活動します。",
+      "date": "2026-12-25",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "部活動",
+        "引退",
+        "中学3年生",
+        "高校受験"
+      ],
+      "image": "/images/blog/chugaku-bukatsu-intai-itsu-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxl4intai_chugakuintai",
+        "secondaryKeywords": [
+          "部活 引退 いつ",
+          "中3 部活 引退 いつ",
+          "中学校 部活 引退 いつ",
+          "中学3年生 部活 引退 いつ"
+        ],
+        "relatedArticles": [
+          "bukatsu-intaigo-benkyou-guide",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "baseball-career-path-hub"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "parent",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
+    },
     {
       "slug": "bukatsu-chiiki-ikou-itsukara",
       "title": "部活動の地域移行はいつから？休日の地域クラブで変わる中学生の1週間",
