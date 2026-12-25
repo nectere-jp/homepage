@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T05:46:23.060Z",
+  "updatedAt": "2026-12-25T15:19:27.307Z",
   "posts": [
     {
       "slug": "chugaku-bukatsu-intai-itsu",
@@ -34,7 +34,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "time",
       "articleRole": "child",
       "targetReader": "parent",

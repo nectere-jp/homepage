@@ -25,7 +25,7 @@ seo:
     - bukatsu-chugakusei-benkyou-keikaku
     - baseball-career-path-hub
 locale: ja
-published: false
+published: true
 clusterAxis: time
 articleRole: child
 targetReader: parent
