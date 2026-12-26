@@ -1,5 +1,5 @@
 import { visit } from 'unist-util-visit';
-import { getLineGift } from './line-gifts';
+import { getLineGift, lineGiftNote } from './line-gifts';
 import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
 import { LINE_ADD_URL, LINE_ADD_URL_BLOG, LINE_QR_SRC_BLOG, NOBILVA_CONTACT_FORM_PATH } from './constants';
@@ -8,7 +8,7 @@ import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL
 /** 特典カードの小見出し（何がもらえるかを先に言う） */
 const LINE_GIFT_BADGE = 'LINEで無料で受け取れます';
 /** LINE ボタンの下の注記。LINE 登録が面談の申込みと読まれないように */
-const LINE_GIFT_NOTE = 'LINE登録だけで受け取れます。面談の申込みは要りません。いつでもブロックできます。';
+const LINE_GIFT_NOTE = 'LINE登録だけで受け取れます。面談の申込みは不要です。いつでもブロックできます。';
 
 const SOFT_BREAK_PLACEHOLDER = '\u2016'; // ‖ (U+2016 DOUBLE VERTICAL LINE)
 const ZERO_WIDTH_SPACE = '\u200B';
@@ -298,7 +298,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                 type: 'element' as const,
                 tagName: 'p',
                 properties: { className: ['cta-line-note'] },
-                children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                children: [{ type: 'text' as const, value: lineGiftNote(giftKey, LINE_GIFT_NOTE) }],
               }]),
               {
                 type: 'element' as const,
@@ -431,7 +431,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                         type: 'element' as const,
                         tagName: 'p',
                         properties: { className: ['cta-line-note', 'cta-line-compact-note'] },
-                        children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                        children: [{ type: 'text' as const, value: lineGiftNote(giftKey, LINE_GIFT_NOTE) }],
                       }] : []),
                     ] as Element[],
                   },

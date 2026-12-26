@@ -38,6 +38,7 @@ export function getArticleStickyContents(post: {
     'test-plan': 'テスト前2週間の計画シート',
     tokutai: '高校に聞いておく4つのことのシート',
     mensetsu: 'スポーツ推薦の面接の質問表',
+    naishin: '内申点の計算シート（東京・神奈川・大阪）',
   };
   const giftWhat = giftKey ? (GIFT_WHAT[giftKey] ?? '高校受験のしくみがわかる冊子') : '';
 

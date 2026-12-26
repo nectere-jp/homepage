@@ -31,7 +31,7 @@ articleRole: child
 targetReader: parent
 targetStage: junior-high
 targetSport: sports
-lineGift: test-plan
+lineGift: naishin
 faq:
   - q: 神奈川の公立高校に内申点の基準はありますか？
     a: 公立高校の共通選抜には、出願の条件になる内申点の基準はありません。合否は、第1次選考のS1値と第2次選考のS2値の順位で決まります。
