@@ -34,8 +34,12 @@ export function getArticleStickyContents(post: {
       : 'guide';
   const gift = giftKey ? getLineGift(giftKey) : null;
 
-  const giftWhat =
-    giftKey === 'test-plan' ? 'テスト前2週間の計画シート' : giftKey ? '高校受験のしくみがわかる冊子' : '';
+  const GIFT_WHAT: Partial<Record<LineGiftKey, string>> = {
+    'test-plan': 'テスト前2週間の計画シート',
+    tokutai: '高校に聞いておく4つのことのシート',
+    mensetsu: 'スポーツ推薦の面接の質問表',
+  };
+  const giftWhat = giftKey ? (GIFT_WHAT[giftKey] ?? '高校受験のしくみがわかる冊子') : '';
 
   const line: StickyContent = gift
     ? {

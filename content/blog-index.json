@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-25T15:19:27.307Z",
+  "updatedAt": "2026-12-26T06:39:56.760Z",
   "posts": [
     {
       "slug": "chugaku-bukatsu-intai-itsu",
@@ -326,7 +326,8 @@
       "articleRole": "child",
       "targetReader": "student",
       "targetStage": "junior-high",
-      "targetSport": "sports"
+      "targetSport": "sports",
+      "lineGift": "mensetsu"
     },
     {
       "slug": "bukatsu-chugakusei-test-benkyou",
@@ -537,7 +538,8 @@
       "clusterAxis": "career",
       "articleRole": "child",
       "targetReader": "parent",
-      "targetStage": "junior-high"
+      "targetStage": "junior-high",
+      "lineGift": "tokutai"
     },
     {
       "slug": "gakunenmatsu-test-chu1-chu2",
@@ -603,9 +605,10 @@
     },
     {
       "slug": "toritsu-sports-suisen",
-      "title": "都立高校のスポーツ推薦に受かる子は？倍率・配点と令和9年度の日程",
-      "description": "都立高校のスポーツ推薦（文化・スポーツ等特別推薦）では、硬式野球の実施校のほとんどが内申と実技検査の両方に配点しているので、内申でも点を取れる子が有利になります。令和9年度は硬式野球で58校が実施し、令和8年度の応募倍率は全体で約1.93倍、検査は1月26日・27日です。",
+      "title": "都立高校のスポーツ推薦に受かる子は？令和9年度（2027年度）の日程・倍率・配点",
+      "description": "都立高校のスポーツ推薦（文化・スポーツ等特別推薦）は、どの種目も中学校長の推薦を受けて出願し、面接と実技検査を受ける入試で、令和9年度は書類の提出が1月8日〜18日、検査が1月26日・27日です。硬式野球は58校が実施し、令和8年度の応募倍率は全体で約1.93倍で、ほとんどの学校が内申と実技検査の両方に配点しているので、内申でも点を取れる子が有利になります。",
       "date": "2026-10-23",
+      "dateModified": "2026-12-26",
       "author": "中村龍人",
       "category": "学習のコツ",
       "categoryType": "article",
@@ -614,6 +617,7 @@
       ],
       "tags": [
         "高校受験",
+        "スポーツ推薦",
         "野球推薦",
         "野球部",
         "野球"
