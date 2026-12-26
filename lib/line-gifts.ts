@@ -74,7 +74,7 @@ export const LINE_GIFTS = {
     name: '特待の話が出たら‖高校に聞いておく‖4つのこと',
     cover: '/images/nobilva/line-tokutai-cover.jpg',
     coverAlt: '特待の話が出たら高校に聞いておく4つのこと 表紙',
-    label: 'LINEで「特待」と送ると届きます',
+    label: 'LINEで「特待」と送るとお届けします',
     // PDF (public/docs/nobilva-tokutai.pdf) の中身。sports-tokutaisei の「学校に聞いておくこと」から作った
     items: [
       '免除される費用と‖給付の額、‖寮費・遠征費',
@@ -93,7 +93,7 @@ export const LINE_GIFTS = {
     name: 'スポーツ推薦の‖面接の質問表',
     cover: '/images/nobilva/line-mensetsu-cover.jpg',
     coverAlt: 'スポーツ推薦の面接の質問表 表紙',
-    label: 'LINEで「面接」と送ると届きます',
+    label: 'LINEで「面接」と送るとお届けします',
     // PDF (public/docs/nobilva-mensetsu.pdf) の中身。koukou-sports-suisen-mensetsu の質問の表と練習の進め方から作った
     items: [
       'よく聞かれる質問と‖答えで‖伝えたいこと',
@@ -112,7 +112,7 @@ export const LINE_GIFTS = {
     name: '内申点の‖計算シート‖（東京・\u2060神奈川・\u2060大阪）',
     cover: '/images/nobilva/line-naishin-cover.jpg',
     coverAlt: '内申点の計算シート（東京・神奈川・大阪の公立高校入試用） 表紙',
-    label: 'LINEで「内申」と送ると届きます',
+    label: 'LINEで「内申」と送るとお届けします',
     // PDF (public/docs/nobilva-naishin.pdf) の中身。kanagawa-naishin-keisan・osaka-naishin-keisan・chu3-2gakki-naishin の計算方法から作った
     items: [
       '通知表の評定を‖書き写して‖内申点を出す表',
@@ -144,6 +144,6 @@ export function isLineGiftKey(key: unknown): key is LineGiftKey {
 export function lineGiftNote(key: string | undefined | null, base: string): string {
   const gift = getLineGift(key);
   return gift.needsKeyword && gift.keyword
-    ? `友だち追加のあと「${gift.keyword}」と送ると届きます。面談の申込みは要りません。`
+    ? `友だち追加のあと「${gift.keyword}」と送るとお届けします。面談の申込みは不要です。`
     : base;
 }

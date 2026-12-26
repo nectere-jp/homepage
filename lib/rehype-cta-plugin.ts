@@ -8,7 +8,7 @@ import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL
 /** 特典カードの小見出し（何がもらえるかを先に言う） */
 const LINE_GIFT_BADGE = 'LINEで無料で受け取れます';
 /** LINE ボタンの下の注記。LINE 登録が面談の申込みと読まれないように */
-const LINE_GIFT_NOTE = 'LINE登録だけで受け取れます。面談の申込みは要りません。いつでもブロックできます。';
+const LINE_GIFT_NOTE = 'LINE登録だけで受け取れます。面談の申込みは不要です。いつでもブロックできます。';
 
 const SOFT_BREAK_PLACEHOLDER = '\u2016'; // ‖ (U+2016 DOUBLE VERTICAL LINE)
 const ZERO_WIDTH_SPACE = '\u200B';
