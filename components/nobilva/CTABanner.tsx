@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { LINE_ADD_URL, NOBILVA_CONTACT_FORM_PATH } from "@/lib/constants";
+import { LINE_ADD_URL_SERVICE, LINE_QR_SRC_SERVICE, NOBILVA_CONTACT_FORM_PATH } from "@/lib/constants";
 import { INSTAGRAM_GRADIENT, NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL } from "@/lib/nobilva";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
 
@@ -37,6 +37,9 @@ type CTABannerProps = {
   onCTAClick?: () => void;
   onLineClick?: () => void;
   hideLine?: boolean;
+  /** 友だち追加URLとそのQR。省略時は経路「サービスページ」のもの。チームページでは経路の印のないものを渡す */
+  lineHref?: string;
+  lineQrSrc?: string;
   monitorTeamBadge?: boolean;
   /** 「毎月20名限定」表示を隠す。チームページなど、限定枠を訴求しない文脈で使用 */
   hideMonthlyLimit?: boolean;
@@ -61,6 +64,8 @@ export function CTABanner({
   onCTAClick,
   onLineClick,
   hideLine = false,
+  lineHref = LINE_ADD_URL_SERVICE,
+  lineQrSrc = LINE_QR_SRC_SERVICE,
   monitorTeamBadge = false,
   hideMonthlyLimit = false,
   trackId,
@@ -197,7 +202,7 @@ export function CTABanner({
       {!hideLine && (
       <div className="bg-[#06C755] flex flex-col">
       <a
-        href={LINE_ADD_URL}
+        href={lineHref}
         target="_blank"
         rel="noopener noreferrer"
         onClick={onLineClick}
@@ -229,7 +234,7 @@ export function CTABanner({
           </span>
         </div>
         <Image
-          src="/images/nobilva/line-qr.png"
+          src={lineQrSrc}
           alt="LINE QRコード"
           width={100}
           height={100}

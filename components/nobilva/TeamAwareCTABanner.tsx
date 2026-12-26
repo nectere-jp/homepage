@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
-import { LINE_ADD_URL } from "@/lib/constants";
+import { LINE_ADD_URL, LINE_QR_SRC } from "@/lib/constants";
 import { getVisitTeamSlug, trackTeamCtaClick } from "@/lib/analytics/teamTracker";
 import { CTABanner } from "./CTABanner";
 import { DIAGNOSIS_PATH } from "./DiagnosisCTA";
@@ -45,6 +45,8 @@ export function TeamAwareCTABanner({ variant, ctaIdPrefix }: TeamAwareCTABannerP
       diagnosisHref={diagnosisHref}
       onCTAClick={onCTAClick}
       onLineClick={onLineClick}
+      lineHref={teamSlug ? LINE_ADD_URL : undefined}
+      lineQrSrc={teamSlug ? LINE_QR_SRC : undefined}
     />
   );
 }

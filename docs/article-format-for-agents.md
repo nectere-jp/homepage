@@ -318,7 +318,7 @@ link: https://lin.ee/XXwhO3b
 
 高校生向けの記事では、`title` を「野球と勉強の‖両立について‖相談してみませんか」にする。
 
-どちらも `id` は `<スラッグの _ 区切り>_mid_line`、`link` は `https://lin.ee/XXwhO3b`。
+どちらも `id` は `<スラッグの _ 区切り>_mid_line`、`link` は `https://lin.ee/XXwhO3b`。表示するときに、記事からの友だち追加を数える URL（`lib/constants.ts` の `LINE_ADD_URL_BLOG`）に自動で替わるので、Markdown には経路つきの URL を書かない。
 
 どちらの型でも、LINE のボタンの隣に「フォームで相談する」（お問い合わせフォーム `/ja/contact?type=nobilva`）のボタンが自動で並ぶ。LINE を使わない読者の受け皿なので、Markdown には書かない。計測の ID は `id` の末尾の `line` を `form` に替えたものになる（`hub_ch3_line` → `hub_ch3_form`）。
 

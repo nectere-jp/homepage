@@ -1,4 +1,4 @@
-import { LINE_ADD_URL } from './constants';
+import { LINE_ADD_URL_BLOG } from './constants';
 import { getLineGift, type LineGiftKey } from './line-gifts';
 
 /** 記事末の面談カードと同じ行き先 */
@@ -41,7 +41,7 @@ export function getArticleStickyContents(post: {
     ? {
         text: isStudent ? `${giftWhat}を無料でもらえます` : `${giftWhat}を無料でお送りしています`,
         buttonLabel: isStudent ? 'LINEでもらう' : 'LINEで受け取る',
-        href: LINE_ADD_URL,
+        href: LINE_ADD_URL_BLOG,
         trackCta: `${slugId}_sticky_line${gift.trackSuffix}`,
         kind: 'line',
         cover: { src: gift.cover, alt: gift.coverAlt },
@@ -49,7 +49,7 @@ export function getArticleStickyContents(post: {
     : {
         text: '部活と勉強の両立をLINEで相談できます',
         buttonLabel: 'LINEで相談する',
-        href: LINE_ADD_URL,
+        href: LINE_ADD_URL_BLOG,
         trackCta: `${slugId}_sticky_line`,
         kind: 'line',
       };

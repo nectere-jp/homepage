@@ -2,7 +2,7 @@ import { visit } from 'unist-util-visit';
 import { getLineGift } from './line-gifts';
 import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
-import { NOBILVA_CONTACT_FORM_PATH } from './constants';
+import { LINE_ADD_URL, LINE_ADD_URL_BLOG, LINE_QR_SRC_BLOG, NOBILVA_CONTACT_FORM_PATH } from './constants';
 import { NOBILVA_INSTAGRAM_CTA, NOBILVA_INSTAGRAM_ENABLED, NOBILVA_INSTAGRAM_URL } from './nobilva';
 
 /** 特典カードの小見出し（何がもらえるかを先に言う） */
@@ -154,7 +154,8 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
         // どちらの型も、LINE ボタンの下に「フォームで質問する」の白枠のボタンを置く。
         // 冒頭のコンパクト型（cta-block-line-compact）は表紙・特典名・ボタンだけ
         if (isLine && node.properties) {
-          const lineUrl = link !== '#' ? link : 'https://lin.ee/XXwhO3b';
+          // Markdown には経路の印のない LINE_ADD_URL を書いているので、記事用の URL に替えて、友だち追加を「ブログ記事」として数える
+          const lineUrl = link === '#' || link === LINE_ADD_URL ? LINE_ADD_URL_BLOG : link;
           const isSimple = variant === 'simple' || !gift;
 
           // LINE 公式ロゴ SVG（ボタン内で共通利用）
@@ -316,7 +317,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                     type: 'element' as const,
                     tagName: 'img',
                     properties: {
-                      src: '/images/nobilva/line-qr.png',
+                      src: LINE_QR_SRC_BLOG,
                       alt: 'LINE QRコード',
                       width: '96',
                       height: '96',
