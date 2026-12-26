@@ -65,6 +65,42 @@ export const LINE_GIFTS = {
       heading: '練習のある日に‖合わせて‖テスト前2週間の‖予定を立てる',
     },
   },
+  tokutai: {
+    name: '特待の話が出たら‖高校に聞いておく‖4つのこと',
+    cover: '/images/nobilva/line-tokutai-cover.jpg',
+    coverAlt: '特待の話が出たら高校に聞いておく4つのこと 表紙',
+    label: 'LINEで「特待」と送ると届きます',
+    // PDF (public/docs/nobilva-tokutai.pdf) の中身。sports-tokutaisei の「学校に聞いておくこと」から作った
+    items: [
+      '免除される費用と‖給付の額、‖寮費・遠征費',
+      '特待を続ける条件と‖ケガ・退部のときの扱い',
+      '3校まで並べて‖書き込める‖比べる表',
+    ],
+    keyword: '特待',
+    trackSuffix: '_tokutai',
+    headingB: {
+      badge: '高校に聞いておく4つのこと（無料）',
+      heading: '特待の話が出たら‖費用と条件を‖書面で‖確かめておく',
+    },
+  },
+  mensetsu: {
+    name: 'スポーツ推薦の‖面接の質問表',
+    cover: '/images/nobilva/line-mensetsu-cover.jpg',
+    coverAlt: 'スポーツ推薦の面接の質問表 表紙',
+    label: 'LINEで「面接」と送ると届きます',
+    // PDF (public/docs/nobilva-mensetsu.pdf) の中身。koukou-sports-suisen-mensetsu の質問の表と練習の進め方から作った
+    items: [
+      'よく聞かれる質問と‖答えで‖伝えたいこと',
+      '答えにくい質問‖（けが・レギュラー・‖ほかの受験校）',
+      '答えに使う出来事を‖書き込むメモ欄',
+    ],
+    keyword: '面接',
+    trackSuffix: '_mensetsu',
+    headingB: {
+      badge: '面接の質問表（無料）',
+      heading: '面接で聞かれる質問に‖自分の出来事で‖答える準備を',
+    },
+  },
 } satisfies Record<string, LineGift>;
 
 export type LineGiftKey = keyof typeof LINE_GIFTS;
