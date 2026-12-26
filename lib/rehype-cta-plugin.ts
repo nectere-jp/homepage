@@ -1,5 +1,5 @@
 import { visit } from 'unist-util-visit';
-import { getLineGift } from './line-gifts';
+import { getLineGift, lineGiftNote } from './line-gifts';
 import type { Plugin } from 'unified';
 import type { Root, Element } from 'hast';
 import { LINE_ADD_URL, LINE_ADD_URL_BLOG, LINE_QR_SRC_BLOG, NOBILVA_CONTACT_FORM_PATH } from './constants';
@@ -298,7 +298,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                 type: 'element' as const,
                 tagName: 'p',
                 properties: { className: ['cta-line-note'] },
-                children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                children: [{ type: 'text' as const, value: lineGiftNote(giftKey, LINE_GIFT_NOTE) }],
               }]),
               {
                 type: 'element' as const,
@@ -431,7 +431,7 @@ export const rehypeCtaPlugin: Plugin<[CtaPluginOptions?], Root> = (options) => {
                         type: 'element' as const,
                         tagName: 'p',
                         properties: { className: ['cta-line-note', 'cta-line-compact-note'] },
-                        children: [{ type: 'text' as const, value: LINE_GIFT_NOTE }],
+                        children: [{ type: 'text' as const, value: lineGiftNote(giftKey, LINE_GIFT_NOTE) }],
                       }] : []),
                     ] as Element[],
                   },

@@ -20,6 +20,11 @@ export interface LineGift {
   items: string[];
   /** LINE 公式アカウントのキーワード応答に登録したキーワード（guide は不要） */
   keyword?: string;
+  /**
+   * true のときは、友だち追加だけでは届かず、keyword を送ると届く。ボタンの下の注記がその案内に替わる。
+   * あいさつメッセージで届く特典（guide・test-plan）には付けない
+   */
+  needsKeyword?: boolean;
   /** 計測 ID の末尾 */
   trackSuffix: string;
   /**
@@ -77,6 +82,7 @@ export const LINE_GIFTS = {
       '3校まで並べて‖書き込める‖比べる表',
     ],
     keyword: '特待',
+    needsKeyword: true,
     trackSuffix: '_tokutai',
     headingB: {
       badge: '高校に聞いておく4つのこと（無料）',
@@ -95,10 +101,30 @@ export const LINE_GIFTS = {
       '答えに使う出来事を‖書き込むメモ欄',
     ],
     keyword: '面接',
+    needsKeyword: true,
     trackSuffix: '_mensetsu',
     headingB: {
       badge: '面接の質問表（無料）',
       heading: '面接で聞かれる質問に‖自分の出来事で‖答える準備を',
+    },
+  },
+  naishin: {
+    name: '内申点の‖計算シート‖（東京・\u2060神奈川・\u2060大阪）',
+    cover: '/images/nobilva/line-naishin-cover.jpg',
+    coverAlt: '内申点の計算シート（東京・神奈川・大阪の公立高校入試用） 表紙',
+    label: 'LINEで「内申」と送ると届きます',
+    // PDF (public/docs/nobilva-naishin.pdf) の中身。kanagawa-naishin-keisan・osaka-naishin-keisan・chu3-2gakki-naishin の計算方法から作った
+    items: [
+      '通知表の評定を‖書き写して‖内申点を出す表',
+      '評定が1つ上がると‖増える点数',
+      '目標の評定で‖計算し直す欄',
+    ],
+    keyword: '内申',
+    needsKeyword: true,
+    trackSuffix: '_naishin',
+    headingB: {
+      badge: '内申点の計算シート（無料）',
+      heading: 'あと1つ‖評定が上がったら‖内申点は何点になる？',
     },
   },
 } satisfies Record<string, LineGift>;
@@ -112,4 +138,12 @@ export function getLineGift(key: string | undefined | null): LineGift {
 
 export function isLineGiftKey(key: unknown): key is LineGiftKey {
   return typeof key === 'string' && key in LINE_GIFTS;
+}
+
+/** LINE ボタンの下の注記。キーワードを送ると届く特典では、送る言葉を書く */
+export function lineGiftNote(key: string | undefined | null, base: string): string {
+  const gift = getLineGift(key);
+  return gift.needsKeyword && gift.keyword
+    ? `友だち追加のあと「${gift.keyword}」と送ると届きます。面談の申込みは要りません。`
+    : base;
 }

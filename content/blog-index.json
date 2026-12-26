@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-26T06:39:56.760Z",
+  "updatedAt": "2026-12-26T06:52:56.760Z",
   "posts": [
     {
       "slug": "chugaku-bukatsu-intai-itsu",
@@ -164,7 +164,7 @@
       "targetReader": "parent",
       "targetStage": "junior-high",
       "targetSport": "sports",
-      "lineGift": "test-plan"
+      "lineGift": "naishin"
     },
     {
       "slug": "osaka-naishin-keisan",
@@ -205,7 +205,7 @@
       "targetReader": "parent",
       "targetStage": "junior-high",
       "targetSport": "sports",
-      "lineGift": "test-plan"
+      "lineGift": "naishin"
     },
     {
       "slug": "koukou2-fuyu-juken-bukatsu",
@@ -664,7 +664,7 @@
       "articleRole": "child",
       "targetReader": "parent",
       "targetStage": "junior-high",
-      "lineGift": "test-plan"
+      "lineGift": "naishin"
     },
     {
       "slug": "naishin-tarinai-koukou-juken",

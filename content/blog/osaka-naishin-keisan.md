@@ -31,7 +31,7 @@ articleRole: child
 targetReader: parent
 targetStage: junior-high
 targetSport: sports
-lineGift: test-plan
+lineGift: naishin
 faq:
   - q: 合格発表のときに内申点はわかりますか？
     a: 一般入学者選抜では、合格発表と同時に、学力検査の得点と調査書に書かれた各学年の各教科の評定がオンライン出願システムで開示されます。2027年度入試の合格発表は3月18日です。
