@@ -1,6 +1,6 @@
 import type { Plugin } from 'unified';
 import type { Root, RootContent, Element, ElementContent } from 'hast';
-import { LINE_ADD_URL } from './constants';
+import { LINE_ADD_URL_BLOG } from './constants';
 import { getLineGift, type LineGiftKey } from './line-gifts';
 
 export interface AutoLineCtaOptions {
@@ -43,7 +43,7 @@ function applyGiftToExistingCard(node: Element, giftKey: LineGiftKey) {
     gift: gift.name,
     giftKey,
     button: 'LINEで受け取る',
-    link: data.link || LINE_ADD_URL,
+    link: data.link || LINE_ADD_URL_BLOG,
   };
   textChild.value = `[CTA_BLOCK:${JSON.stringify(next)}]`;
   node.properties = {
@@ -137,7 +137,7 @@ export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (opti
           gift: gift.name,
           giftKey: giftKey as string,
           button: 'LINEで受け取る',
-          link: LINE_ADD_URL,
+          link: LINE_ADD_URL_BLOG,
           compact: '1',
         }
       : {
@@ -147,7 +147,7 @@ export const rehypeAutoLineCtaPlugin: Plugin<[AutoLineCtaOptions], Root> = (opti
             ? `${isSports ? '部活' : '野球'}と勉強の‖両立について‖相談してみませんか`
             : '部活と高校受験の‖両立について‖相談してみませんか',
           button: 'LINEで相談する',
-          link: LINE_ADD_URL,
+          link: LINE_ADD_URL_BLOG,
           compact: '1',
         };
 

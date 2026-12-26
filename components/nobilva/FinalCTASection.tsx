@@ -6,6 +6,8 @@ interface FinalCTASectionProps {
   onCTAClick?: () => void;
   onLineClick?: () => void;
   hideLine?: boolean;
+  lineHref?: string;
+  lineQrSrc?: string;
   monitorTeamBadge?: boolean;
   hideMonthlyLimit?: boolean;
   /** フォームを白枠のボタンにする（サービスページだけ） */
@@ -17,6 +19,8 @@ export function FinalCTASection({
   onCTAClick,
   onLineClick,
   hideLine,
+  lineHref,
+  lineQrSrc,
   monitorTeamBadge,
   hideMonthlyLimit,
   formAsSecondaryButton,
@@ -29,6 +33,8 @@ export function FinalCTASection({
         onCTAClick={onCTAClick}
         onLineClick={onLineClick}
         hideLine={hideLine}
+        lineHref={lineHref}
+        lineQrSrc={lineQrSrc}
         monitorTeamBadge={monitorTeamBadge}
         hideMonthlyLimit={hideMonthlyLimit}
         formAsSecondaryButton={formAsSecondaryButton}

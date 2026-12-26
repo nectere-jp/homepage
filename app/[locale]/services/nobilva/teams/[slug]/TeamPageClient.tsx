@@ -9,7 +9,7 @@ import {
   useTeamSession,
   type SectionSpec,
 } from "@/lib/analytics/teamTracker";
-import { LINE_ADD_URL } from "@/lib/constants";
+import { LINE_ADD_URL, LINE_QR_SRC } from "@/lib/constants";
 import { CTABanner } from "@/components/nobilva/CTABanner";
 import { EmpathySection } from "@/components/nobilva/EmpathySection";
 import { FinalCTASection } from "@/components/nobilva/FinalCTASection";
@@ -93,6 +93,8 @@ export function TeamPageClient({ team }: { team: Team }) {
           diagnosisHref={diagnosisHref}
           onCTAClick={onHeroCtaClick}
           onLineClick={onHeroLineClick}
+          lineHref={LINE_ADD_URL}
+          lineQrSrc={LINE_QR_SRC}
           hideMonthlyLimit
         />
       </div>
@@ -147,6 +149,8 @@ export function TeamPageClient({ team }: { team: Team }) {
           diagnosisHref={diagnosisHref}
           onCTAClick={onFinalCtaClick}
           onLineClick={onFinalLineClick}
+          lineHref={LINE_ADD_URL}
+          lineQrSrc={LINE_QR_SRC}
           hideMonthlyLimit
         />
       </div>
