@@ -121,7 +121,7 @@ link: https://lin.ee/XXwhO3b
 
 ![練習のあと机に向かう野球部の中学生](/images/blog/naishin-tarinai-study-desk.jpg)
 
-[都立高校のスポーツ推薦に受かる子は？倍率・配点と令和9年度の日程](/blog/toritsu-sports-suisen)
+[都立高校のスポーツ推薦に受かる子は？令和9年度（2027年度）の日程・倍率・配点](/blog/toritsu-sports-suisen)
 
 ## よくある質問
 
