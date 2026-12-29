@@ -1,6 +1,48 @@
 {
-  "updatedAt": "2026-12-26T06:52:56.760Z",
+  "updatedAt": "2026-12-29T04:56:23.561Z",
   "posts": [
+    {
+      "slug": "fuyuyasumi-ake-jitsuryoku-test",
+      "title": "冬休み明けの実力テストの勉強法｜部活がある中1・中2が休み中にやること",
+      "description": "冬休み明けの実力テストに向けた勉強は、冬休みの課題を終わらせたあと、2学期の定期テストで間違えた数学と英語の問題を、練習のない日にまとめて解き直します。実力テストは範囲が広いので、休み明けまでに解き直す単元を数学と英語で2つずつに絞ると、残りの日数でも終わらせることができます。",
+      "date": "2026-12-29",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "実力テスト",
+        "冬休み",
+        "定期テスト",
+        "勉強法",
+        "部活動"
+      ],
+      "image": "/images/blog/fuyuyasumi-ake-jitsuryoku-test-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxp8jitsu_fuyuakejitsu",
+        "secondaryKeywords": [
+          "中学生 実力テスト",
+          "冬休み明けテスト",
+          "中学生 実力テスト対策",
+          "課題テスト 成績に入る"
+        ],
+        "relatedArticles": [
+          "gakunenmatsu-test-chu1-chu2",
+          "bukatsu-chugakusei-test-benkyou",
+          "bukatsu-chugakusei-benkyou-keikaku"
+        ]
+      },
+      "locale": "ja",
+      "published": false,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "junior-high",
+      "targetSport": "sports",
+      "lineGift": "test-plan"
+    },
     {
       "slug": "chugaku-bukatsu-intai-itsu",
       "title": "中学の部活の引退はいつ？運動部と吹奏楽部で違う時期と大会の日程",
