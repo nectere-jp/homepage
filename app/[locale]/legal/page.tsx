@@ -8,6 +8,7 @@ const LEGAL_INDEX: Array<{ slug: string[]; category: string }> = [
   { slug: ["privacy-policy"], category: "全サービス共通" },
   { slug: ["nobilva", "terms-of-service"], category: "Nobilva" },
   { slug: ["nobilva", "commercial-disclosure"], category: "Nobilva" },
+  { slug: ["nobilva", "account-deletion"], category: "Nobilva" },
   { slug: ["teach-it", "terms-of-service"], category: "Teach It" },
   { slug: ["kimisen", "school-terms"], category: "キミセン" },
   { slug: ["kimisen", "terms-of-service"], category: "キミセン" },
