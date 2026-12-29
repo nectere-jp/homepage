@@ -32,7 +32,6 @@ articleRole: child
 targetReader: student
 targetStage: junior-high
 targetSport: sports
-lineGift: test-plan
 faq:
   - q: 冬休み明けまであと数日しかありません。何からやればいいですか
     a: 残りが数日なら、2学期の答案で×の多かった数学の単元を1つだけ選び、教科書の例題と章末の問題を解き直します。英語と理科・社会の解き直しは、休み明けの授業が始まってから少しずつ進めましょう。
