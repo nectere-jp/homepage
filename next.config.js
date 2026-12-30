@@ -117,6 +117,17 @@ const nextConfig = {
         destination: '/ja/services/nobilva',
         permanent: true,
       },
+      // 「部活選びと受験」の記事にまとめた記事（2026/12/30）
+      {
+        source: '/:locale(ja|en|de)/blog/junior-high-club-activities-exam-balance',
+        destination: '/blog/bukatsu-erabi-juken-ryoritsu',
+        permanent: true,
+      },
+      {
+        source: '/blog/junior-high-club-activities-exam-balance',
+        destination: '/blog/bukatsu-erabi-juken-ryoritsu',
+        permanent: true,
+      },
       // /ja/blog/* /en/blog/* /de/blog/* を正規URLの /blog/* に 301
       {
         source: '/:locale(ja|en|de)/blog',
