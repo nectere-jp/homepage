@@ -25,7 +25,7 @@ seo:
     - bukatsu-chugakusei-benkyou-keikaku
     - sports-suisen-taisaku-itsukara
 locale: ja
-published: false
+published: true
 clusterAxis: time
 articleRole: child
 targetReader: student

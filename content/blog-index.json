@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2027-01-01T04:55:21.281Z",
+  "updatedAt": "2027-01-01T05:40:08.775Z",
   "posts": [
     {
       "slug": "koukou-nyugakumae-benkyou",
@@ -34,7 +34,7 @@
         ]
       },
       "locale": "ja",
-      "published": false,
+      "published": true,
       "clusterAxis": "time",
       "articleRole": "child",
       "targetReader": "student",
