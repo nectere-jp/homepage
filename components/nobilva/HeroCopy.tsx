@@ -42,7 +42,8 @@ export function HeroCopy({ variant }: { variant: Variant }) {
         </span>
         <span className="block text-[7vw] sm:text-3xl md:text-5xl lg:text-6xl xl:text-7xl leading-none mt-2 md:mt-3">サポートします</span>
       </h1>
-      <p className="mt-5 md:mt-7 text-xs md:text-sm font-bold text-gray-800">
+      {/* スマホでは右下の選手画像に掛からない幅にする */}
+      <p className="mt-5 md:mt-7 max-w-[60%] md:max-w-none text-xs md:text-sm font-bold text-gray-800">
         <span className="inline-block bg-white/80 px-3 py-1.5">{c.note}</span>
       </p>
     </div>

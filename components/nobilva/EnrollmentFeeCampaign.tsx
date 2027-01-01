@@ -125,15 +125,16 @@ export function EnrollmentFeeCampaignHeroNote() {
     <a
       href={`#${CAMPAIGN_ANCHOR_ID}`}
       data-track-cta="hero-enrollment-fee-campaign"
-      className="group inline-flex flex-col sm:flex-row items-stretch mt-5 md:mt-7 text-left"
+      className="group flex md:inline-flex flex-col md:flex-row items-stretch mt-5 md:mt-7 text-left"
     >
       <span className="bg-nobilva-accent text-white font-black text-lg md:text-2xl leading-none px-4 py-3 md:px-5 md:py-3.5 whitespace-nowrap">
         今なら入会金半額
       </span>
-      <span className="bg-white text-gray-900 font-bold text-xs md:text-sm px-4 py-2.5 md:px-5 flex items-center gap-2">
+      <span className="bg-white text-gray-900 font-bold text-xs md:text-sm px-4 py-2.5 md:px-5 flex items-center justify-between gap-2">
         <span>
           <span className="whitespace-nowrap">新年スタート応援｜</span>
-          <span className="whitespace-nowrap">{deadlineLabel}までの面談お申し込みで</span>
+          <span className="whitespace-nowrap">{deadlineLabel}までの</span>
+          <span className="whitespace-nowrap">面談お申し込みで</span>
         </span>
         <span aria-hidden="true" className="text-nobilva-accent transition-transform group-hover:translate-y-0.5">
           ↓
