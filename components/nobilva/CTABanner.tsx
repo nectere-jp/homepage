@@ -209,7 +209,8 @@ export function CTABanner({
         data-track-cta={`${trackPrefix}-line`}
         className={line.container}
       >
-        <div className="flex-1 flex flex-col gap-3">
+        {/* QR を出さない幅では右側が空くので、中身をまとめて中央に寄せる */}
+        <div className="flex-1 flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
           <div>
             <p className="text-sm md:text-base text-white/80 font-normal">
               <span className="text-white/60">または</span> まずは気楽に
@@ -243,7 +244,7 @@ export function CTABanner({
       </a>
       {formAsSecondaryButton ? (
         // LINE が主で、フォームは LINE のハードルが高い人の控え。塗りの LINE ボタンより一段弱い白枠のボタンにする
-        <div className="px-6 md:px-8 pb-6 -mt-1">
+        <div className="flex flex-col items-center px-6 md:px-8 pb-6 -mt-1 lg:items-start">
           <Link
             href={NOBILVA_CONTACT_FORM_PATH}
             data-track-cta={`${trackPrefix}-form`}
