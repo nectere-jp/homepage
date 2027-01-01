@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { CheckIcon, NobilvaLogo } from "./Icons";
+import { EnrollmentFeeCampaign } from "./EnrollmentFeeCampaign";
 import { Section } from "./Section";
 import { SectionHeading } from "./SectionHeading";
 import { wb } from "@/lib/wb";
@@ -403,6 +404,9 @@ export function PricingSection({ team, showRefund = true, showDescription = true
           </div>
         </div>
       </div>
+
+      {/* 入会金半額キャンペーン（チームからの紹介は対象外なので team 表示では出さない） */}
+      {!team && <EnrollmentFeeCampaign />}
 
       {/* 30日返金保証バナー */}
       {showRefund && <RefundGuaranteeBanner />}

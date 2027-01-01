@@ -14,6 +14,15 @@ export const nobilvaPricing = {
     description: "入会時に 1 回限りお支払いいただくもの",
   },
 
+  // 入会金半額キャンペーン（2027-01-01 決定）
+  // 対象: 期限までに面談を申し込んだ方。ジュクサガス経由・チームからの紹介は対象外
+  enrollmentFeeCampaign: {
+    discountedAmountYen: 9000, // 税込（入会金の半額）
+    deadline: "2027-01-31", // 面談の申し込み期限（日本時間、この日を含む）
+    deadlineLabel: "1月31日（日）",
+    deadlineLabelFull: "2027年1月31日（日）",
+  },
+
   // 月額プラン
   plans: {
     essential: {
@@ -92,5 +101,11 @@ export const nobilvaPricing = {
       "団体向けの条件（受講費・解約条件・支払方法等）は、本規約及び特定商取引法に基づく表記にかかわらず、当該団体と当方との間で個別に締結する契約において定める",
   },
 } as const;
+
+/** 入会金半額キャンペーンの期間中か（期限日の日本時間 23:59:59 まで true） */
+export function isEnrollmentFeeCampaignActive(now: Date): boolean {
+  const end = new Date(`${nobilvaPricing.enrollmentFeeCampaign.deadline}T23:59:59.999+09:00`);
+  return now.getTime() <= end.getTime();
+}
 
 export type NobilvaPricing = typeof nobilvaPricing;
