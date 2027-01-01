@@ -1,12 +1,14 @@
 import Image from "next/image";
 import { Suspense } from "react";
+import { EnrollmentFeeCampaignHeroNote } from "./EnrollmentFeeCampaign";
 import { HeroCopy, HeroCopyFromQuery } from "./HeroCopy";
 
 export function HeroSection() {
   return (
-    <section className="bg-white pt-14 md:pt-10 pb-10 md:pb-14">
-      <div className="px-4 md:px-6">
-        <div className="relative rounded-2xl overflow-hidden shadow-sm bg-nobilva-main">
+    // スマホでは画面幅いっぱいの面にする（角丸の箱にすると、直下の CTA と同じ強さのカードが並んで見える）
+    <section className="bg-white md:pt-10 pb-6 md:pb-14">
+      <div className="md:px-6">
+        <div className="relative md:rounded-2xl overflow-hidden md:shadow-sm bg-nobilva-main">
           {/* 装飾 SVG（あしらい: オレンジの三角・線・ドット） */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none"
@@ -38,26 +40,28 @@ export function HeroSection() {
             <circle cx="480" cy="80" r="2" fill="#ea5614" opacity="0.16" />
           </svg>
 
-          {/* 右側の選手画像（デスクトップのみ） */}
-          <div className="hidden md:block absolute inset-y-0 right-0 w-[42%] lg:w-[38%] xl:w-[35%] pointer-events-none">
+          {/* 選手画像。スマホでは右下に小さく置き、下の帯（補足・キャンペーン）は画像に掛からない幅にする */}
+          <div className="absolute bottom-0 right-0 h-[220px] w-[46%] md:inset-y-0 md:h-auto md:w-[42%] lg:w-[38%] xl:w-[35%] pointer-events-none">
             <Image
               src="/images/nobilva/hero_transparent.png"
               alt="背番号17の野球部員（後ろ姿）"
               fill
               priority
+              sizes="(min-width: 768px) 42vw, 46vw"
               className="object-contain object-right-bottom"
             />
           </div>
 
           {/* オーバーレイコンテンツ（見出し） */}
-          <div className="relative px-6 md:px-12 lg:px-16 py-14 md:py-20 lg:py-28 md:pr-[42%] lg:pr-[38%] xl:pr-[35%] flex flex-col gap-6 md:gap-8">
-            {/* ページ h1 (SEO/LLM 向けの正式サービス名。見た目は小さく抑える) */}
-            <h1 className="text-xs md:text-sm font-semibold text-gray-700/80 tracking-wide -mb-2 md:-mb-3">
-              Nobilva（ノビルバ）｜野球をがんばる中高生のための学習管理サービス
-            </h1>
+          <div className="relative px-6 md:px-12 lg:px-16 pt-28 pb-10 md:py-20 lg:py-28 md:pr-[42%] lg:pr-[38%] xl:pr-[35%]">
+            {/* ページの h1 は HeroCopy が兼ねる */}
             <Suspense fallback={<HeroCopy variant="baseball" />}>
               <HeroCopyFromQuery />
             </Suspense>
+            {/* 入会金半額キャンペーンの一言（期限を過ぎると消える） */}
+            <div className="max-w-[60%] md:max-w-none">
+              <EnrollmentFeeCampaignHeroNote />
+            </div>
           </div>
         </div>
       </div>

@@ -55,6 +55,12 @@ type CTABannerProps = {
    * サービスページのヒーロー直下と最後の組だけで使う（チーム・FAQ・仕組みのページは帯のまま）
    */
   formAsSecondaryButton?: boolean;
+  /**
+   * スマホ・タブレット幅で、LINE の面を面談の面のすぐ下に付く低い帯にする（フォームと Instagram は文字リンク）。
+   * ヒーロー直下では、ヒーロー・面談・LINE が同じ強さのカードとして3枚並んで見えるので、LINE を一段弱くする。
+   * PC 幅の見た目は変わらない。formAsSecondaryButton と一緒に使う
+   */
+  compactLineOnMobile?: boolean;
 };
 
 export function CTABanner({
@@ -70,7 +76,9 @@ export function CTABanner({
   hideMonthlyLimit = false,
   trackId,
   formAsSecondaryButton = false,
+  compactLineOnMobile = false,
 }: CTABannerProps) {
+  const c = compactLineOnMobile;
   const trackPrefix = trackId ?? (variant === "final" ? "final-cta" : "cta-banner");
   const line = lineStyles[variant];
   const resolvedHref = diagnosisHref ?? DIAGNOSIS_PATH;
@@ -80,7 +88,7 @@ export function CTABanner({
       // 画面に固定する CTA（StickyCta）は、このバナーが画面に入っている間は隠れる
       data-sticky-hide=""
       // 面談と LINE を横に並べるのは PC 幅から（タブレット幅で並べると面談の面が狭く、見出しと写真が窮屈になる）
-      className={`grid grid-cols-1 ${hideLine ? "" : "lg:grid-cols-[1fr_auto]"} gap-4 md:gap-6 ${className}`}
+      className={`grid grid-cols-1 ${hideLine ? "" : "lg:grid-cols-[1fr_auto]"} ${c ? "gap-0 lg:gap-6" : "gap-4 md:gap-6"} ${className}`}
     >
       {/* 左: 無料学習面談 */}
       <div
@@ -207,27 +215,32 @@ export function CTABanner({
         rel="noopener noreferrer"
         onClick={onLineClick}
         data-track-cta={`${trackPrefix}-line`}
-        className={line.container}
+        className={
+          c
+            ? "px-6 pt-5 pb-3 lg:flex-1 lg:px-8 lg:pt-10 lg:pb-8 flex items-center gap-4 hover:bg-[#05b34c] transition-colors"
+            : line.container
+        }
       >
         {/* QR を出さない幅では右側が空くので、中身をまとめて中央に寄せる */}
-        <div className="flex-1 flex flex-col items-center gap-3 text-center lg:items-start lg:text-left">
+        <div className={`flex-1 flex flex-col items-center ${c ? "gap-2 lg:gap-3" : "gap-3"} text-center lg:items-start lg:text-left`}>
           <div>
             <p className="text-sm md:text-base text-white/80 font-normal">
               <span className="text-white/60">または</span> まずは気楽に
             </p>
-            <p className="text-2xl md:text-3xl font-black text-white leading-tight">LINEで質問/相談</p>
+            <p className={`${c ? "text-xl lg:text-3xl" : "text-2xl md:text-3xl"} font-black text-white leading-tight`}>LINEで質問/相談</p>
           </div>
-          <div>
+          {/* 帯にするときは、特典を1行にまとめる */}
+          <div className={c ? "flex flex-wrap items-baseline justify-center gap-x-1.5 lg:block" : undefined}>
             <p className="text-xs md:text-sm text-white/70">特典として</p>
-            <p className="text-lg md:text-xl font-black text-yellow-300 leading-tight">
+            <p className={`${c ? "text-sm lg:text-xl" : "text-lg md:text-xl"} font-black text-yellow-300 leading-tight`}>
               野球×受験の基本
             </p>
-            <p className="text-base md:text-lg font-bold text-white">
+            <p className={`${c ? "text-sm lg:text-lg" : "text-base md:text-lg"} font-bold text-white`}>
               資料をプレゼント！
             </p>
           </div>
           {/* スマホ・タブレットでは QR を読めないので、代わりにボタンの形を見せる（面全体が LINE へのリンク） */}
-          <span className="lg:hidden mt-1 inline-flex w-full max-w-[320px] items-center justify-center gap-2 rounded-full bg-white px-6 py-3 text-base font-black text-[#06C755] shadow-md">
+          <span className={`lg:hidden mt-1 inline-flex w-full max-w-[320px] items-center justify-center gap-2 rounded-full bg-white px-6 ${c ? "py-2.5 text-sm" : "py-3 text-base"} font-black text-[#06C755] shadow-md`}>
             <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" className="h-5 w-5 shrink-0">
               <path d="M24 10.314C24 4.943 18.615.572 12 .572S0 4.943 0 10.314c0 4.811 4.27 8.842 10.035 9.608.391.082.923.258 1.058.59.12.301.079.766.038 1.08l-.164 1.02c-.045.301-.24 1.186 1.049.645 1.291-.539 6.916-4.078 9.436-6.975C23.176 14.393 24 12.458 24 10.314" />
             </svg>
@@ -244,11 +257,21 @@ export function CTABanner({
       </a>
       {formAsSecondaryButton ? (
         // LINE が主で、フォームは LINE のハードルが高い人の控え。塗りの LINE ボタンより一段弱い白枠のボタンにする
-        <div className="flex flex-col items-center px-6 md:px-8 pb-6 -mt-1 lg:items-start">
+        <div
+          className={
+            c
+              ? "flex flex-wrap items-center justify-center gap-x-5 px-6 pb-3 lg:flex-col lg:items-start lg:gap-x-0 lg:px-8 lg:pb-6 lg:-mt-1"
+              : "flex flex-col items-center px-6 md:px-8 pb-6 -mt-1 lg:items-start"
+          }
+        >
           <Link
             href={NOBILVA_CONTACT_FORM_PATH}
             data-track-cta={`${trackPrefix}-form`}
-            className="inline-flex w-full max-w-[320px] items-center justify-center rounded-full border-2 border-white px-6 py-2.5 text-base font-bold text-white transition-colors hover:bg-white/10"
+            className={
+              c
+                ? "py-2.5 text-sm font-bold text-white underline underline-offset-4 transition-colors lg:inline-flex lg:w-full lg:max-w-[320px] lg:items-center lg:justify-center lg:rounded-full lg:border-2 lg:border-white lg:px-6 lg:text-base lg:no-underline lg:hover:bg-white/10"
+                : "inline-flex w-full max-w-[320px] items-center justify-center rounded-full border-2 border-white px-6 py-2.5 text-base font-bold text-white transition-colors hover:bg-white/10"
+            }
           >
             フォームで質問する
           </Link>
@@ -259,22 +282,31 @@ export function CTABanner({
             target="_blank"
             rel="noopener noreferrer"
             data-track-cta={`${trackPrefix}-instagram`}
-            style={{ background: INSTAGRAM_GRADIENT }}
-            className="mt-4 flex w-full max-w-[320px] items-center gap-3 rounded-xl px-4 py-3 text-white shadow-md transition-opacity hover:opacity-90"
+            style={
+              c
+                ? ({ "--ig-bg": INSTAGRAM_GRADIENT } as React.CSSProperties)
+                : { background: INSTAGRAM_GRADIENT }
+            }
+            className={
+              c
+                ? "py-2.5 text-sm font-bold text-white underline underline-offset-4 transition-opacity hover:opacity-90 lg:mt-4 lg:flex lg:w-full lg:max-w-[320px] lg:items-center lg:gap-3 lg:rounded-xl lg:px-4 lg:py-3 lg:font-normal lg:no-underline lg:shadow-md lg:[background:var(--ig-bg)]"
+                : "mt-4 flex w-full max-w-[320px] items-center gap-3 rounded-xl px-4 py-3 text-white shadow-md transition-opacity hover:opacity-90"
+            }
           >
+            {c && <span className="lg:hidden">Instagram の DM で相談する</span>}
             <svg
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
               strokeWidth={1.8}
               aria-hidden="true"
-              className="h-7 w-7 shrink-0"
+              className={`h-7 w-7 shrink-0 ${c ? "hidden lg:block" : ""}`}
             >
               <rect x="3" y="3" width="18" height="18" rx="5" />
               <circle cx="12" cy="12" r="4" />
               <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none" />
             </svg>
-            <span className="flex min-w-0 flex-1 flex-col gap-0.5 text-left">
+            <span className={`${c ? "hidden lg:flex" : "flex"} min-w-0 flex-1 flex-col gap-0.5 text-left`}>
               <span className="text-sm md:text-base font-black leading-snug [word-break:auto-phrase]">{NOBILVA_INSTAGRAM_CTA.title}</span>
               <span className="text-xs leading-relaxed text-white/90 [word-break:auto-phrase]">{NOBILVA_INSTAGRAM_CTA.body}</span>
               <span className="mt-0.5 text-xs font-bold">
