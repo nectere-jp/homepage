@@ -117,6 +117,17 @@ const nextConfig = {
         destination: '/ja/services/nobilva',
         permanent: true,
       },
+      // 「中1の最初の中間テスト」に書き直した記事（2027/1/1）
+      {
+        source: '/:locale(ja|en|de)/blog/golden-week-sports-study-balance',
+        destination: '/blog/chu1-chukan-test',
+        permanent: true,
+      },
+      {
+        source: '/blog/golden-week-sports-study-balance',
+        destination: '/blog/chu1-chukan-test',
+        permanent: true,
+      },
       // 「部活選びと受験」の記事にまとめた記事（2026/12/30）
       {
         source: '/:locale(ja|en|de)/blog/junior-high-club-activities-exam-balance',
