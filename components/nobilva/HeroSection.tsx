@@ -1,5 +1,6 @@
 import Image from "next/image";
 import { Suspense } from "react";
+import { EnrollmentFeeCampaignHeroNote } from "./EnrollmentFeeCampaign";
 import { HeroCopy, HeroCopyFromQuery } from "./HeroCopy";
 
 export function HeroSection() {
@@ -55,6 +56,10 @@ export function HeroSection() {
             <Suspense fallback={<HeroCopy variant="baseball" />}>
               <HeroCopyFromQuery />
             </Suspense>
+            {/* 入会金半額キャンペーンの一言（期限を過ぎると消える） */}
+            <div>
+              <EnrollmentFeeCampaignHeroNote />
+            </div>
           </div>
         </div>
       </div>

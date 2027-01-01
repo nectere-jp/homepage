@@ -350,6 +350,9 @@ export function PricingSection({ team, showRefund = true, showDescription = true
     <Section id="pricing">
       <SectionHeading center>料金プラン</SectionHeading>
 
+      {/* 入会金半額キャンペーン（チームからの紹介は対象外なので team 表示では出さない） */}
+      {!team && <EnrollmentFeeCampaign />}
+
       <PricingCore team={team} showDescription={showDescription} />
 
       {/* 全科目まとめて */}
@@ -404,9 +407,6 @@ export function PricingSection({ team, showRefund = true, showDescription = true
           </div>
         </div>
       </div>
-
-      {/* 入会金半額キャンペーン（チームからの紹介は対象外なので team 表示では出さない） */}
-      {!team && <EnrollmentFeeCampaign />}
 
       {/* 30日返金保証バナー */}
       {showRefund && <RefundGuaranteeBanner />}
