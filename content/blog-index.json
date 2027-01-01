@@ -1,6 +1,48 @@
 {
-  "updatedAt": "2026-12-30T06:49:06.036Z",
+  "updatedAt": "2027-01-01T03:44:17.793Z",
   "posts": [
+    {
+      "slug": "chu1-chukan-test",
+      "title": "中1の最初の中間テストはいつ？小学校のテストとの違いと勉強の始め方",
+      "description": "中1の最初の中間テストは、5月から6月中旬に行う中学校が多いですが、1学期は期末テストだけの学校もあります。小学校のテストより範囲が広いので、ゴールデンウィークのうちに4月に習ったところのワークを解いておくと、部活が始まっても提出物に追われずに済みます。",
+      "date": "2027-01-01",
+      "author": "中村龍人",
+      "category": "学習のコツ",
+      "categoryType": "article",
+      "relatedBusiness": [
+        "nobilva"
+      ],
+      "tags": [
+        "中間テスト",
+        "定期テスト",
+        "勉強法",
+        "部活"
+      ],
+      "image": "/images/blog/chu1-chukan-test-thumb.png",
+      "seo": {
+        "primaryKeyword": "kw_mxw1chu1_chukantest",
+        "secondaryKeywords": [
+          "中学 最初のテスト",
+          "中学生 中間テスト いつ",
+          "中1 中間テスト 平均点",
+          "中1 中間テスト 範囲",
+          "中1 中間テスト ボロボロ",
+          "ゴールデンウィーク 部活"
+        ],
+        "relatedArticles": [
+          "bukatsu-chugakusei-test-benkyou",
+          "bukatsu-chugakusei-benkyou-keikaku",
+          "gakunenmatsu-test-chu1-chu2"
+        ]
+      },
+      "locale": "ja",
+      "published": true,
+      "clusterAxis": "time",
+      "articleRole": "child",
+      "targetReader": "student",
+      "targetStage": "junior-high",
+      "targetSport": "sports"
+    },
     {
       "slug": "chugaku-bukatsu-intai-itsu",
       "title": "中学の部活の引退はいつ？運動部と吹奏楽部で違う時期と大会の日程",
@@ -990,33 +1032,6 @@
       "articleRole": "hub",
       "targetReader": "both",
       "targetStage": "junior-high"
-    },
-    {
-      "slug": "golden-week-sports-study-balance",
-      "title": "ゴールデンウィークの野球と勉強の両立術｜中高生の時間管理完全ガイド",
-      "description": "ゴールデンウィーク中の野球部活動と勉強の両立に悩む保護者必見。スキマ時間活用法、効率的なスケジュール作成、集中力を高める環境づくりまで、文武両道を実現する具体的な時間管理術を詳しく解説します。",
-      "date": "2026-04-22",
-      "author": "中村龍人",
-      "category": "学習のコツ",
-      "categoryType": "article",
-      "relatedBusiness": [
-        "nobilva"
-      ],
-      "tags": [
-        "野球",
-        "勉強両立",
-        "時間管理",
-        "野球部"
-      ],
-      "image": "/images/blog/1779779863329-e9aed70e.jpg",
-      "seo": {
-        "primaryKeyword": "kw_moa84101_avza4sa1",
-        "secondaryKeywords": [],
-        "relatedArticles": []
-      },
-      "locale": "ja",
-      "published": true,
-      "targetReader": "both"
     },
     {
       "slug": "juku-nashi-kokoujuken-bukatsu-ryoritsu-guide",
