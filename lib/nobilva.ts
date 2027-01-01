@@ -67,12 +67,12 @@ export function nobilvaOpenGraph({
 
 /**
  * Nobilva の公式 Instagram をサイトに出すか。
- * 2026-12 に @nobilva_jp が無効になり復旧できないため false。新しいアカウントができたら URL と handle を直して true に戻す
+ * 2026-12 に旧アカウント @nobilva_jp が無効になり、2027-01 に @nobilva.jp へ切り替えた。false にするとすべての導線が隠れる
  */
-export const NOBILVA_INSTAGRAM_ENABLED = false;
+export const NOBILVA_INSTAGRAM_ENABLED = true;
 
 /** Nobilva の公式 Instagram（フッターからリンク） */
-export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva_jp/";
+export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva.jp/";
 
 /**
  * CTA の中の Instagram のカードの文言（サービスページの CTABanner と記事の LINE カードで共通）。
@@ -81,7 +81,7 @@ export const NOBILVA_INSTAGRAM_URL = "https://www.instagram.com/nobilva_jp/";
 export const NOBILVA_INSTAGRAM_CTA = {
   title: "Instagram の DM でも相談できます",
   body: "ブログの内容を短くまとめた投稿とリールを発信中。気になったことは DM でどうぞ。",
-  handle: "@nobilva_jp",
+  handle: "@nobilva.jp",
 } as const;
 
 /** Instagram のロゴの色に近いグラデーション（CTA の中のカードの背景） */
