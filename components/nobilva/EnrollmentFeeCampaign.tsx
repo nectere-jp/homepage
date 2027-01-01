@@ -65,7 +65,7 @@ export function EnrollmentFeeCampaign() {
         <dt className="font-bold text-gray-900">対象</dt>
         <dd>{deadlineLabelFull}までに面談をお申し込みいただいた方</dd>
         <dt className="font-bold text-gray-900">対象外</dt>
-        <dd>ジュクサガスからお申し込みの方、チームからのご紹介でお申し込みの方</dd>
+        <dd>紹介サービスからお申し込みの方、チームからのご紹介でお申し込みの方</dd>
       </dl>
     </aside>
   );
