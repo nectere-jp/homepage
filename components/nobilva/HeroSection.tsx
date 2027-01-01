@@ -5,9 +5,10 @@ import { HeroCopy, HeroCopyFromQuery } from "./HeroCopy";
 
 export function HeroSection() {
   return (
-    <section className="bg-white pt-14 md:pt-10 pb-10 md:pb-14">
-      <div className="px-4 md:px-6">
-        <div className="relative rounded-2xl overflow-hidden shadow-sm bg-nobilva-main">
+    // スマホでは画面幅いっぱいの面にする（角丸の箱にすると、直下の CTA と同じ強さのカードが並んで見える）
+    <section className="bg-white md:pt-10 pb-6 md:pb-14">
+      <div className="md:px-6">
+        <div className="relative md:rounded-2xl overflow-hidden md:shadow-sm bg-nobilva-main">
           {/* 装飾 SVG（あしらい: オレンジの三角・線・ドット） */}
           <svg
             className="absolute inset-0 w-full h-full pointer-events-none"
@@ -51,7 +52,7 @@ export function HeroSection() {
           </div>
 
           {/* オーバーレイコンテンツ（見出し） */}
-          <div className="relative px-6 md:px-12 lg:px-16 py-14 md:py-20 lg:py-28 md:pr-[42%] lg:pr-[38%] xl:pr-[35%]">
+          <div className="relative px-6 md:px-12 lg:px-16 pt-24 pb-10 md:py-20 lg:py-28 md:pr-[42%] lg:pr-[38%] xl:pr-[35%]">
             {/* ページの h1 は HeroCopy が兼ねる */}
             <Suspense fallback={<HeroCopy variant="baseball" />}>
               <HeroCopyFromQuery />
