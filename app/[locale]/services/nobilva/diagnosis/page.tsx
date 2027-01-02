@@ -498,41 +498,6 @@ function StudentSlide({ formData, setFormData }: SlideProps) {
   );
 }
 
-function CheckboxGroup({
-  options,
-  selected,
-  onChange,
-}: {
-  options: string[];
-  selected: string[];
-  onChange: (next: string[]) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      {options.map((opt) => (
-        <label
-          key={opt}
-          className="flex items-start gap-3 cursor-pointer py-2"
-        >
-          <input
-            type="checkbox"
-            checked={selected.includes(opt)}
-            onChange={(e) => {
-              if (e.target.checked) {
-                onChange([...selected, opt]);
-              } else {
-                onChange(selected.filter((v) => v !== opt));
-              }
-            }}
-            className="mt-0.5 w-5 h-5 accent-nobilva-accent flex-shrink-0"
-          />
-          <span className="text-sm md:text-base text-gray-700">{opt}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
 function ScheduleSlide({ formData, setFormData }: SlideProps) {
   const [slots, setSlots] = useState<string[]>([]);
   const [slotsLoading, setSlotsLoading] = useState(true);
@@ -928,7 +893,7 @@ function ConfirmSlide({
         入力内容のご確認
       </h2>
 
-      <div className="bg-gray-50 rounded-xl p-5 space-y-3 mb-6">
+      <div className="bg-gray-50 rounded-xl p-4 space-y-2 mb-6">
         {summaryItems.map((item) => (
           <div key={item.label}>
             <span className="text-xs font-bold text-gray-500">
@@ -940,19 +905,30 @@ function ConfirmSlide({
       </div>
 
       <div className="mb-6">
-        <p className="text-sm font-bold text-gray-900">
-          Nobilva を知ったきっかけ
-        </p>
-        <p className="text-xs text-gray-500 mb-1">
-          任意・複数選択可です。選ばずに申し込んでも構いません。
-        </p>
-        <CheckboxGroup
-          options={SOURCE_OPTIONS}
-          selected={formData.sources}
-          onChange={(next) =>
-            setFormData((prev) => ({ ...prev, sources: next }))
+        <label
+          htmlFor="diagnosis-source"
+          className="block text-sm font-medium text-gray-900 mb-2"
+        >
+          Nobilva を知ったきっかけ（任意）
+        </label>
+        <select
+          id="diagnosis-source"
+          value={formData.sources[0] ?? ""}
+          onChange={(e) =>
+            setFormData((prev) => ({
+              ...prev,
+              sources: e.target.value ? [e.target.value] : [],
+            }))
           }
-        />
+          className={inputClass}
+        >
+          <option value="">選択してください</option>
+          {SOURCE_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
       </div>
 
       <label className="flex items-start gap-3 cursor-pointer mb-6">
