@@ -931,7 +931,12 @@ function ConfirmSlide({
         </select>
       </div>
 
-      <label className="flex items-start gap-3 cursor-pointer mb-6">
+      {/* 同意と申し込むボタンは画面の下に固定し、小さいスマホでもスクロールせずに押せるようにする */}
+      <div
+        className="sticky bottom-0 -mx-6 px-6 pt-4 bg-white border-t border-gray-100"
+        style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 1rem))" }}
+      >
+      <label className="flex items-start gap-3 cursor-pointer mb-4">
         <input
           type="checkbox"
           checked={agreed}
@@ -973,6 +978,7 @@ function ConfirmSlide({
         >
           {submitting ? "送信中..." : "無料学習面談を申し込む"}
         </button>
+      </div>
       </div>
     </div>
   );
