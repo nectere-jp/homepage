@@ -92,14 +92,16 @@ const diagnosisFAQs = [
   },
 ];
 
+// 連絡先（basics）は最後の確認の直前に置く。2026/12 の30日の計測では、名前とメールを
+// 最初に聞いていた画面まで進んだ5人のうち3人がそこで帰っていた（開始13・basics 5・student 2）。
 const STEPS = [
   "intro",
-  "basics",
   "student",
   "concerns",
   "career",
   "source",
   "schedule",
+  "basics",
   "confirm",
 ] as const;
 type SlideStep = (typeof STEPS)[number];
@@ -414,10 +416,10 @@ function BasicsSlide({ formData, setFormData }: SlideProps) {
   return (
     <div>
       <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1">
-        基本情報
+        連絡先
       </h2>
       <p className="text-sm text-gray-500 mb-8">
-        保護者の方・生徒ご本人、どちらでも構いません。
+        あと少しで申し込みが終わります。保護者の方・生徒ご本人、どちらのお名前でも構いません。
       </p>
 
       <div className="space-y-6">
