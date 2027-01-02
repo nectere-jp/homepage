@@ -330,7 +330,7 @@ export async function GET(request: NextRequest) {
     .filter((s) => scrollSections.has(s))
     .map((s) => ({ step: s, count: scrollSections.get(s)!.size }));
 
-  const funnelOrder = ['start', 'basics', 'student', 'concerns', 'career', 'source', 'schedule', 'confirm', 'complete'];
+  const funnelOrder = ['start', 'student', 'concerns', 'career', 'source', 'schedule', 'basics', 'confirm', 'complete'];
   const diagnosisFunnel: FunnelStep[] = funnelOrder
     .filter((s) => diagnosisFunnelMap.has(s))
     .map((s) => ({ step: s, count: diagnosisFunnelMap.get(s)!.size }));

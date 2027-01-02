@@ -61,7 +61,7 @@ export const CTA_TYPE_LABELS: Record<CtaType, string> = {
 
 export const FUNNEL_LABELS: Record<string, string> = {
   start: "開始",
-  basics: "基本情報",
+  basics: "連絡先",
   student: "生徒情報",
   concerns: "お悩み",
   career: "進路",

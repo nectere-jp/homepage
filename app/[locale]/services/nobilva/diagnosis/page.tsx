@@ -31,30 +31,6 @@ const CLUB_OPTIONS = [
   "部活には所属していない",
 ];
 
-const CONCERN_OPTIONS = [
-  "練習で疲れて、勉強する時間・体力がない",
-  "遠征・大会で授業を欠席し、追いつけない",
-  "内申点が思うように上がらない",
-  "野球推薦と一般進学、両方の選択肢を残したい",
-  "計画を立てても続かない",
-  "塾に通う時間と体力がない",
-];
-
-const CAREER_OPTIONS_MIDDLE = [
-  "野球推薦（私立高校中心）",
-  "推薦入試（単願・併願）",
-  "一般入試",
-  "まだ決まっていない",
-];
-
-const CAREER_OPTIONS_HIGH = [
-  "野球推薦",
-  "指定校推薦・公募推薦",
-  "総合型選抜（旧AO入試）",
-  "一般入試",
-  "まだ決まっていない",
-];
-
 const SOURCE_OPTIONS = [
   "チームの紹介（リトルシニア・ボーイズ等）",
   "保護者会・チラシ",
@@ -92,14 +68,14 @@ const diagnosisFAQs = [
   },
 ];
 
+// 連絡先（basics）は最後の確認の直前に置く。2026/12 の30日の計測では、名前とメールを
+// 最初に聞いていた画面まで進んだ5人のうち3人がそこで帰っていた（開始13・basics 5・student 2）。
+// お悩みと志望進路は面談で聞くので画面を外し、きっかけは確認の画面で任意に選んでもらう（2027/1/2）。
 const STEPS = [
   "intro",
-  "basics",
   "student",
-  "concerns",
-  "career",
-  "source",
   "schedule",
+  "basics",
   "confirm",
 ] as const;
 type SlideStep = (typeof STEPS)[number];
@@ -161,12 +137,6 @@ function isStepValid(step: SlideStep, fd: DiagnosisFormData): boolean {
       );
     case "student":
       return fd.grade !== "" && fd.club !== "";
-    case "concerns":
-      return true;
-    case "career":
-      return true;
-    case "source":
-      return true;
     case "schedule":
       return fd.noSlotAvailable
         ? fd.scheduleCustom.trim().length > 0
@@ -194,7 +164,8 @@ export default function DiagnosisPage() {
         const parsed = JSON.parse(saved);
         if (parsed.formData)
           setFormData({ ...initialFormData, ...parsed.formData });
-        if (parsed.step) setStep(parsed.step);
+        if (parsed.step && (STEPS as readonly string[]).includes(parsed.step))
+          setStep(parsed.step);
       }
     } catch {
       /* noop */
@@ -275,21 +246,13 @@ export default function DiagnosisPage() {
           {step === "student" && (
             <StudentSlide formData={formData} setFormData={setFormData} />
           )}
-          {step === "concerns" && (
-            <ConcernsSlide formData={formData} setFormData={setFormData} />
-          )}
-          {step === "career" && (
-            <CareerSlide formData={formData} setFormData={setFormData} />
-          )}
-          {step === "source" && (
-            <SourceSlide formData={formData} setFormData={setFormData} />
-          )}
           {step === "schedule" && (
             <ScheduleSlide formData={formData} setFormData={setFormData} />
           )}
           {step === "confirm" && (
             <ConfirmSlide
               formData={formData}
+              setFormData={setFormData}
               teamSlug={teamSlug}
               onSubmit={() => {
                 try { sessionStorage.removeItem(STORAGE_KEY); } catch { /* noop */ }
@@ -414,10 +377,10 @@ function BasicsSlide({ formData, setFormData }: SlideProps) {
   return (
     <div>
       <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1">
-        基本情報
+        連絡先
       </h2>
       <p className="text-sm text-gray-500 mb-8">
-        保護者の方・生徒ご本人、どちらでも構いません。
+        あと少しで申し込みが終わります。保護者の方・生徒ご本人、どちらのお名前でも構いません。
       </p>
 
       <div className="space-y-6">
@@ -531,114 +494,6 @@ function StudentSlide({ formData, setFormData }: SlideProps) {
           />
         </div>
       </div>
-    </div>
-  );
-}
-
-function CheckboxGroup({
-  options,
-  selected,
-  onChange,
-}: {
-  options: string[];
-  selected: string[];
-  onChange: (next: string[]) => void;
-}) {
-  return (
-    <div className="space-y-1">
-      {options.map((opt) => (
-        <label
-          key={opt}
-          className="flex items-start gap-3 cursor-pointer py-2"
-        >
-          <input
-            type="checkbox"
-            checked={selected.includes(opt)}
-            onChange={(e) => {
-              if (e.target.checked) {
-                onChange([...selected, opt]);
-              } else {
-                onChange(selected.filter((v) => v !== opt));
-              }
-            }}
-            className="mt-0.5 w-5 h-5 accent-nobilva-accent flex-shrink-0"
-          />
-          <span className="text-sm md:text-base text-gray-700">{opt}</span>
-        </label>
-      ))}
-    </div>
-  );
-}
-
-function ConcernsSlide({ formData, setFormData }: SlideProps) {
-  return (
-    <div>
-      <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1">
-        現在のお悩み・ご状況
-      </h2>
-      <p className="text-sm text-gray-500 mb-8">
-        任意・複数選択可です。事前にお聞かせいただけると、面談がスムーズになります。
-      </p>
-
-      <CheckboxGroup
-        options={CONCERN_OPTIONS}
-        selected={formData.concerns}
-        onChange={(next) => setFormData((prev) => ({ ...prev, concerns: next }))}
-      />
-      <textarea
-        placeholder="その他のお悩みがあればご記入ください"
-        maxLength={300}
-        rows={2}
-        value={formData.concernOther}
-        onChange={(e) =>
-          setFormData((prev) => ({
-            ...prev,
-            concernOther: e.target.value,
-          }))
-        }
-        className={`mt-3 ${inputClass} resize-none`}
-      />
-    </div>
-  );
-}
-
-function CareerSlide({ formData, setFormData }: SlideProps) {
-  const middle = isMiddleSchool(formData.grade);
-  return (
-    <div>
-      <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1">
-        {middle
-          ? "検討している高校受験のルート"
-          : "検討している大学受験のルート"}
-      </h2>
-      <p className="text-sm text-gray-500 mb-8">
-        任意・複数選択可です。現段階での方向性で大丈夫です。
-      </p>
-
-      <CheckboxGroup
-        options={middle ? CAREER_OPTIONS_MIDDLE : CAREER_OPTIONS_HIGH}
-        selected={formData.careerDirections}
-        onChange={(next) => setFormData((prev) => ({ ...prev, careerDirections: next }))}
-      />
-    </div>
-  );
-}
-
-function SourceSlide({ formData, setFormData }: SlideProps) {
-  return (
-    <div>
-      <h2 className="text-xl md:text-2xl font-bold text-gray-900 mb-1">
-        Nobilva を知ったきっかけ
-      </h2>
-      <p className="text-sm text-gray-500 mb-8">
-        任意・複数選択可です。未選択のまま進めていただいても構いません。
-      </p>
-
-      <CheckboxGroup
-        options={SOURCE_OPTIONS}
-        selected={formData.sources}
-        onChange={(next) => setFormData((prev) => ({ ...prev, sources: next }))}
-      />
     </div>
   );
 }
@@ -927,11 +782,13 @@ function extractTimeRange(slot: string): string | null {
 
 function ConfirmSlide({
   formData,
+  setFormData,
   teamSlug,
   onSubmit,
   onBack,
 }: {
   formData: DiagnosisFormData;
+  setFormData: React.Dispatch<React.SetStateAction<DiagnosisFormData>>;
   teamSlug: string;
   onSubmit: () => void;
   onBack: () => void;
@@ -950,15 +807,6 @@ function ConfirmSlide({
       ? [{ label: "所属チーム名", value: formData.teamName }]
       : []),
     {
-      label: "お悩み",
-      value:
-        [...formData.concerns, formData.concernOther]
-          .filter(Boolean)
-          .join("、") || "未入力",
-    },
-    { label: "志望進路", value: formData.careerDirections.join("、") || "未入力" },
-    { label: "きっかけ", value: formData.sources.join("、") || "未入力" },
-    {
       label: "希望日時",
       value: formData.noSlotAvailable
         ? `候補なし: ${formData.scheduleCustom}`
@@ -970,6 +818,7 @@ function ConfirmSlide({
     "【無料学習面談のお申込み】",
     "",
     ...summaryItems.map((item) => `${item.label}: ${item.value}`),
+    `きっかけ: ${formData.sources.join("、") || "未入力"}`,
   ].join("\n");
 
   const handleSubmit = async () => {
@@ -1044,7 +893,7 @@ function ConfirmSlide({
         入力内容のご確認
       </h2>
 
-      <div className="bg-gray-50 rounded-xl p-5 space-y-3 mb-6">
+      <div className="bg-gray-50 rounded-xl p-4 space-y-2 mb-6">
         {summaryItems.map((item) => (
           <div key={item.label}>
             <span className="text-xs font-bold text-gray-500">
@@ -1055,7 +904,39 @@ function ConfirmSlide({
         ))}
       </div>
 
-      <label className="flex items-start gap-3 cursor-pointer mb-6">
+      <div className="mb-6">
+        <label
+          htmlFor="diagnosis-source"
+          className="block text-sm font-medium text-gray-900 mb-2"
+        >
+          Nobilva を知ったきっかけ（任意）
+        </label>
+        <select
+          id="diagnosis-source"
+          value={formData.sources[0] ?? ""}
+          onChange={(e) =>
+            setFormData((prev) => ({
+              ...prev,
+              sources: e.target.value ? [e.target.value] : [],
+            }))
+          }
+          className={inputClass}
+        >
+          <option value="">選択してください</option>
+          {SOURCE_OPTIONS.map((opt) => (
+            <option key={opt} value={opt}>
+              {opt}
+            </option>
+          ))}
+        </select>
+      </div>
+
+      {/* 同意と申し込むボタンは画面の下に固定し、小さいスマホでもスクロールせずに押せるようにする */}
+      <div
+        className="sticky bottom-0 -mx-6 px-6 pt-4 bg-white border-t border-gray-100"
+        style={{ paddingBottom: "max(1rem, env(safe-area-inset-bottom, 1rem))" }}
+      >
+      <label className="flex items-start gap-3 cursor-pointer mb-4">
         <input
           type="checkbox"
           checked={agreed}
@@ -1098,18 +979,12 @@ function ConfirmSlide({
           {submitting ? "送信中..." : "無料学習面談を申し込む"}
         </button>
       </div>
+      </div>
     </div>
   );
 }
 
 /* ─── Helpers ─── */
-
-function isMiddleSchool(grade: string): boolean {
-  return (
-    grade.startsWith("小学") ||
-    grade.startsWith("中学")
-  );
-}
 
 function generateSlots(): string[] {
   const slots: string[] = [];
